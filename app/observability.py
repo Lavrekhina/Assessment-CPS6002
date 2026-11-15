@@ -11,7 +11,7 @@ import logging
 import time
 import uuid
 
-from flask import g, request
+from flask import g, has_app_context, request
 
 _RESERVED = set(vars(logging.makeLogRecord({})).keys()) | {"message", "asctime"}
 
@@ -23,10 +23,8 @@ class JsonFormatter(logging.Formatter):
             "level": record.levelname,
             "event": record.getMessage(),
         }
-        try:
+        if has_app_context():
             payload["request_id"] = g.get("request_id")
-        except RuntimeError:  # outside app/request context
-            pass
         for key, value in record.__dict__.items():
             if key not in _RESERVED and not key.startswith("_"):
                 payload[key] = value

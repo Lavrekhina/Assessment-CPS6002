@@ -7,7 +7,6 @@
 * `as_admin`, `as_tech`, `as_academic` - pre-logged-in clients
 """
 import secrets
-
 from datetime import datetime
 
 import pytest

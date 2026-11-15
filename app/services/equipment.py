@@ -19,10 +19,6 @@ def _now():
     return fmt_dt(current_app.config["CLOCK"]())
 
 
-def _row(row):
-    return dict(row) if row else None
-
-
 def get_equipment(equipment_id):
     row = get_db().execute("SELECT * FROM equipment WHERE id = ?", (equipment_id,)).fetchone()
     if row is None:
@@ -69,7 +65,7 @@ def update_equipment(equipment_id, data):
     db = get_db()
     try:
         db.execute(
-            f"UPDATE equipment SET {assignments} WHERE id = ?",  # nosec B608 - column names not user supplied
+            f"UPDATE equipment SET {assignments} WHERE id = ?",  # noqa: S608  # nosec B608 - columns from allow-list
             (*fields.values(), equipment_id),
         )
         db.commit()
