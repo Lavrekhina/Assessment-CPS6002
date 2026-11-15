@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}{{ item.name }}{% endblock %}
+{% block content %}
+<h1>{{ item.asset_tag }} · {{ item.name }}</h1>
+<dl class="card">
+  <dt>Status</dt><dd><span class="status status-{{ item.status }}">{{ item.status.replace('_', ' ') }}</span></dd>
+  <dt>Location</dt><dd>{{ item.location }}</dd>
+  <dt>Description</dt><dd>{{ item.description or '—' }}</dd>
+</dl>
+
+{% if can('equipment:set_status') and next_statuses %}
+<section aria-labelledby="st-h" class="card">
+  <h2 id="st-h">Change status</h2>
+  <form method="post" action="{{ url_for('web.equipment_status', equipment_id=item.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label for="new-status">New status</label>
+    <select id="new-status" name="status">{% for s in next_statuses %}<option value="{{ s }}">{{ s.replace('_', ' ') }}</option>{% endfor %}</select>
+    <button type="submit">Update status</button>
+  </form>
+</section>
+{% endif %}
+
+{% if can('booking:create') %}
+<section aria-labelledby="bk-h" class="card">
+  <h2 id="bk-h">Book this equipment</h2>
+  <form method="post" action="{{ url_for('web.equipment_book', equipment_id=item.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label for="start_time">Start</label>
+    <input id="start_time" name="start_time" type="datetime-local" required>
+    <label for="end_time">End</label>
+    <input id="end_time" name="end_time" type="datetime-local" required>
+    <label for="purpose">Purpose</label>
+    <input id="purpose" name="purpose" maxlength="200">
+    <button type="submit">Book</button>
+  </form>
+</section>
+{% endif %}
+
+<section aria-labelledby="fl-h" class="card">
+  <h2 id="fl-h">Report a fault</h2>
+  <form method="post" action="{{ url_for('web.equipment_fault', equipment_id=item.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label for="severity">Severity</label>
+    <select id="severity" name="severity">{% for s in severities %}<option value="{{ s }}">{{ s }}</option>{% endfor %}</select>
+    <label for="fault-description">What is wrong? <span class="hint">(at least 10 characters)</span></label>
+    <textarea id="fault-description" name="description" required minlength="10" maxlength="1000"></textarea>
+    <button type="submit">Report fault</button>
+  </form>
+</section>
+
+<section aria-labelledby="eb-h">
+  <h2 id="eb-h">Upcoming bookings</h2>
+  {% if bookings %}<ul>{% for b in bookings %}<li>{{ b.start_time }} to {{ b.end_time }} ({{ b.user_name }})</li>{% endfor %}</ul>
+  {% else %}<p>No bookings.</p>{% endif %}
+</section>
+<section aria-labelledby="ef-h">
+  <h2 id="ef-h">Fault history</h2>
+  {% if faults %}<ul>{% for f in faults %}<li>[{{ f.severity }}] {{ f.description }} ({{ f.status }})</li>{% endfor %}</ul>
+  {% else %}<p>No faults reported.</p>{% endif %}
+</section>
+
+{% if can('equipment:delete') %}
+<form method="post" action="{{ url_for('web.equipment_delete', equipment_id=item.id) }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <button type="submit" class="danger">Delete equipment</button>
+</form>
+{% endif %}
+{% endblock %}

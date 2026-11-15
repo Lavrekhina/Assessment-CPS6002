@@ -1,0 +1,24 @@
+:root { --fg:#1b1b1b; --muted:#555; --bg:#fafafa; --accent:#0b5cad; --danger:#a4161a; --ok:#1e6b32; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, sans-serif; color:var(--fg); background:var(--bg); line-height:1.5; }
+.skip-link { position:absolute; left:-999px; } .skip-link:focus { left:1rem; top:1rem; background:#fff; padding:.5rem; }
+.site-header { display:flex; flex-wrap:wrap; gap:1rem; align-items:center; padding:.75rem 1.5rem; background:#0b2545; color:#fff; }
+.site-header a { color:#fff; } .brand { font-weight:700; }
+nav ul { display:flex; gap:1rem; list-style:none; margin:0; padding:0; }
+.logout { margin-left:auto; display:flex; gap:.5rem; align-items:center; }
+main { max-width:1100px; margin:0 auto; padding:1.5rem; }
+.card { background:#fff; border:1px solid #ddd; border-radius:8px; padding:1rem 1.25rem; margin:1rem 0; }
+.narrow { max-width:420px; } .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; }
+.big { font-size:2rem; margin:0; }
+label { display:block; margin-top:.5rem; font-weight:600; } .hint { font-weight:400; color:var(--muted); }
+input, select, textarea, button { font:inherit; padding:.4rem .6rem; }
+button, .button { background:var(--accent); color:#fff; border:0; border-radius:4px; cursor:pointer; text-decoration:none; display:inline-block; margin-top:.5rem; }
+button.danger { background:var(--danger); }
+:focus-visible { outline:3px solid #ffbf47; outline-offset:2px; }
+table { width:100%; border-collapse:collapse; background:#fff; } th, td { text-align:left; padding:.5rem; border-bottom:1px solid #ddd; }
+caption { text-align:left; font-weight:600; padding:.5rem 0; }
+.flash { padding:.75rem 1rem; border-radius:4px; margin-bottom:1rem; } .flash-error { background:#fde2e2; color:var(--danger); } .flash-success { background:#e3f4e6; color:var(--ok); }
+.status { padding:.1rem .5rem; border-radius:999px; background:#e8e8e8; }
+.status-available { background:#e3f4e6; } .status-out_of_service { background:#fde2e2; } .status-under_maintenance { background:#fff3cd; }
+tr.overdue td { background:#fff3cd; }
+.visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+{% if summary %}
+<section aria-labelledby="sum-h" class="grid">
+  <h2 id="sum-h" class="visually-hidden">Summary</h2>
+  <div class="card"><h3>Equipment available</h3><p class="big">{{ summary.availability.by_status.available }} / {{ summary.availability.total }}</p></div>
+  <div class="card"><h3>Outstanding faults</h3><p class="big">{{ summary.faults.total_outstanding }}</p></div>
+  <div class="card"><h3>Overdue maintenance</h3><p class="big">{{ summary.maintenance.overdue }}</p></div>
+</section>
+{% endif %}
+<section aria-labelledby="mb-h">
+  <h2 id="mb-h">My upcoming bookings</h2>
+  {% if my_bookings %}
+  <ul>{% for b in my_bookings %}<li>{{ b.asset_tag }} {{ b.equipment_name }}: {{ b.start_time }} to {{ b.end_time }}</li>{% endfor %}</ul>
+  {% else %}<p>You have no bookings.</p>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<h1>Reports</h1>
+<section class="card" aria-labelledby="r1"><h2 id="r1">Equipment availability</h2>
+  <p>Availability rate: <strong>{{ summary.availability.availability_rate }}%</strong> of {{ summary.availability.total }} items</p>
+  <table><caption class="visually-hidden">Equipment by status</caption><thead><tr><th scope="col">Status</th><th scope="col">Count</th></tr></thead><tbody>
+  {% for s, n in summary.availability.by_status.items() %}<tr><td>{{ s.replace('_', ' ') }}</td><td>{{ n }}</td></tr>{% endfor %}</tbody></table>
+</section>
+<section class="card" aria-labelledby="r2"><h2 id="r2">Outstanding faults</h2>
+  <table><caption class="visually-hidden">Outstanding faults by severity</caption><thead><tr><th scope="col">Severity</th><th scope="col">Count</th></tr></thead><tbody>
+  {% for s, n in summary.faults.by_severity.items() %}<tr><td>{{ s }}</td><td>{{ n }}</td></tr>{% endfor %}</tbody></table>
+</section>
+<section class="card" aria-labelledby="r3"><h2 id="r3">Maintenance activity</h2>
+  <ul>{% for k, v in summary.maintenance.items() %}<li>{{ k.replace('_', ' ') }}: {{ v }}</li>{% endfor %}</ul>
+</section>
+{% endblock %}

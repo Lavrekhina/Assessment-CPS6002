@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Faults{% endblock %}
+{% block content %}
+<h1>Faults</h1>
+<table>
+  <caption>Reported faults</caption>
+  <thead><tr><th scope="col">Equipment</th><th scope="col">Severity</th><th scope="col">Description</th><th scope="col">Status</th><th scope="col">Reported</th>{% if can('fault:update') %}<th scope="col">Update</th>{% endif %}</tr></thead>
+  <tbody>
+  {% for f in items %}
+  <tr>
+    <td>{{ f.asset_tag }} {{ f.equipment_name }}</td><td>{{ f.severity }}</td><td>{{ f.description }}</td><td>{{ f.status }}</td><td>{{ f.created_at }} by {{ f.reporter }}</td>
+    {% if can('fault:update') %}<td>
+      {% if f.status != 'resolved' %}
+      <form method="post" action="{{ url_for('web.fault_update', fault_id=f.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label for="fs-{{ f.id }}">New status</label>
+        <select id="fs-{{ f.id }}" name="status">{% if f.status == 'open' %}<option value="in_progress">in progress</option>{% endif %}<option value="resolved">resolved</option></select>
+        <label for="fn-{{ f.id }}">Notes</label>
+        <input id="fn-{{ f.id }}" name="resolution_notes">
+        <button type="submit">Save</button>
+      </form>
+      {% else %}{{ f.resolution_notes }}{% endif %}
+    </td>{% endif %}
+  </tr>
+  {% else %}<tr><td colspan="6">No faults.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

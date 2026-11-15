@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Bookings{% endblock %}
+{% block content %}
+<h1>Bookings</h1>
+<table>
+  <caption>Active bookings</caption>
+  <thead><tr><th scope="col">Equipment</th><th scope="col">Start</th><th scope="col">End</th><th scope="col">Booked by</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+  <tbody>
+  {% for b in items %}
+  <tr>
+    <td>{{ b.asset_tag }} {{ b.equipment_name }}</td><td>{{ b.start_time }}</td><td>{{ b.end_time }}</td><td>{{ b.user_name }}</td>
+    <td><form method="post" action="{{ url_for('web.booking_cancel', booking_id=b.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button type="submit">Cancel</button></form></td>
+  </tr>
+  {% else %}<tr><td colspan="5">No active bookings.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

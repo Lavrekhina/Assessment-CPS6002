@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Maintenance{% endblock %}
+{% block content %}
+<h1>Maintenance</h1>
+<p><a href="?overdue=true">Show overdue only</a> · <a href="?">Show all</a></p>
+<table>
+  <caption>Maintenance tasks</caption>
+  <thead><tr><th scope="col">Equipment</th><th scope="col">Type</th><th scope="col">Date</th><th scope="col">Technician</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+  <tbody>
+  {% for t in items %}
+  <tr class="{{ 'overdue' if t.overdue }}">
+    <td>{{ t.asset_tag }} {{ t.equipment_name }}</td><td>{{ t.maintenance_type }}</td><td>{{ t.scheduled_date }}{% if t.overdue %} <strong>(overdue)</strong>{% endif %}</td>
+    <td>{{ t.technician_name or 'Unassigned' }}</td><td>{{ t.status.replace('_', ' ') }}</td>
+    <td>{% if can('maintenance:progress') and t.status != 'completed' %}
+      <form method="post" action="{{ url_for('web.maintenance_action', task_id=t.id, action='start' if t.status == 'scheduled' else 'complete') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit">{{ 'Start' if t.status == 'scheduled' else 'Complete' }}</button>
+      </form>{% endif %}</td>
+  </tr>
+  {% else %}<tr><td colspan="6">No maintenance tasks.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% if can('maintenance:schedule') %}
+<section aria-labelledby="sch-h" class="card">
+  <h2 id="sch-h">Schedule maintenance</h2>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label for="m-eq">Equipment</label>
+    <select id="m-eq" name="equipment_id">{% for e in equipment_items %}<option value="{{ e.id }}">{{ e.asset_tag }} {{ e.name }}</option>{% endfor %}</select>
+    <label for="m-type">Type</label>
+    <select id="m-type" name="maintenance_type">{% for t in types %}<option value="{{ t }}">{{ t }}</option>{% endfor %}</select>
+    <label for="m-date">Date</label>
+    <input id="m-date" name="scheduled_date" type="date" required>
+    <label for="m-tech">Technician</label>
+    <select id="m-tech" name="technician_id"><option value="">Unassigned</option>{% for t in technicians %}<option value="{{ t.id }}">{{ t.full_name }}</option>{% endfor %}</select>
+    <button type="submit">Schedule</button>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

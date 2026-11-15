@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Add equipment{% endblock %}
+{% block content %}
+<h1>Add equipment</h1>
+<form method="post" class="card narrow">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label for="asset_tag">Asset tag <span class="hint">(e.g. LAB-0123)</span></label>
+  <input id="asset_tag" name="asset_tag" value="{{ form.get('asset_tag', '') }}" required pattern="LAB-[0-9]{4}">
+  <label for="name">Name</label>
+  <input id="name" name="name" value="{{ form.get('name', '') }}" required maxlength="100">
+  <label for="location">Location</label>
+  <input id="location" name="location" value="{{ form.get('location', '') }}" required maxlength="100">
+  <label for="description">Description</label>
+  <textarea id="description" name="description" maxlength="500">{{ form.get('description', '') }}</textarea>
+  <button type="submit">Save</button>
+</form>
+{% endblock %}
