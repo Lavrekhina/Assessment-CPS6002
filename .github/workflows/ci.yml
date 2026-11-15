@@ -1,0 +1,151 @@
+# Multi-stage CI pipeline (Advanced level).
+#
+#   Stage 1  static      ruff lint + format check, bandit SAST, pip-audit dependency scan
+#   Stage 2  tests       unit + integration + security tests, branch coverage gate, JUnit/HTML reports
+#   Stage 3  e2e         Playwright journeys + axe accessibility checks against a live server
+#   Stage 4  mutation    mutmut mutation testing (nightly / manual - slow)
+#   Stage 5  perf        Locust load test with p95 threshold (nightly / manual)
+#
+# Every job uploads its reports as artifacts so they can be cited as evidence.
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  schedule:
+    - cron: "17 2 * * *"   # nightly: runs mutation + performance stages too
+  workflow_dispatch:
+    inputs:
+      run_slow:
+        description: "Run mutation and performance stages"
+        type: boolean
+        default: true
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.12"
+  COVERAGE_MIN: "60"   # ratchet: raise to 75 at M2 and 85 at M3 (see docs/test-plan.md)
+
+jobs:
+  static:
+    name: "Stage 1 · Static analysis"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ env.PYTHON_VERSION }}", cache: pip }
+      - run: pip install -r requirements-dev.txt
+      - name: Lint (ruff)
+        run: ruff check . --output-format=github
+      - name: SAST (bandit)
+        run: |
+          mkdir -p reports
+          bandit -c pyproject.toml -r app -f json -o reports/bandit.json || true
+          bandit -c pyproject.toml -r app -ll
+      - name: Dependency vulnerabilities (pip-audit)
+        run: pip-audit -r requirements.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: static-reports, path: reports/ }
+
+  tests:
+    name: "Stage 2 · Unit, integration & security tests (py${{ matrix.python }})"
+    needs: static
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]   # compatibility testing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python }}", cache: pip }
+      - run: pip install -r requirements-dev.txt
+      - name: Run tests with branch coverage gate
+        run: |
+          mkdir -p reports
+          pytest --cov=app --cov-branch \
+                 --cov-report=term-missing --cov-report=xml:reports/coverage.xml --cov-report=html:reports/htmlcov \
+                 --cov-fail-under=${{ env.COVERAGE_MIN }} \
+                 --junitxml=reports/junit.xml --html=reports/tests.html --self-contained-html
+      - name: Coverage summary
+        if: always() && matrix.python == '3.12'
+        run: |
+          echo "## Coverage" >> $GITHUB_STEP_SUMMARY
+          python -m coverage report --format=markdown >> $GITHUB_STEP_SUMMARY || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "test-reports-py${{ matrix.python }}", path: reports/ }
+
+  e2e:
+    name: "Stage 3 · E2E & accessibility"
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ env.PYTHON_VERSION }}", cache: pip }
+      - run: pip install -r requirements-dev.txt && playwright install --with-deps chromium
+      - name: Playwright + axe
+        run: |
+          mkdir -p reports
+          pytest tests/e2e -m "e2e" --junitxml=reports/e2e-junit.xml \
+                 --html=reports/e2e.html --self-contained-html \
+                 --screenshot=only-on-failure --tracing=retain-on-failure --output=reports/playwright
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: e2e-reports, path: reports/ }
+
+  mutation:
+    name: "Stage 4 · Mutation testing"
+    needs: tests
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_slow)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ env.PYTHON_VERSION }}", cache: pip }
+      - run: pip install -r requirements-dev.txt
+      - name: Run mutmut
+        run: |
+          mkdir -p reports
+          mutmut run || true
+          mutmut results > reports/mutmut-results.txt || true
+          cat reports/mutmut-results.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: mutation-reports, path: reports/ }
+
+  performance:
+    name: "Stage 5 · Performance (Locust)"
+    needs: tests
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_slow)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ env.PYTHON_VERSION }}", cache: pip }
+      - run: pip install -r requirements-dev.txt
+      - name: Start seeded server
+        run: |
+          # Throwaway credentials generated per run - nothing secret in the repo.
+          echo "LAB_SEED_PASSWORD=$(openssl rand -hex 12)" >> $GITHUB_ENV
+          echo "LAB_SECRET_KEY=$(openssl rand -hex 32)" >> $GITHUB_ENV
+      - run: |
+          export LAB_DATABASE=$RUNNER_TEMP/perf.sqlite
+          flask --app app seed-db
+          nohup flask --app app run --port 5000 > server.log 2>&1 &
+          sleep 3
+          mkdir -p reports
+          locust -f tests/performance/locustfile.py --host http://127.0.0.1:5000 \
+                 --headless -u 20 -r 5 -t 60s --csv reports/perf --html reports/perf.html
+          python scripts/check_perf.py reports/perf_stats.csv --p95-ms 300 --max-fail-ratio 0.01
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: perf-reports, path: "reports/\nserver.log" }
