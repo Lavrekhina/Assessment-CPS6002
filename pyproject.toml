@@ -42,5 +42,18 @@ ignore = ["S101"]  # assert is fine in tests
 exclude_dirs = ["tests", ".venv"]
 
 [tool.mutmut]
-paths_to_mutate = ["app/services/", "app/validation.py", "app/auth.py"]
-tests_dir = ["tests/unit/", "tests/integration/"]
+# Copy the whole package into mutmut's sandbox (app/__init__.py, db.py and
+# templates are needed for the tests to import and run), but only mutate the
+# business-logic modules: services/, validation.py and auth.py.
+source_paths = ["app/"]
+do_not_mutate = [
+    "app/__init__.py",
+    "app/api.py",
+    "app/web.py",
+    "app/db.py",
+    "app/errors.py",
+    "app/observability.py",
+]
+also_copy = ["tests/", "pyproject.toml"]
+pytest_add_cli_args_test_selection = ["tests/unit/", "tests/integration/"]
+debug = true

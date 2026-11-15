@@ -113,11 +113,26 @@ jobs:
         with: { python-version: "${{ env.PYTHON_VERSION }}", cache: pip }
       - run: pip install -r requirements-dev.txt
       - name: Run mutmut
+        # No "|| true" on the run: if mutmut itself crashes (e.g. the test
+        # suite cannot run in its sandbox) this stage must go red, not
+        # report a false green.
         run: |
           mkdir -p reports
-          mutmut run || true
+          mutmut run
           mutmut results > reports/mutmut-results.txt || true
+          mutmut export-cicd-stats || true
+          cp mutants/mutmut-cicd-stats.json reports/ 2>/dev/null || true
+          echo "## Mutation testing" >> $GITHUB_STEP_SUMMARY
+          cat reports/mutmut-cicd-stats.json >> $GITHUB_STEP_SUMMARY 2>/dev/null || true
           cat reports/mutmut-results.txt
+      - name: Fail if no mutant was actually tested
+        run: |
+          total=$(grep -c ":" reports/mutmut-results.txt || true)
+          unchecked=$(grep -c "not checked" reports/mutmut-results.txt || true)
+          echo "mutants listed=$total not_checked=$unchecked"
+          if [ "$total" -gt 0 ] && [ "$total" -eq "$unchecked" ]; then
+            echo "::error::mutmut generated mutants but tested none of them"; exit 1
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: mutation-reports, path: reports/ }
