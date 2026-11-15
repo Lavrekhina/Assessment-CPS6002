@@ -1,0 +1,16 @@
+-r requirements.txt
+# Test frameworks
+pytest>=8
+pytest-cov>=5
+pytest-html>=4
+hypothesis>=6          # property-based unit tests
+# Quality / security gates
+ruff>=0.6
+bandit>=1.7
+pip-audit>=2.7
+mutmut>=3              # mutation testing
+# E2E, accessibility, performance
+playwright>=1.45
+pytest-playwright>=0.5
+axe-playwright-python>=0.1.4
+locust>=2.29

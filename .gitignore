@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+instance/
+*.sqlite
+.coverage
+coverage.xml
+htmlcov/
+reports/
+mutants/
+.mutmut-cache
+.pytest_cache/
+.ruff_cache/
+test-results/
+playwright-report/
+.env
