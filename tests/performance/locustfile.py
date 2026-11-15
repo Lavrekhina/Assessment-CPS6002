@@ -20,7 +20,8 @@ class AcademicUser(HttpUser):
     wait_time = between(0.5, 2)
 
     def on_start(self):
-        self.client.post("/api/login", json={"username": random.choice(["acad1", "acad2"]), "password": PASSWORD})  # noqa: S311
+        username = random.choice(["acad1", "acad2"])  # noqa: S311 - not security sensitive
+        self.client.post("/api/login", json={"username": username, "password": PASSWORD})
 
     @task(5)
     def browse_equipment(self):
@@ -28,7 +29,8 @@ class AcademicUser(HttpUser):
 
     @task(3)
     def search(self):
-        self.client.get("/api/equipment", params={"q": random.choice(["scope", "LAB-00", "printer"])}, name="/api/equipment?q")  # noqa: S311
+        term = random.choice(["scope", "LAB-00", "printer"])  # noqa: S311 - not security sensitive
+        self.client.get("/api/equipment", params={"q": term}, name="/api/equipment?q")
 
     @task(1)
     def my_bookings(self):

@@ -59,7 +59,10 @@ def test_report_summary(as_admin):
     assert body["availability"]["total"] == 5
 
 
-@pytest.mark.parametrize("path", ["/", "/equipment", "/bookings", "/faults", "/maintenance", "/reports", "/equipment/1"])
+HTML_PAGES = ["/", "/equipment", "/bookings", "/faults", "/maintenance", "/reports", "/equipment/1"]
+
+
+@pytest.mark.parametrize("path", HTML_PAGES)
 def test_html_pages_render_for_admin(app, seed_password, path):
     c = app.test_client()
     c.get("/login")
