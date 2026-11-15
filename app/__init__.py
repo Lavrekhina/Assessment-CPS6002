@@ -6,7 +6,7 @@ system under test.
 """
 import os
 import secrets
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from flask import Flask
 
@@ -16,7 +16,7 @@ from .observability import init_observability
 
 
 def _utc_now():
-    return datetime.now(timezone.utc).replace(tzinfo=None)
+    return datetime.now(UTC).replace(tzinfo=None)
 
 
 def create_app(test_config=None):

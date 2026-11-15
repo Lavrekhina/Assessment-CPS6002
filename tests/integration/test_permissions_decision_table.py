@@ -26,8 +26,11 @@ DECISION_TABLE = [
 ROLE_USER = {"admin": "admin", "technician": "tech1", "academic": "acad1"}
 
 
+IDS = [f"{m.upper()} {p}" for m, p, *_ in DECISION_TABLE]
+
+
 @pytest.mark.parametrize("role", ROLE_USER)
-@pytest.mark.parametrize("method,path,body,allowed", DECISION_TABLE, ids=[f"{m.upper()} {p}" for m, p, *_ in DECISION_TABLE])
+@pytest.mark.parametrize("method,path,body,allowed", DECISION_TABLE, ids=IDS)
 def test_role_permissions(login, role, method, path, body, allowed):
     client = login(ROLE_USER[role])
     kwargs = {"json": body} if body is not None else {}
