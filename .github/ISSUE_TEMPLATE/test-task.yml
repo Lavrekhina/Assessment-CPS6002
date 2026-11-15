@@ -1,0 +1,14 @@
+name: Test task
+description: A planned testing activity
+labels: ["test-task"]
+body:
+  - type: input
+    id: trace
+    attributes: { label: Requirement / risk IDs, placeholder: "REQ-02, R02" }
+  - type: textarea
+    id: scope
+    attributes: { label: What will be tested and which technique (BVA, EP, decision table…) }
+    validations: { required: true }
+  - type: textarea
+    id: done
+    attributes: { label: Definition of done, value: "- [ ] Tests written and passing in CI\n- [ ] Traceability matrix updated\n- [ ] PR reviewed by another member" }

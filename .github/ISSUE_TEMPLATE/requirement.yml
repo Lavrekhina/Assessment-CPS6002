@@ -1,0 +1,8 @@
+name: Requirement / dev task
+description: Requirement change or development task
+labels: ["requirement"]
+body:
+  - type: textarea
+    id: desc
+    attributes: { label: Description and acceptance criteria }
+    validations: { required: true }

@@ -1,0 +1,27 @@
+name: Defect
+description: Report a defect found during testing
+title: "[DEF] "
+labels: ["defect", "needs-triage"]
+body:
+  - type: dropdown
+    id: severity
+    attributes: { label: Severity, options: [critical, high, medium, low] }
+    validations: { required: true }
+  - type: dropdown
+    id: found_via
+    attributes: { label: Found via, options: [unit test, integration test, exploratory, e2e/a11y, security, performance/reliability, mutation analysis, code review] }
+    validations: { required: true }
+  - type: input
+    id: trace
+    attributes: { label: Requirement / risk IDs, placeholder: "REQ-02, R01" }
+  - type: textarea
+    id: steps
+    attributes: { label: Steps to reproduce, description: Include the failing test node ID if there is one. }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: Expected vs actual }
+    validations: { required: true }
+  - type: textarea
+    id: evidence
+    attributes: { label: Evidence, description: "Logs (with X-Request-ID), screenshots, CI run link, commit SHA" }
