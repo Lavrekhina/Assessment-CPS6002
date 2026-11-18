@@ -110,3 +110,50 @@ def test_out_of_service_equipment_cannot_be_booked(as_admin, as_academic):
     response = as_academic.post("/api/bookings", json=booking)
 
     assert response.status_code == 409, response.get_json()
+
+
+
+@pytest.mark.parametrize(
+    "end_time, expected_status",
+    [
+        ("2026-12-03T10:29", 422),  # 29 min: reject
+        ("2026-12-03T10:30", 201),  # 30 min: accept
+        ("2026-12-03T10:31", 201),  # 31 min: accept
+        ("2026-12-10T09:59", 201),  # 167h 59m: accept
+        ("2026-12-10T10:00", 201),  # 168h: accept
+        ("2026-12-10T10:01", 422),  # 168h 1m: reject
+    ]
+)
+def test_booking_duration_boundaries(as_academic, end_time, expected_status):
+    """REQ-02 BR-B3: booking duration must be 30 minutes to 168 hours."""
+
+    booking = {
+        "equipment_id": 1,
+        "start_time": "2026-12-03T10:00",
+        "end_time": end_time
+    }
+
+    response = as_academic.post("/api/bookings", json=booking)
+
+    assert response.status_code == expected_status, response.get_json()
+
+
+@pytest.mark.parametrize(
+    "start_time, end_time",
+    [
+        ("2026-12-03T14:00", "2026-12-03T14:00"),
+        ("2026-12-03T14:00", "2026-12-03T13:00"),
+    ]
+)
+def test_invalid_booking_time_order(as_academic, start_time, end_time):
+    """REQ-02 BR-B1: booking start time must be before end time."""
+
+    booking = {
+        "equipment_id": 1,
+        "start_time": start_time,
+        "end_time": end_time
+    }
+
+    response = as_academic.post("/api/bookings", json=booking)
+
+    assert response.status_code == 422, response.get_json()
