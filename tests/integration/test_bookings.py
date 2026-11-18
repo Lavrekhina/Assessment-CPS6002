@@ -157,3 +157,40 @@ def test_invalid_booking_time_order(as_academic, start_time, end_time):
     response = as_academic.post("/api/bookings", json=booking)
 
     assert response.status_code == 422, response.get_json()
+
+
+
+BOOKING_STATUS_TABLE = [
+    ("available", 201),
+    ("booked", 201),
+    ("out_of_service", 409),
+]
+
+
+
+@pytest.mark.parametrize(
+    "equipment_status, expected_status",
+    BOOKING_STATUS_TABLE
+)
+def test_booking_equipment_status_decision_table(
+    as_admin, as_academic, equipment_status, expected_status
+):
+    """REQ-02 BR-B4: booking outcomes depend on equipment status."""
+
+    if equipment_status != "available":
+        status_response = as_admin.post(
+            "/api/equipment/4/status",
+            json={"status": equipment_status}
+        )
+
+        assert status_response.status_code == 200, status_response.get_json()
+
+    booking = {
+        "equipment_id": 4,
+        "start_time": "2026-12-03T10:00",
+        "end_time": "2026-12-03T11:00"
+    }
+
+    response = as_academic.post("/api/bookings", json=booking)
+
+    assert response.status_code == expected_status, response.get_json()
