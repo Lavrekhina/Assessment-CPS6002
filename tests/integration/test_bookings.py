@@ -1,9 +1,12 @@
 
 """Integration tests for LEMMS booking requirements (REQ-02)."""
 
+from datetime import datetime
+
 import pytest
 
 pytestmark = pytest.mark.integration
+
 
 
 def test_valid_booking(as_academic):
@@ -321,8 +324,6 @@ def test_admin_can_cancel_other_users_booking(as_admin, as_academic):
     )
 
     assert cancel_response.status_code == 200, cancel_response.get_json()
-
-from datetime import datetime
 
 
 def test_past_booking_cannot_be_cancelled(as_academic, clock):
