@@ -194,3 +194,191 @@ def test_booking_equipment_status_decision_table(
     response = as_academic.post("/api/bookings", json=booking)
 
     assert response.status_code == expected_status, response.get_json()
+
+
+
+@pytest.mark.parametrize(
+    "equipment_status, overlap, expected_status",
+    [
+        ("available", False, 201),
+        ("available", True, 409),
+        ("booked", False, 201),
+        ("booked", True, 409),
+    ]
+)
+def test_booking_conflict_decision_table(
+    as_admin, as_academic, equipment_status, overlap, expected_status
+):
+    """REQ-02 BR-B4/BR-B5: equipment status and booking conflicts."""
+
+    if overlap:
+        first_booking = {
+            "equipment_id": 4,
+            "start_time": "2026-12-03T10:00",
+            "end_time": "2026-12-03T12:00"
+        }
+
+        first_response = as_academic.post(
+            "/api/bookings", json=first_booking
+        )
+
+        assert first_response.status_code == 201, first_response.get_json()
+
+    if equipment_status == "booked":
+        status_response = as_admin.post(
+            "/api/equipment/4/status",
+            json={"status": "booked"}
+        )
+
+        assert status_response.status_code == 200, status_response.get_json()
+
+    booking = {
+        "equipment_id": 4,
+        "start_time": "2026-12-03T11:00" if overlap else "2026-12-03T13:00",
+        "end_time": "2026-12-03T14:00"
+    }
+
+    response = as_academic.post("/api/bookings", json=booking)
+
+    assert response.status_code == expected_status, response.get_json()
+
+def test_booking_owner_can_cancel(as_academic):
+    """REQ-02 BR-B6: booking owners can cancel their bookings."""
+
+    booking = {
+        "equipment_id": 1,
+        "start_time": "2026-12-04T10:00",
+        "end_time": "2026-12-04T12:00"
+    }
+
+    create_response = as_academic.post(
+        "/api/bookings",
+        json=booking
+    )
+
+    assert create_response.status_code == 201, create_response.get_json()
+
+    booking_id = create_response.get_json()["id"]
+
+    cancel_response = as_academic.post(
+        f"/api/bookings/{booking_id}/cancel"
+    )
+
+    assert cancel_response.status_code == 200, cancel_response.get_json()
+
+    cancelled_booking = cancel_response.get_json()
+
+    assert cancelled_booking["status"] == "cancelled"
+
+
+def test_other_academic_cannot_cancel_booking(login):
+    """REQ-02 BR-B6: another academic cannot cancel someone else's booking."""
+
+    academic1 = login("acad1")
+    academic2 = login("acad2")
+
+    booking = {
+        "equipment_id": 1,
+        "start_time": "2026-12-04T10:00",
+        "end_time": "2026-12-04T12:00"
+    }
+
+    create_response = academic1.post(
+        "/api/bookings",
+        json=booking
+    )
+
+    assert create_response.status_code == 201, create_response.get_json()
+
+    booking_id = create_response.get_json()["id"]
+
+    cancel_response = academic2.post(
+        f"/api/bookings/{booking_id}/cancel"
+    )
+
+    assert cancel_response.status_code == 403, cancel_response.get_json()
+
+def test_admin_can_cancel_other_users_booking(as_admin, as_academic):
+    """REQ-02 BR-B6: administrators can cancel another user's booking."""
+
+    booking = {
+        "equipment_id": 1,
+        "start_time": "2026-12-04T10:00",
+        "end_time": "2026-12-04T12:00"
+    }
+
+    create_response = as_academic.post(
+        "/api/bookings",
+        json=booking
+    )
+
+    assert create_response.status_code == 201, create_response.get_json()
+
+    booking_id = create_response.get_json()["id"]
+
+    cancel_response = as_admin.post(
+        f"/api/bookings/{booking_id}/cancel"
+    )
+
+    assert cancel_response.status_code == 200, cancel_response.get_json()
+
+from datetime import datetime
+
+
+def test_past_booking_cannot_be_cancelled(as_academic, clock):
+    """REQ-02 BR-B6: past bookings cannot be cancelled."""
+
+    booking = {
+        "equipment_id": 1,
+        "start_time": "2026-12-04T10:00",
+        "end_time": "2026-12-04T12:00"
+    }
+
+    create_response = as_academic.post(
+        "/api/bookings",
+        json=booking
+    )
+
+    assert create_response.status_code == 201, create_response.get_json()
+
+    booking_id = create_response.get_json()["id"]
+
+    clock.set(datetime(2026, 12, 5, 9, 0))
+
+    cancel_response = as_academic.post(
+        f"/api/bookings/{booking_id}/cancel"
+    )
+
+    assert cancel_response.status_code == 409, cancel_response.get_json()
+
+def test_booking_cannot_be_cancelled_twice(as_academic):
+    """REQ-02 BR-B6: an already cancelled booking cannot be cancelled again."""
+
+    booking = {
+        "equipment_id": 1,
+        "start_time": "2026-12-04T10:00",
+        "end_time": "2026-12-04T12:00"
+    }
+
+    create_response = as_academic.post(
+        "/api/bookings",
+        json=booking
+    )
+
+    assert create_response.status_code == 201, create_response.get_json()
+
+    booking_id = create_response.get_json()["id"]
+
+    first_cancel = as_academic.post(
+        f"/api/bookings/{booking_id}/cancel"
+    )
+
+    assert first_cancel.status_code == 200, first_cancel.get_json()
+
+    second_cancel = as_academic.post(
+        f"/api/bookings/{booking_id}/cancel"
+    )
+
+    assert second_cancel.status_code == 409, second_cancel.get_json()
+
+
