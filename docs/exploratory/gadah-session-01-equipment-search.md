@@ -4,9 +4,9 @@
 
 **Tester:** Gadah Bengalha
 **Date:** 19 November 2026
-**Duration:** 45 minutes (planned)
-**Session start time:** 11:48 GMT
-**Session end time:** To be recorded
+**Duration:** 49 minutes (actual)
+**Session end time:** 12:37 GMT
+**Session status:** Completed
 **Session status:** In progress
 **Build/commit:** 15d61f0766852cb5c7aab18df7b37d22b7e58143
 **Role used:** Admin
@@ -25,6 +25,15 @@
 | 12:09 | Q3-EXP-008: Applied the "booked" status filter with an empty search field. Expected zero matching records because all five existing equipment records were marked "available". Actual: 0 item(s) displayed with the message "No equipment matches your search." PASS. Evidence: Q3-EXP-008-Booked-Status-Filter.png | No | No |
 | 12:10 | Q3-EXP-009: Applied the "under maintenance" status filter with an empty search field. Expected zero matching records because all five existing equipment records were marked "available". Actual: 0 item(s) displayed with the message "No equipment matches your search." PASS. Evidence: Q3-EXP-009-Under-Maintenance-Filter.png | No | No |
 | 12:13 | Q3-EXP-010: Applied the "out of service" status filter with an empty search field. Expected zero matching records because all five existing equipment records were marked "available". Actual: 0 item(s) displayed with the message "No equipment matches your search." PASS. Evidence: Q3-EXP-010-Out-of-Service-Filter.png | No | No |
+| 12:19 | Q3-EXP-011: Searched "Oscilloscope" with the "available" status filter selected. Expected exactly one matching equipment record (LAB-0001, Room E101, available). Actual: One correct matching record displayed. PASS. Evidence: Q3-EXP-011-Combined-Search-Available.png | No | No |
+| 12:25 | Q3-EXP-012: Searched for "  Oscilloscope  " with two leading and two trailing spaces and status "Any". Expected the system to ignore surrounding whitespace and return the matching Oscilloscope record (LAB-0001, Room E101, available). Actual: One correct matching record displayed. PASS. Evidence: Q3-EXP-012-Whitespace-Search.png | No | No |
+
+
+
+
+
+
+
 ## Bugs raised
 ## Issues / usability concerns (Nielsen heuristic violated)
 ## Coverage achieved & what's left to explore
