@@ -37,3 +37,18 @@ def test_validate_string_valid(value, expected):
 def test_validate_string_invalid(value):
     with pytest.raises(ValidationError):
         validate_string(value, "name", 1, 100)
+
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "2026-02-30T10:00",          # impossible date (30 February)
+        "2026-12-01 10:00",          # wrong separator (space instead of T)
+        "not a date",                # wrong format entirely
+        "2026-12-01T10:00garbage",   # valid start + trailing junk
+    ],
+)
+def test_parse_datetime_rejects_invalid(value):
+    with pytest.raises(ValidationError):
+        parse_datetime(value, "start_time")
