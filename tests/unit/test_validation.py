@@ -100,3 +100,11 @@ def test_validate_asset_tag_valid(value, expected):
 def test_validate_asset_tag_invalid(value):
     with pytest.raises(ValidationError):
         validate_asset_tag(value)
+
+
+@pytest.mark.regression
+@pytest.mark.parametrize("value", ["LAB-١٢٣٤", "LAB-０００１", "LAB-٠٠٠١"])
+def test_asset_tag_rejects_non_ascii_digits(value):
+    """DEF-004: only ASCII digits 0-9 are allowed, so look-alike tags cannot bypass uniqueness."""
+    with pytest.raises(ValidationError):
+        validate_asset_tag(value)
