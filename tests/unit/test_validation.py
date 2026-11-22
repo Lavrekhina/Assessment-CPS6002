@@ -5,7 +5,7 @@ Technique: equivalence partitioning (P1-P5) + boundary value analysis (0/1/100/1
 import pytest
 
 from app.errors import ValidationError
-from app.validation import validate_string
+from app.validation import parse_datetime, validate_string
 
 pytestmark = pytest.mark.unit
 
