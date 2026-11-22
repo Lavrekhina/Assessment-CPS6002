@@ -7,7 +7,7 @@ from datetime import datetime
 import pytest
 
 from app.errors import ValidationError
-from app.validation import parse_datetime, validate_string
+from app.validation import parse_datetime, validate_asset_tag, validate_string
 
 pytestmark = pytest.mark.unit
 
@@ -68,3 +68,35 @@ def test_parse_datetime_rejects_trailing_junk(value):
 def test_parse_datetime_accepts_valid(value):
     """The DEF-003 fix must not break valid inputs (optional seconds, surrounding spaces)."""
     assert parse_datetime(value, "start_time") == datetime(2026, 12, 1, 10, 0)
+
+
+@pytest.mark.parametrize(
+    "value, expected",
+    [
+        ("LAB-0001", "LAB-0001"),      # T1 correct format
+        ("lab-0001", "LAB-0001"),      # T2 lowercase is normalised
+        (" LAB-0001 ", "LAB-0001"),    # T3 surrounding spaces stripped
+        ("LAB-9999", "LAB-9999"),      # boundary: highest number
+    ],
+)
+def test_validate_asset_tag_valid(value, expected):
+    assert validate_asset_tag(value) == expected
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "LAB-001",      # T4 3 digits
+        "LAB-00001",    # T5 5 digits
+        "LAB0001",      # T6 no dash
+        "LAB-000A",     # T7 letter
+        "ABC-0001",     # T8 wrong prefix
+        "",             # empty
+        None,           # not text
+        "LAB-١٢٣٤",     # T9 Arabic-Indic digits
+        "LAB-０００１",   # T9 full-width digits (look like 0001)
+    ],
+)
+def test_validate_asset_tag_invalid(value):
+    with pytest.raises(ValidationError):
+        validate_asset_tag(value)
