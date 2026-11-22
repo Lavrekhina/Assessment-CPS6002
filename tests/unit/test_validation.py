@@ -2,6 +2,8 @@
 
 Technique: equivalence partitioning (P1-P5) + boundary value analysis (0/1/100/101).
 """
+from datetime import datetime
+
 import pytest
 
 from app.errors import ValidationError
@@ -52,3 +54,17 @@ def test_validate_string_invalid(value):
 def test_parse_datetime_rejects_invalid(value):
     with pytest.raises(ValidationError):
         parse_datetime(value, "start_time")
+
+
+@pytest.mark.regression
+@pytest.mark.parametrize("value", ["2026-12-01T10:00garbage", "2026-12-01T10:00:59x", "2026-12-01T10:00:5"])
+def test_parse_datetime_rejects_trailing_junk(value):
+    """DEF-003 (#35): characters after the date-time must not be silently ignored."""
+    with pytest.raises(ValidationError):
+        parse_datetime(value, "start_time")
+
+
+@pytest.mark.parametrize("value", ["2026-12-01T10:00", "2026-12-01T10:00:59", "  2026-12-01T10:00  "])
+def test_parse_datetime_accepts_valid(value):
+    """The DEF-003 fix must not break valid inputs (optional seconds, surrounding spaces)."""
+    assert parse_datetime(value, "start_time") == datetime(2026, 12, 1, 10, 0)

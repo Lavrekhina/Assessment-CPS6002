@@ -6,6 +6,8 @@ from .errors import ValidationError
 
 ASSET_TAG_RE = re.compile(r"^LAB-\d{4}$")
 DATETIME_FORMAT = "%Y-%m-%dT%H:%M"
+# The whole value must be a date-time; optional seconds (some browsers send them).
+DATETIME_RE = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?")
 
 
 def require_fields(data, fields):
@@ -56,8 +58,11 @@ def parse_datetime(value, field):
         return value
     if not isinstance(value, str):
         raise ValidationError(f"{field} must be a date-time string.", {"field": field})
+    text = value.strip()
     try:
-        return datetime.strptime(value.strip()[:16], DATETIME_FORMAT)
+        if not DATETIME_RE.fullmatch(text):
+            raise ValueError("not a date-time")
+        return datetime.strptime(text[:16], DATETIME_FORMAT)
     except ValueError:
         raise ValidationError(
             f"{field} must use the format YYYY-MM-DDTHH:MM.", {"field": field}
