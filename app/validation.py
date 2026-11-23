@@ -4,7 +4,7 @@ from datetime import date, datetime
 
 from .errors import ValidationError
 
-ASSET_TAG_RE = re.compile(r"^LAB-\d{4}$")
+ASSET_TAG_RE = re.compile(r"^LAB-[0-9]{4}$")  # ASCII digits only (DEF-004)
 DATETIME_FORMAT = "%Y-%m-%dT%H:%M"
 # The whole value must be a date-time; optional seconds (some browsers send them).
 DATETIME_RE = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?")
