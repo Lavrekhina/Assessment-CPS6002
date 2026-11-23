@@ -1,4 +1,3 @@
-
 """Integration tests for LEMMS booking requirements (REQ-02)."""
 
 from datetime import datetime
@@ -49,6 +48,20 @@ def test_overlapping_booking_rejected(as_academic):
     )
 
     assert second_response.status_code == 409
+
+
+def test_booking_start_exactly_now(as_academic):
+    """REQ-02 BR-B2: a booking starting exactly at the current time is valid."""
+
+    booking = {
+        "equipment_id": 1,
+        "start_time": "2026-12-01T09:00",
+        "end_time": "2026-12-01T10:00"
+    }
+
+    response = as_academic.post("/api/bookings", json=booking)
+
+    assert response.status_code == 201, response.get_json()
 
 
 def test_past_booking_rejected(as_academic):
@@ -160,25 +173,27 @@ def test_invalid_booking_time_order(as_academic, start_time, end_time):
     response = as_academic.post("/api/bookings", json=booking)
 
     assert response.status_code == 422, response.get_json()
-
+    assert response.get_json()["error"]["details"]["rule"] == "BR-B1"
 
 
 BOOKING_STATUS_TABLE = [
-    ("available", 201),
-    ("booked", 201),
-    ("out_of_service", 409),
+    ("academic", "available", 201),
+    ("academic", "booked", 201),
+    ("academic", "out_of_service", 409),
+    ("academic", "under_maintenance", 409),
+    ("technician", "available", 403),
 ]
 
 
 
 @pytest.mark.parametrize(
-    "equipment_status, expected_status",
+    "role, equipment_status, expected_status",
     BOOKING_STATUS_TABLE
 )
 def test_booking_equipment_status_decision_table(
-    as_admin, as_academic, equipment_status, expected_status
+    as_admin, as_academic, as_tech, role, equipment_status, expected_status
 ):
-    """REQ-02 BR-B4: booking outcomes depend on equipment status."""
+    """REQ-02 BR-B4: booking outcomes depend on status and user role."""
 
     if equipment_status != "available":
         status_response = as_admin.post(
@@ -194,7 +209,8 @@ def test_booking_equipment_status_decision_table(
         "end_time": "2026-12-03T11:00"
     }
 
-    response = as_academic.post("/api/bookings", json=booking)
+    booking_client = as_tech if role == "technician" else as_academic
+    response = booking_client.post("/api/bookings", json=booking)
 
     assert response.status_code == expected_status, response.get_json()
 
@@ -301,6 +317,21 @@ def test_other_academic_cannot_cancel_booking(login):
 
     assert cancel_response.status_code == 403, cancel_response.get_json()
 
+
+def test_technician_cannot_create_booking(as_tech):
+    """REQ-02: technicians cannot create bookings."""
+
+    booking = {
+        "equipment_id": 4,
+        "start_time": "2026-12-03T10:00",
+        "end_time": "2026-12-03T11:00"
+    }
+
+    response = as_tech.post("/api/bookings", json=booking)
+
+    assert response.status_code == 403, response.get_json()
+
+
 def test_admin_can_cancel_other_users_booking(as_admin, as_academic):
     """REQ-02 BR-B6: administrators can cancel another user's booking."""
 
@@ -381,5 +412,3 @@ def test_booking_cannot_be_cancelled_twice(as_academic):
     )
 
     assert second_cancel.status_code == 409, second_cancel.get_json()
-
-

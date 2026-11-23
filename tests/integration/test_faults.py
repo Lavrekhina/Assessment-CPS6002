@@ -6,7 +6,7 @@ import pytest
 pytestmark = pytest.mark.integration
 
 
-def test_critical_fault_sets_equipment_out_of_service(as_academic, as_admin):
+def test_critical_fault_sets_equipment_out_of_service(as_academic):
     """BR-F2: a critical fault makes equipment unavailable."""
 
     fault = {
@@ -26,7 +26,6 @@ def test_critical_fault_sets_equipment_out_of_service(as_academic, as_admin):
 
     assert reported_fault["status"] == "open"
 
-
     equipment_response = as_academic.get("/api/equipment/1")
 
     assert equipment_response.status_code == 200, equipment_response.get_json()
@@ -34,7 +33,6 @@ def test_critical_fault_sets_equipment_out_of_service(as_academic, as_admin):
     equipment = equipment_response.get_json()
 
     assert equipment["status"] == "out_of_service"
-
 
     booking = {
         "equipment_id": 1,
@@ -48,3 +46,4 @@ def test_critical_fault_sets_equipment_out_of_service(as_academic, as_admin):
     )
 
     assert booking_response.status_code == 409, booking_response.get_json()
+
