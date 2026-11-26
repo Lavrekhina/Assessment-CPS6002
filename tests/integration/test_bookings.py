@@ -76,6 +76,7 @@ def test_past_booking_rejected(as_academic):
     response = as_academic.post("/api/bookings", json=booking)
 
     assert response.status_code == 422, response.get_json()
+    assert response.get_json()["error"]["details"]["rule"] == "BR-B2"
 
 
 def test_touching_bookings_allowed(as_academic):
@@ -153,6 +154,9 @@ def test_booking_duration_boundaries(as_academic, end_time, expected_status):
 
     assert response.status_code == expected_status, response.get_json()
 
+    if expected_status == 422:
+        assert response.get_json()["error"]["details"]["rule"] == "BR-B3"
+
 
 @pytest.mark.parametrize(
     "start_time, end_time",
@@ -203,6 +207,7 @@ def test_booking_equipment_status_decision_table(
 
         assert status_response.status_code == 200, status_response.get_json()
 
+
     booking = {
         "equipment_id": 4,
         "start_time": "2026-12-03T10:00",
@@ -210,9 +215,13 @@ def test_booking_equipment_status_decision_table(
     }
 
     booking_client = as_tech if role == "technician" else as_academic
+
     response = booking_client.post("/api/bookings", json=booking)
 
     assert response.status_code == expected_status, response.get_json()
+
+    if expected_status == 409:
+        assert response.get_json()["error"]["details"]["rule"] == "BR-B4"
 
 
 
@@ -260,6 +269,9 @@ def test_booking_conflict_decision_table(
     response = as_academic.post("/api/bookings", json=booking)
 
     assert response.status_code == expected_status, response.get_json()
+
+    if overlap:
+        assert response.get_json()["error"]["details"]["rule"] == "BR-B5"
 
 def test_booking_owner_can_cancel(as_academic):
     """REQ-02 BR-B6: booking owners can cancel their bookings."""
@@ -412,3 +424,141 @@ def test_booking_cannot_be_cancelled_twice(as_academic):
     )
 
     assert second_cancel.status_code == 409, second_cancel.get_json()
+
+
+def test_booking_persists_in_database(as_academic):
+    """REQ-02: a created booking can be retrieved from storage."""
+
+    # Step 1: Create a booking
+    booking = {
+        "equipment_id": 1,
+        "start_time": "2026-12-06T10:00",
+        "end_time": "2026-12-06T12:00"
+    }
+
+    create_response = as_academic.post(
+        "/api/bookings",
+        json=booking
+    )
+
+    assert create_response.status_code == 201, create_response.get_json()
+
+    # Step 2: Save the booking ID returned by the API
+    booking_id = create_response.get_json()["id"]
+
+    # Step 3: Retrieve bookings using a separate API request
+    list_response = as_academic.get(
+        "/api/bookings?equipment_id=1"
+    )
+
+    assert list_response.status_code == 200, list_response.get_json()
+
+    saved_bookings = list_response.get_json()
+
+    # Step 4: Find the booking we created
+    matching_bookings = [
+        item for item in saved_bookings
+        if item["id"] == booking_id
+    ]
+
+    assert len(matching_bookings) == 1
+
+    # Step 5: Verify the stored booking details
+    saved_booking = matching_bookings[0]
+
+    assert saved_booking["equipment_id"] == 1
+    assert saved_booking["start_time"] == booking["start_time"]
+    assert saved_booking["end_time"] == booking["end_time"]
+
+def test_cancelled_booking_releases_time_slot(as_academic):
+    """BR-B5/BR-B6: cancelled bookings must not block new bookings."""
+
+    booking = {
+        "equipment_id": 1,
+        "start_time": "2026-12-05T10:00",
+        "end_time": "2026-12-05T12:00"
+    }
+
+    first_response = as_academic.post("/api/bookings", json=booking)
+    assert first_response.status_code == 201, first_response.get_json()
+
+    booking_id = first_response.get_json()["id"]
+
+    cancel_response = as_academic.post(
+        f"/api/bookings/{booking_id}/cancel"
+    )
+    assert cancel_response.status_code == 200, cancel_response.get_json()
+
+    second_response = as_academic.post("/api/bookings", json=booking)
+    assert second_response.status_code == 201, second_response.get_json()
+
+    assert second_response.get_json()["id"] != booking_id
+
+
+def test_cannot_delete_equipment_with_future_booking(as_admin, as_academic):
+    """Equipment with an upcoming active booking must not be deleted."""
+
+    booking = {
+        "equipment_id": 1,
+        "start_time": "2026-12-05T10:00",
+        "end_time": "2026-12-05T12:00",
+    }
+
+    # Academic creates a future booking.
+    booking_response = as_academic.post("/api/bookings", json=booking)
+
+    assert booking_response.status_code == 201, booking_response.get_json()
+
+    # Admin attempts to delete the booked equipment.
+    delete_response = as_admin.delete("/api/equipment/1")
+
+    # Deletion must be rejected.
+    assert delete_response.status_code == 409, delete_response.get_json()
+
+    # Verify that the equipment still exists.
+    equipment_response = as_admin.get("/api/equipment/1")
+
+    assert equipment_response.status_code == 200
+
+
+def test_booking_persists_across_new_client(app, as_academic, login):
+    """Verify a booking remains available to a new authenticated client."""
+
+    booking = {
+        "equipment_id": 1,
+        "start_time": "2026-12-05T10:00",
+        "end_time": "2026-12-05T12:00",
+    }
+
+    # Create a booking using the first client.
+    create_response = as_academic.post("/api/bookings", json=booking)
+
+    assert create_response.status_code == 201, create_response.get_json()
+
+    booking_id = create_response.get_json()["id"]
+
+    # Create a separate authenticated Flask test client.
+    new_client = login("acad1")
+
+    # Retrieve bookings through the new client.
+    list_response = new_client.get("/api/bookings?equipment_id=1")
+
+    assert list_response.status_code == 200, list_response.get_json()
+
+    bookings = list_response.get_json()
+
+    # Confirm the original booking still exists.
+    matching_bookings = [
+        item for item in bookings
+        if item["id"] == booking_id
+    ]
+
+    assert len(matching_bookings) == 1
+
+    saved_booking = matching_bookings[0]
+
+    assert saved_booking["equipment_id"] == 1
+    assert saved_booking["start_time"] == "2026-12-05T10:00"
+    assert saved_booking["end_time"] == "2026-12-05T12:00"
+
+
