@@ -1,0 +1,8 @@
+........................................................................ [ 41%]
+........................................................................ [ 83%]
+............................                                             [100%]
+============================= slowest 3 durations ==============================
+0.05s setup    tests/integration/test_bookings.py::test_booking_duration_boundaries[2026-12-03T10:30-201]
+0.03s setup    tests/integration/test_bookings.py::test_valid_booking
+0.03s setup    tests/integration/test_permissions_decision_table.py::test_role_permissions[POST /api/maintenance-technician]
+172 passed, 6 deselected in 1.36s

@@ -52,7 +52,9 @@ def app(tmp_path, clock, seed_password):
     )
     with app.app_context():
         init_db()
-        seed_db(seed_password)
+        # Fast, insecure hashing for TESTS ONLY: production keeps werkzeug's default
+        # (scrypt, ~70 ms per hash). See DEF-005.
+        seed_db(seed_password, hash_method="pbkdf2:sha256:1")
     return app
 
 
