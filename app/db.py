@@ -90,7 +90,7 @@ def init_db():
     conn.commit()
 
 
-def seed_db(password):
+def seed_db(password, hash_method=None):
     """Insert synthetic demo data. The password is supplied by the caller
     (environment variable or test fixture) and is never stored in the repo."""
     from .services import equipment as equipment_svc
@@ -106,7 +106,7 @@ def seed_db(password):
     for username, full_name, role in users:
         conn.execute(
             "INSERT OR IGNORE INTO users (username, full_name, password_hash, role) VALUES (?, ?, ?, ?)",
-            (username, full_name, generate_password_hash(password), role),
+            (username, full_name, generate_password_hash(password, **({"method": hash_method} if hash_method else {})), role),
         )
     conn.commit()
 

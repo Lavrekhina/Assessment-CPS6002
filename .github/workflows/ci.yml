@@ -106,7 +106,7 @@ jobs:
     needs: tests
     if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_slow)
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 100   # DEF-005: was 60; runs exceeded it as the suite grew
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -118,13 +118,20 @@ jobs:
         # report a false green.
         run: |
           mkdir -p reports
-          mutmut run
+          # DEF-005: stop mutmut before the job limit so partial results are
+          # still exported and uploaded; the step still fails on timeout.
+          set +e
+          timeout 85m mutmut run
+          rc=$?
+          set -e
           mutmut results > reports/mutmut-results.txt || true
           mutmut export-cicd-stats || true
           cp mutants/mutmut-cicd-stats.json reports/ 2>/dev/null || true
           echo "## Mutation testing" >> $GITHUB_STEP_SUMMARY
           cat reports/mutmut-cicd-stats.json >> $GITHUB_STEP_SUMMARY 2>/dev/null || true
           cat reports/mutmut-results.txt
+          if [ "$rc" -eq 124 ]; then echo "::error::mutmut exceeded 85 min - partial results uploaded"; fi
+          exit $rc
       - name: Fail if no mutant was actually tested
         run: |
           total=$(grep -c ":" reports/mutmut-results.txt || true)
