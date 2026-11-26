@@ -96,6 +96,11 @@ def seed_db(password, hash_method=None):
     from .services import equipment as equipment_svc
 
     conn = get_db()
+
+    def _hash(pw):
+        # Tests pass a fast method (DEF-005); production uses werkzeug's default.
+        return generate_password_hash(pw, method=hash_method) if hash_method else generate_password_hash(pw)
+
     users = [
         ("admin", "Ada Admin", "admin"),
         ("tech1", "Tom Technician", "technician"),
@@ -106,7 +111,7 @@ def seed_db(password, hash_method=None):
     for username, full_name, role in users:
         conn.execute(
             "INSERT OR IGNORE INTO users (username, full_name, password_hash, role) VALUES (?, ?, ?, ?)",
-            (username, full_name, generate_password_hash(password, **({"method": hash_method} if hash_method else {})), role),
+            (username, full_name, _hash(password), role),
         )
     conn.commit()
 
