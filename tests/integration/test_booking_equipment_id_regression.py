@@ -2,13 +2,23 @@
 
 import pytest
 
+from app.db import get_db
+
 
 @pytest.mark.regression
-def test_booking_rejects_fractional_equipment_id(as_academic):
-    """DEF-008, REQ-08: fractional equipment IDs must be rejected."""
+@pytest.mark.parametrize("invalid_id", [1.9, True])
+def test_booking_rejects_invalid_equipment_id(
+    app, as_academic, invalid_id
+):
+    """DEF-008, REQ-08: invalid IDs must not create bookings."""
+
+    with app.app_context():
+        before = get_db().execute(
+            "SELECT COUNT(*) FROM bookings"
+        ).fetchone()[0]
 
     booking = {
-        "equipment_id": 1.9,
+        "equipment_id": invalid_id,
         "start_time": "2026-12-05T10:00",
         "end_time": "2026-12-05T12:00",
     }
@@ -18,3 +28,10 @@ def test_booking_rejects_fractional_equipment_id(as_academic):
     assert response.status_code == 422, response.get_json()
     assert response.is_json
     assert response.get_json()["error"]["code"] == "validation_error"
+
+    with app.app_context():
+        after = get_db().execute(
+            "SELECT COUNT(*) FROM bookings"
+        ).fetchone()[0]
+
+    assert before == after

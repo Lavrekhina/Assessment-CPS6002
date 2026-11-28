@@ -28,3 +28,17 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 - How I reviewed it: I compared every boundary in the tests with the actual code, ran all the tests on my laptop and in CI, and checked that each failing case gave the correct rule ID.
 - Problems found in the AI output: None in these tests. Separately, my own tests found two bugs (DEF-003, DEF-004) in the AI-generated app code.
 - PRs: #34, #36, #38, #39
+
+
+## 2026-11-28 · DEF-008 booking equipment ID validation
+
+- **Who:** Melisa
+- **Tool:** ChatGPT (OpenAI)
+- **Generated:** Guidance on defect investigation, regression test implementation, input validation correction, database verification and manual API testing using Postman.
+- **How I reviewed it:** I reproduced the defect through pytest and Postman, confirming that a fractional equipment ID of 1.9 was incorrectly converted to 1. I committed the failing regression test before implementing the correction. I subsequently verified that both fractional and Boolean inputs returned HTTP 422 without increasing the number of booking records. Both regression tests passed, and the full selected pytest suite returned 189 passed and 6 deselected. Manual Postman testing independently confirmed the corrected API response.
+- **Problems found in the AI output:**
+  - The initial regression test checked the HTTP response but did not verify database state. This was strengthened by comparing booking counts before and after each invalid request.
+  - Indentation difficulties occurred when applying the suggested correction manually. A targeted file replacement was used instead, and the Git diff was inspected.
+  - The correction retains support for numeric strings and whole-valued floats for compatibility. This decision requires peer review because the requirements do not explicitly define these input types.
+- **Related issue:** #56
+- **PRs:** Pending.

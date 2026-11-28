@@ -9,3 +9,6 @@ Use the GitHub **Defect** issue template for every defect. For non-trivial ones,
 | DEF-003 | parse_datetime accepts trailing junk ('2026-12-01T10:00garbage') | medium | Sofia | Unit test, BVA on input length (truncation at 16 chars) | #35 | Closed (PR #34) | test_parse_datetime_rejects_trailing_junk |
 | DEF-004 | Asset tag accepts non-ASCII digits ('LAB-０００１' looks like LAB-0001) | medium | Sofia | Unit test, EP partition T9 (Unicode \\d) | #37 | Closed | test_asset_tag_rejects_non_ascii_digits |
 | DEF-006 | Invalid Unicode equipment filter causes HTTP 500 | medium | Melisa | Integration testing, equivalence partitioning and Postman | #47 | Fix implemented; pending review | test_booking_filter_rejects_invalid_unicode_digit |
+
+
+| DEF-008 | Fractional equipment ID incorrectly accepted during booking creation | medium | Melisa | Integration testing, equivalence partitioning and Postman | #56 | Fix implemented; pending review | test_booking_rejects_invalid_equipment_id |
