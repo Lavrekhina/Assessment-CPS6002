@@ -40,4 +40,29 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
   - Creating a second application instance simulates a restart but does not verify a complete process restart.
   - Proposed risk scores rely on qualitative judgement rather than measured failure probabilities.
   - Passing workflow tests do not eliminate residual risks associated with concurrency, partial failures or untested authorisation scenarios.
-- **PRs:** Pending.
+- **PRs:** #58.
+
+
+## 2026-11-28 · Retrospective record of booking and workflow integration testing
+
+- Who: Melisa
+- Tool: ChatGPT (OpenAI)
+- Generated: Guidance on booking integration tests, boundary value analysis, equivalence partitioning, decision table testing, cancellation permissions and the critical fault-to-maintenance workflow.
+- How I reviewed it: I compared the proposed tests against the documented requirements and business rules, executed the tests locally and incorporated peer review feedback. I strengthened assertions to verify business rule identifiers, HTTP response codes and equipment status changes.
+- Problems found in the AI output:
+  - The initial persistence assertion expected timestamps containing seconds, whereas the API returned timestamps without seconds. I corrected the assertion after inspecting the response.
+  - The original persistence test verified persistence across clients rather than separate application instances.
+  - A standalone technician permission test duplicated an existing decision table scenario.
+  - Sequential booking tests did not establish reliability under concurrent requests.
+- PRs: #33, #46, #58
+
+## 2026-11-28 · API error response testing
+
+- Who: Melisa
+- Tool: ChatGPT (OpenAI)
+- Generated: Guidance on parametrised integration tests for HTTP 401, 403, 404, 409 and 422 responses.
+- How I reviewed it: I executed all five scenarios locally and verified the expected HTTP status, JSON response structure, error code, non-empty error message and absence of exposed traceback information.
+- Problems found in the AI output:
+  - The selected scenarios provide representative error response coverage rather than exhaustive coverage of every endpoint.
+  - Unexpected internal server errors and all possible malformed requests were not covered by these five tests.
+- PRs: #53
