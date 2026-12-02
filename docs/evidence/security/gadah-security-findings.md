@@ -1,0 +1,122 @@
+# STRIDE Security Testing – Findings and Evaluation
+
+## 1. Testing Overview
+
+- Tester: Gadah Bengalha
+- Assessment: CPS6002 Assessment 2
+- Scope: Q4 – Security Testing
+- GitHub issue: #18
+- Requirement: NFR-01
+- Associated risks: R03, R07, R08
+- Test environment: macOS, Python 3.11.18
+- Testing framework: pytest
+- Branch: test/18-security-threats
+
+## 2. Testing Methodology
+
+Security tests were derived from the 12 threats identified
+in docs/threat-model.md using the STRIDE framework.
+
+The investigation combined automated security testing,
+boundary value analysis, decision-table testing, negative
+testing and manual source-code inspection.
+
+Tests used isolated test data to avoid modifying the
+application's operational database.
+
+## 3. Execution Results
+
+| Metric | Result |
+|---|---|
+| STRIDE threats investigated | 12/12 |
+| New automated test cases | 32 |
+| Existing baseline tests | 4 |
+| Total tests executed | 36 |
+| Passed | 35 |
+| Failed | 1 |
+| Pass rate | 97.2% |
+| Execution time | 0.58 seconds |
+| Ruff validation | Passed |
+
+Execution command:
+
+    python -m pytest tests/security/ -v
+
+Detailed threat-level results are recorded in
+docs/threat-model.md.
+
+## 4. Security Defect Investigation
+
+### Q4-SEC-001 – Missing Brute-Force Protection
+
+- Threat: T01
+- GitHub defect: #64
+- Classification: Spoofing
+- Weakness classification: CWE-307
+- Status: Unresolved
+
+Twenty consecutive unsuccessful authentication attempts
+were submitted to the API login endpoint using a
+controlled test account.
+
+All twenty requests returned HTTP 401. No HTTP 429 or
+423 response was observed.
+
+Manual inspection of app/auth.py and app/api.py found
+no application-level rate-limiting or failed-attempt
+tracking mechanism in the inspected authentication code.
+
+This creates a residual risk of repeated password
+guessing and credential-stuffing attempts.
+
+### Recommended Remediation
+
+Introduce server-side authentication rate limiting,
+temporary throttling and monitoring of repeated
+authentication failures.
+
+Retain the failing automated test as regression
+evidence and repeat the investigation following
+remediation.
+
+## 5. Access Control and Data Integrity
+
+The T08, T11 and T12 investigations extended access
+control testing beyond HTTP response validation.
+
+The tests also checked whether rejected requests left
+booking, maintenance and equipment records unchanged.
+
+This provides stronger evidence that the tested
+authorisation controls protect application data
+integrity.
+
+## 6. Limitations
+
+- Passing tests do not establish that the application
+  is free from security vulnerabilities.
+- Testing was limited to selected STRIDE scenarios
+  within an isolated local environment.
+- Production infrastructure and external security
+  controls were not assessed.
+- The T01 test detects specific rate-limiting or
+  lockout response codes and does not measure every
+  possible authentication defence.
+- Pagination testing verifies record limits rather
+  than resistance to sustained denial-of-service attacks.
+- Static analysis and dependency vulnerability
+  assessment are addressed separately under issue #19.
+
+## 7. Conclusion
+
+All twelve identified STRIDE threats were investigated
+through automated security testing.
+
+The combined security suite achieved a 97.2% pass rate.
+However, the unresolved authentication weakness
+identified in T01 demonstrates that a high pass rate
+does not establish complete security.
+
+Defect #64 remains an open residual risk and requires
+remediation and regression testing before the affected
+control can be considered verified.

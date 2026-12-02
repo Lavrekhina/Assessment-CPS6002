@@ -28,3 +28,19 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 - How I reviewed it: I compared every boundary in the tests with the actual code, ran all the tests on my laptop and in CI, and checked that each failing case gave the correct rule ID.
 - Problems found in the AI output: None in these tests. Separately, my own tests found two bugs (DEF-003, DEF-004) in the AI-generated app code.
 - PRs: #34, #36, #38, #39
+
+---
+
+## 2026-12-02 · STRIDE security testing for #18
+
+- Who: Gadah Bengalha
+- Tool: ChatGPT (OpenAI)
+- Generated: Guidance and draft automated security tests for STRIDE threats T01–T12, defect investigation, threat model results and security findings documentation.
+- How I reviewed it: Inspected the application source code, reviewed individual test assertions, executed tests against the local Flask application and collected 19 evidence screenshots. Ran the combined security suite, which returned 35 passed and 1 failed. Verified the new test file using Ruff.
+- Problems found in the AI output:
+  - A missing trailing newline caused Ruff violation W292, which was corrected and revalidated.
+  - Security conclusions required manual verification against actual test assertions to avoid overstating the effectiveness of existing controls.
+  - Test coverage is limited to the selected scenarios and local test environment.
+- Defects identified through testing: Q4-SEC-001 (#64), missing detected brute-force protection on the API login endpoint. The failing test and supporting evidence were retained.
+- Related files: tests/security/test_stride_threats.py, docs/threat-model.md, docs/evidence/security/gadah-security-findings.md.
+- PR: Pending.
