@@ -28,3 +28,15 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 - How I reviewed it: I compared every boundary in the tests with the actual code, ran all the tests on my laptop and in CI, and checked that each failing case gave the correct rule ID.
 - Problems found in the AI output: None in these tests. Separately, my own tests found two bugs (DEF-003, DEF-004) in the AI-generated app code.
 - PRs: #34, #36, #38, #39
+
+---
+
+## 2026-12-02 · SAST and dependency review for #19
+
+- Who: Gadah Bengalha
+- Tool: ChatGPT (OpenAI)
+- Generated: Guidance on interpreting Bandit and pip-audit results, investigating the B608 suppression and drafting the security review documentation.
+- How I reviewed it: I inspected GitHub Actions CI #85, verified the original Bandit JSON artifact, examined the update_equipment() function at commit 7931531, checked pip-audit results and captured four supporting screenshots.
+- Problems found in the AI output: The initial evidence plan assumed both reports might be available in the artifact. Inspection confirmed that only the Bandit JSON report was included. The documentation was adjusted accordingly.
+- Limitations: Successful static analysis and dependency checks do not establish complete application security. Defect #64 remains outstanding. The optional OWASP ZAP baseline scan was not performed.
+- PRs: Pending submission.
