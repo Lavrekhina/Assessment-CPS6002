@@ -29,7 +29,7 @@ concurrency:
 
 env:
   PYTHON_VERSION: "3.12"
-  COVERAGE_MIN: "60"   # ratchet: raise to 75 at M2 and 85 at M3 (see docs/test-plan.md)
+  COVERAGE_MIN: "75"   # ratchet: raise to 75 at M2 and 85 at M3 (see docs/test-plan.md)
 
 jobs:
   static:
