@@ -28,6 +28,16 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 - Problems found in the AI output: None in these tests. Separately, my own tests found two bugs (DEF-003, DEF-004) in the AI-generated app code.
 - PRs: #34, #36, #38, #39
 
+
+---
+
+## 2026-11-26 · Reliability experiment EXP-02 and DEF-007 fix (#24, #49)
+
+- Who: Sofia
+- Generated: Experiment script exp02_concurrent_bookings.py, regression test test_concurrent_booking.py, the BEGIN IMMEDIATE fix for create_booking, and a draft write-up
+- How I reviewed it: Ran the experiment myself on my Mac before the fix (10/10 rounds double-booked, up to 20 bookings per slot) and after (0/30). Traced the duplicates in the server's JSON log by request ID. Ran the full suite and lint.
+- Problems found in the AI output: The script failed lint (S310, urllib URL scheme), fixed by checking for http/https explicitly. The AI's own run showed only 3/10 failures on Linux, so a single environment would have understated the defect.
+- PRs: #50
 ## 2026-11-26 · Mutation analysis and fixes for #13 and DEF-005
 
 - Who: Sofia
