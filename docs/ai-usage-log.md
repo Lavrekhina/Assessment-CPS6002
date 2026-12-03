@@ -144,3 +144,23 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 - How I reviewed it: Ran them with hypothesis on my machine (11 tests x 100 generated cases, 0 failures; statistics saved in docs/evidence/property-tests-2026-11-26.txt). Checked that each property matches a business rule in docs/requirements.md.
 - Problems found in the AI output: The AI could not run hypothesis itself (no internet in its workspace) and only sanity-checked the rules with random sampling, so my local run was the real verification. Domain limits (years 2000-2100, whole minutes) are an assumption, documented in the file.
 - PRs: (this PR)
+
+### 3 December 2026 — DEF-008: Shared integer validation follow-up
+
+**AI tool used:** ChatGPT
+
+**Purpose:** Assisted with investigating inconsistent equipment ID validation across the booking, fault and maintenance services, designing regression tests and implementing a reusable validation function.
+
+**How I used the output:** I reproduced the defect using fractional and Boolean equipment IDs in the fault and maintenance endpoints. All four regression cases initially failed because the application accepted invalid IDs and returned HTTP 201 rather than HTTP 422. I committed the failing tests before implementing the correction (commit `4888556`).
+
+I introduced a shared `validate_int()` function and updated all three services to use consistent integer validation. I also implemented nine parametrised unit test cases covering representative valid and invalid input partitions.
+
+**How I reviewed and verified it:** I inspected the Git diffs, executed regression and unit tests, and checked database integrity through assertions verifying that rejected requests did not create unwanted records. The fault regression tests also verified that equipment status remained unchanged.
+
+The selected full-suite run produced 240 passing tests, zero failures and six deselected tests. Ruff checks passed after correcting formatting issues.
+
+**Problems and limitations:** The initial manual refactoring attempt accidentally duplicated an exception-handling block. Although the booking regression tests passed, inspection of the Git diff revealed that the intended refactoring had not been implemented correctly. I restored the affected file and applied a targeted replacement before retesting.
+
+The correction preserves compatibility with integer strings and whole-number floats. Technician ID validation remains outside the scope of this correction, and the representative test partitions do not establish correctness for every possible integer input. The six deselected tests were not verified by the reported test run.
+
+**Related defect:** DEF-008 (#56).

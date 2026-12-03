@@ -17,7 +17,7 @@ from flask import current_app
 from ..auth import can
 from ..db import get_db
 from ..errors import ConflictError, NotFoundError, PermissionDenied, ValidationError
-from ..validation import fmt_dt, parse_datetime, require_fields, validate_string
+from ..validation import fmt_dt, parse_datetime, require_fields, validate_int, validate_string
 from .equipment import get_equipment
 from .status import BOOKABLE_STATUSES
 
@@ -68,23 +68,7 @@ def find_conflicts(equipment_id, start, end, exclude_id=None):
 
 def create_booking(user, data):
     require_fields(data, ["equipment_id", "start_time", "end_time"])
-    raw_id = data["equipment_id"]
-
-    if isinstance(raw_id, bool) or (
-        isinstance(raw_id, float) and not raw_id.is_integer()
-    ):
-        raise ValidationError(
-            "equipment_id must be an integer.",
-            {"field": "equipment_id"},
-        )
-
-    try:
-        equipment_id = int(raw_id)
-    except (TypeError, ValueError, OverflowError):
-        raise ValidationError(
-            "equipment_id must be an integer.",
-            {"field": "equipment_id"},
-        ) from None
+    equipment_id = validate_int(data["equipment_id"], "equipment_id")
     start = parse_datetime(data["start_time"], "start_time")
     end = parse_datetime(data["end_time"], "end_time")
     purpose = validate_string(data.get("purpose", "") or "", "purpose", 0, 200)

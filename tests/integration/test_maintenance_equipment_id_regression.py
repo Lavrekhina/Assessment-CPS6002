@@ -1,6 +1,7 @@
 """Regression tests for DEF-008 maintenance equipment ID validation."""
 
 import pytest
+
 from app.db import get_db
 
 
