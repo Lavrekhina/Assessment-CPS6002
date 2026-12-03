@@ -4,12 +4,12 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 
 ---
 
-## 2026-12-03 · Services mutation analysis: status.py (R04)
+## 2026-12-03 · Services mutation analysis: status.py and bookings.py (R04, R14)
 
 - Who: Sofia
 - Tool: Claude
-- Generated: Per-module breakdown of the local mutmut results, a diff of each surviving status.py mutant, the draft test file test_status_messages.py and the first draft of mutation-services-analysis.md
-- How I reviewed it: Ran the new tests (9 passed), then re-ran mutmut on status.py myself to confirm 29 to 0 survivors. Checked the CI log to confirm which commit the nightly run used before accepting any explanation for the CI/local difference.
+- Generated: Per-module breakdown of the local mutmut results, a diff of each surviving status.py mutant, the draft test files test_status_messages.py and test_booking_contract.py, a proposed classification of the 142 bookings.py survivors (38 equivalent) and the first draft of mutation-services-analysis.md
+- How I reviewed it: Ran the new tests (9 and 25 passed), then re-ran mutmut myself: status.py 29 to 0 survivors, bookings.py 142 to 38. Checked that the 38 left were exactly the mutants classified as equivalent, and read each of them myself before accepting the equivalent label. Checked the CI log to confirm which commit the nightly run used before accepting any explanation for the CI/local difference.
 - Problems found in the AI output: The AI first suggested that CI or mutmut was faulty. The real cause was simpler: the nightly ran on a 27 Nov commit that did not contain my validation tests yet. It also missed at first that my local mutants/ folder was a stale copy from 26 Nov, which made mutmut stop with "failed to collect stats".
 - PRs: (this PR)
 ---
