@@ -153,3 +153,13 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 - How I reviewed it: Ran them with hypothesis on my machine (11 tests x 100 generated cases, 0 failures; statistics saved in docs/evidence/property-tests-2026-11-26.txt). Checked that each property matches a business rule in docs/requirements.md.
 - Problems found in the AI output: The AI could not run hypothesis itself (no internet in its workspace) and only sanity-checked the rules with random sampling, so my local run was the real verification. Domain limits (years 2000-2100, whole minutes) are an assumption, documented in the file.
 - PRs: (this PR)
+
+---
+
+## 2026-12-03 · DEF-011 detailed defect investigation (#64)
+
+- Who: Gadah
+- Generated: Draft defect investigation using the team's existing DEF-000 template, including diagnostic reasoning, proposed remediation, regression protection and residual risk evaluation.
+- How I reviewed it: Retrieved the original security findings, strict XFAIL execution evidence and relevant commit history from the security testing branch. Compared the investigation against the documented test results and existing threat assessment.
+- Problems found in the AI output: The initial whitespace validation did not include the untracked investigation file. The document also required clarification that strict XFAIL does not demonstrate successful remediation and may conceal unrelated failures within the marked test. The original discovery date requires confirmation against issue #64.
+- PRs: #65, #67; defect investigation PR pending.
