@@ -1,0 +1,149 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /Users/gadahbengalha/Assessment-CPS6002/.venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+metadata: {'Python': '3.11.18', 'Platform': 'macOS-26.6.2-arm64-arm-64bit', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'hypothesis': '6.170.15', 'cov': '7.1.0', 'metadata': '3.1.1', 'locust': '2.47.0', 'html': '4.2.0', 'platformdirs': '4.14.7', 'playwright': '0.10.0'}}
+rootdir: /Users/gadahbengalha/Assessment-CPS6002
+configfile: pyproject.toml
+plugins: hypothesis-6.170.15, cov-7.1.0, metadata-3.1.1, locust-2.47.0, html-4.2.0, platformdirs-4.14.7, playwright-0.10.0
+collecting ... collected 14 items
+
+tests/e2e/test_accessibility.py::test_wcag_accessibility[chromium-None-/login] Seeded demo data.
+{
+  "role": "unauthenticated",
+  "page": "/login",
+  "axe_version": "4.12.1",
+  "total_violations": 0,
+  "wcag_violations": 0,
+  "violations": []
+}
+PASSED
+tests/e2e/test_accessibility.py::test_wcag_accessibility[chromium-admin-/] {
+  "role": "admin",
+  "page": "/",
+  "axe_version": "4.12.1",
+  "total_violations": 0,
+  "wcag_violations": 0,
+  "violations": []
+}
+PASSED
+tests/e2e/test_accessibility.py::test_wcag_accessibility[chromium-admin-/equipment] {
+  "role": "admin",
+  "page": "/equipment",
+  "axe_version": "4.12.1",
+  "total_violations": 0,
+  "wcag_violations": 0,
+  "violations": []
+}
+PASSED
+tests/e2e/test_accessibility.py::test_wcag_accessibility[chromium-admin-/equipment/new] {
+  "role": "admin",
+  "page": "/equipment/new",
+  "axe_version": "4.12.1",
+  "total_violations": 0,
+  "wcag_violations": 0,
+  "violations": []
+}
+PASSED
+tests/e2e/test_accessibility.py::test_wcag_accessibility[chromium-admin-/equipment/1] {
+  "role": "admin",
+  "page": "/equipment/1",
+  "axe_version": "4.12.1",
+  "total_violations": 0,
+  "wcag_violations": 0,
+  "violations": []
+}
+PASSED
+tests/e2e/test_accessibility.py::test_wcag_accessibility[chromium-admin-/bookings] {
+  "role": "admin",
+  "page": "/bookings",
+  "axe_version": "4.12.1",
+  "total_violations": 0,
+  "wcag_violations": 0,
+  "violations": []
+}
+PASSED
+tests/e2e/test_accessibility.py::test_wcag_accessibility[chromium-admin-/faults] {
+  "role": "admin",
+  "page": "/faults",
+  "axe_version": "4.12.1",
+  "total_violations": 0,
+  "wcag_violations": 0,
+  "violations": []
+}
+PASSED
+tests/e2e/test_accessibility.py::test_wcag_accessibility[chromium-admin-/maintenance] {
+  "role": "admin",
+  "page": "/maintenance",
+  "axe_version": "4.12.1",
+  "total_violations": 0,
+  "wcag_violations": 0,
+  "violations": []
+}
+PASSED
+tests/e2e/test_accessibility.py::test_wcag_accessibility[chromium-admin-/reports] {
+  "role": "admin",
+  "page": "/reports",
+  "axe_version": "4.12.1",
+  "total_violations": 0,
+  "wcag_violations": 0,
+  "violations": []
+}
+PASSED
+tests/e2e/test_accessibility.py::test_wcag_accessibility[chromium-acad1-/equipment/1] {
+  "role": "acad1",
+  "page": "/equipment/1",
+  "axe_version": "4.12.1",
+  "total_violations": 0,
+  "wcag_violations": 0,
+  "violations": []
+}
+PASSED
+tests/e2e/test_accessibility.py::test_wcag_accessibility[chromium-acad1-/bookings] {
+  "role": "acad1",
+  "page": "/bookings",
+  "axe_version": "4.12.1",
+  "total_violations": 0,
+  "wcag_violations": 0,
+  "violations": []
+}
+PASSED
+tests/e2e/test_accessibility.py::test_wcag_accessibility[chromium-tech1-/equipment/1] {
+  "role": "tech1",
+  "page": "/equipment/1",
+  "axe_version": "4.12.1",
+  "total_violations": 0,
+  "wcag_violations": 0,
+  "violations": []
+}
+PASSED
+tests/e2e/test_accessibility.py::test_wcag_accessibility[chromium-tech1-/faults] {
+  "role": "tech1",
+  "page": "/faults",
+  "axe_version": "4.12.1",
+  "total_violations": 0,
+  "wcag_violations": 0,
+  "violations": []
+}
+PASSED
+tests/e2e/test_accessibility.py::test_wcag_accessibility[chromium-tech1-/maintenance] {
+  "role": "tech1",
+  "page": "/maintenance",
+  "axe_version": "4.12.1",
+  "total_violations": 0,
+  "wcag_violations": 0,
+  "violations": []
+}
+PASSED
+
+=============================== warnings summary ===============================
+tests/e2e/test_accessibility.py::test_wcag_accessibility[chromium-None-/login]
+  /Users/gadahbengalha/Assessment-CPS6002/.venv/lib/python3.11/site-packages/_pytest/fixtures.py:1392: PytestRemovedIn10Warning: Session-scoped fixtures defined as instance methods are deprecated.
+  Instance attributes set in the 'base_url' fixture will NOT be visible to test methods,
+  as each test gets a new instance while the fixture runs only once per class.
+  Use a @classmethod decorator below @pytest.fixture and set attributes on cls instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#class-scoped-fixture-as-instance-method
+    fixturefunc = resolve_fixture_function(fixturedef, request)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 14 passed, 1 warning in 4.86s =========================
