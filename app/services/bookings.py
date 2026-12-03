@@ -68,10 +68,23 @@ def find_conflicts(equipment_id, start, end, exclude_id=None):
 
 def create_booking(user, data):
     require_fields(data, ["equipment_id", "start_time", "end_time"])
+    raw_id = data["equipment_id"]
+
+    if isinstance(raw_id, bool) or (
+        isinstance(raw_id, float) and not raw_id.is_integer()
+    ):
+        raise ValidationError(
+            "equipment_id must be an integer.",
+            {"field": "equipment_id"},
+        )
+
     try:
-        equipment_id = int(data["equipment_id"])
-    except (TypeError, ValueError):
-        raise ValidationError("equipment_id must be a number.", {"field": "equipment_id"}) from None
+        equipment_id = int(raw_id)
+    except (TypeError, ValueError, OverflowError):
+        raise ValidationError(
+            "equipment_id must be an integer.",
+            {"field": "equipment_id"},
+        ) from None
     start = parse_datetime(data["start_time"], "start_time")
     end = parse_datetime(data["end_time"], "end_time")
     purpose = validate_string(data.get("purpose", "") or "", "purpose", 0, 200)
@@ -86,20 +99,27 @@ def create_booking(user, data):
             {"rule": "BR-B4"},
         )
 
-    conflicts = find_conflicts(equipment_id, start, end)
-    if conflicts:
-        raise ConflictError(
-            "Equipment is already booked for part of that time.",
-            {"rule": "BR-B5", "conflicting_booking_ids": [c["id"] for c in conflicts]},
-        )
-
     db = get_db()
-    cur = db.execute(
-        "INSERT INTO bookings (equipment_id, user_id, start_time, end_time, purpose, status, created_at)"
-        " VALUES (?, ?, ?, ?, ?, 'active', ?)",
-        (equipment_id, user["id"], fmt_dt(start), fmt_dt(end), purpose, fmt_dt(now)),
-    )
-    db.commit()
+    # DEF-007: the conflict check and the insert must be ONE atomic step.
+    # BEGIN IMMEDIATE takes SQLite's write lock before the check, so a concurrent
+    # request waits here and then sees this booking as a conflict.
+    db.execute("BEGIN IMMEDIATE")
+    try:
+        conflicts = find_conflicts(equipment_id, start, end)
+        if conflicts:
+            raise ConflictError(
+                "Equipment is already booked for part of that time.",
+                {"rule": "BR-B5", "conflicting_booking_ids": [c["id"] for c in conflicts]},
+            )
+        cur = db.execute(
+            "INSERT INTO bookings (equipment_id, user_id, start_time, end_time, purpose, status, created_at)"
+            " VALUES (?, ?, ?, ?, ?, 'active', ?)",
+            (equipment_id, user["id"], fmt_dt(start), fmt_dt(end), purpose, fmt_dt(now)),
+        )
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
     current_app.logger.info(
         "booking_created", extra={"booking_id": cur.lastrowid, "equipment_id": equipment_id}
     )
