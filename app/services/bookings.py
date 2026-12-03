@@ -99,20 +99,27 @@ def create_booking(user, data):
             {"rule": "BR-B4"},
         )
 
-    conflicts = find_conflicts(equipment_id, start, end)
-    if conflicts:
-        raise ConflictError(
-            "Equipment is already booked for part of that time.",
-            {"rule": "BR-B5", "conflicting_booking_ids": [c["id"] for c in conflicts]},
-        )
-
     db = get_db()
-    cur = db.execute(
-        "INSERT INTO bookings (equipment_id, user_id, start_time, end_time, purpose, status, created_at)"
-        " VALUES (?, ?, ?, ?, ?, 'active', ?)",
-        (equipment_id, user["id"], fmt_dt(start), fmt_dt(end), purpose, fmt_dt(now)),
-    )
-    db.commit()
+    # DEF-007: the conflict check and the insert must be ONE atomic step.
+    # BEGIN IMMEDIATE takes SQLite's write lock before the check, so a concurrent
+    # request waits here and then sees this booking as a conflict.
+    db.execute("BEGIN IMMEDIATE")
+    try:
+        conflicts = find_conflicts(equipment_id, start, end)
+        if conflicts:
+            raise ConflictError(
+                "Equipment is already booked for part of that time.",
+                {"rule": "BR-B5", "conflicting_booking_ids": [c["id"] for c in conflicts]},
+            )
+        cur = db.execute(
+            "INSERT INTO bookings (equipment_id, user_id, start_time, end_time, purpose, status, created_at)"
+            " VALUES (?, ?, ?, ?, ?, 'active', ?)",
+            (equipment_id, user["id"], fmt_dt(start), fmt_dt(end), purpose, fmt_dt(now)),
+        )
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
     current_app.logger.info(
         "booking_created", extra={"booking_id": cur.lastrowid, "equipment_id": equipment_id}
     )
