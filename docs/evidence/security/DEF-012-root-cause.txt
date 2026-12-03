@@ -1,0 +1,17 @@
+    92	def search_equipment(query=None, status=None, location=None, limit=50, offset=0):
+    93	    sql = "SELECT * FROM equipment WHERE 1=1"
+    94	    params = []
+    95	    if query:
+    96	        sql += " AND (name LIKE ? OR asset_tag LIKE ? OR description LIKE ?)"
+    97	        like = f"%{query.strip()}%"
+    98	        params += [like, like, like]
+    99	    if status:
+   100	        validate_choice(status, "status", STATUSES)
+   101	        sql += " AND status = ?"
+   102	        params.append(status)
+   103	    if location:
+   104	        sql += " AND location LIKE ?"
+   105	        params.append(f"%{location.strip()}%")
+   106	    sql += " ORDER BY asset_tag LIMIT ? OFFSET ?"
+   107	    params += [max(1, min(int(limit), 200)), max(0, int(offset))]
+   108	    return [dict(r) for r in get_db().execute(sql, params)]

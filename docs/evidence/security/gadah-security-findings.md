@@ -120,3 +120,60 @@ does not establish complete security.
 Defect #64 remains an open residual risk and requires
 remediation and regression testing before the affected
 control can be considered verified.
+## Follow-up investigation – 3 December 2026
+
+Following peer review of PR #65, the security tests were
+strengthened and the combined security suite was re-executed.
+
+| Metric | Updated result |
+|---|---|
+| Total tests | 36 |
+| Passed | 33 |
+| Failed | 2 |
+| Expected failures (XFAIL) | 1 |
+| Actual pass rate | 91.7% |
+| Execution time | 0.62 seconds |
+
+### DEF-011 (#64) – Brute-force protection
+
+T01 is now marked as a strict expected failure. The
+underlying absence of detected rate limiting or account
+lockout remains unresolved. An unexpected pass will fail
+the test suite until the marker is reviewed.
+
+Evidence: `DEF-011-xfail.txt`.
+
+### DEF-012 (#76) – SQL wildcard handling
+
+The strengthened T03 tests confirmed that searches using
+percentage and underscore characters returned all five
+seeded equipment records rather than an empty list.
+
+The root cause was identified in
+`app/services/equipment.py`, lines 95–98, where user input
+is incorporated into a SQL LIKE pattern without escaping
+wildcard characters.
+
+Parameter binding remains in use. This finding demonstrates
+incorrect wildcard handling rather than confirmed SQL
+injection or unauthorised data access.
+
+The response status, response type and data integrity
+assertions passed before the search-result assertion failed.
+
+Evidence:
+
+- `DEF-012-before.txt`
+- `DEF-012-root-cause.txt`
+- `DEF-012-seed-data.txt`
+- `updated-security-results.txt`
+
+### Revised evaluation
+
+The reduction in pass rate reflects stronger test assertions,
+rather than a demonstrated deterioration in application code.
+Both defects remain open. Remediation and subsequent regression
+testing are required before the associated risks can be
+considered resolved.
+
+The original results above are retained as historical evidence.

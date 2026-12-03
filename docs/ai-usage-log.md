@@ -44,3 +44,20 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 - Defects identified through testing: Q4-SEC-001 (#64), missing detected brute-force protection on the API login endpoint. The failing test and supporting evidence were retained.
 - Related files: tests/security/test_stride_threats.py, docs/threat-model.md, docs/evidence/security/gadah-security-findings.md.
 - PR: Pending.
+
+---
+
+## 2026-12-03 · STRIDE security testing review and regression improvements
+
+- Who: Gadah Bengalha
+- Tool: ChatGPT (OpenAI)
+- Generated: Guidance and draft changes for strict XFAIL handling of T01, stronger T03 wildcard assertions, defect investigation, threat model updates and security documentation.
+- How I reviewed it: Inspected application source code, verified the five seeded equipment records, reviewed Git diffs and executed targeted and combined security tests. The updated security suite returned 33 passed, 2 failed and 1 xfailed.
+- Problems found in the AI output:
+  - The original wildcard tests checked response validity but did not adequately verify search-result correctness.
+  - An initial automated code replacement failed to match the existing source. No changes were made by that attempt, and a targeted replacement was subsequently verified.
+  - Wildcard behaviour must not be misrepresented as confirmed SQL injection because parameter binding remains in use.
+- Defects: DEF-011 (#64) remains open with a strict XFAIL marker. DEF-012 (#76) remains open with two failing regression cases.
+- Limitations: Application remediation has not been completed. The treatment of DEF-012 remains subject to team agreement.
+- Related files: tests/security/test_stride_threats.py, docs/threat-model.md, docs/defects/README.md and docs/evidence/security/.
+- PR: #65.

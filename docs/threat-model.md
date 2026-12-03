@@ -6,9 +6,9 @@
 
 | ID | STRIDE | Threat | Entry point | Existing control | Test(s) to write | Result |
 |----|--------|--------|-------------|------------------|------------------|--------|
-| T01 | Spoofing | Password brute force / credential stuffing | `/api/login` | Hashed passwords, generic error | Repeated failed logins: is there lockout or rate limit? | FAIL – 20 failed login attempts returned HTTP 401 without detected rate limiting or lockout. Defect #64 raised; residual risk remains. |
+| T01 | Spoofing | Password brute force / credential stuffing | `/api/login` | Hashed passwords, generic error | Repeated failed logins: is there lockout or rate limit? | XFAIL (strict) - 20 failed login attempts returned HTTP 401 without detected rate limiting or lockout. DEF-011 (#64) remains open; residual risk remains. |
 | T02 | Spoofing | Session fixation | `/login` | `session.clear()` on login | Session cookie value changes after login | PASS – Session fixation checks passed under the tested conditions. |
-| T03 | Tampering | SQL injection in search / filters | `GET /api/equipment?q=` | Parameterised queries | Payloads like `' OR 1=1--`, `%`, `_` | PASS – SQL injection and search input tests passed. |
+| T03 | Tampering | SQL injection in search / filters | `GET /api/equipment?q=` | Parameterised queries | Payloads like `' OR 1=1--`, `%`, `_` | PARTIAL PASS - SQL injection checks passed. Wildcard searches for % and _ returned all five seeded records instead of an empty list. DEF-012 (#76) remains open. |
 | T04 | Tampering | Stored XSS in fault description / equipment name | `POST /api/faults` | Jinja autoescape | Submit `<script>` and check rendered HTML is escaped | PASS – Stored XSS checks passed for the tested inputs. |
 | T05 | Tampering | CSRF on state-changing forms | HTML forms, `/api/*` | CSRF token on forms. API requires JSON | Cross-origin form post without token | PASS – Tested CSRF protection scenarios passed. |
 | T06 | Repudiation | Actions not attributable | All writes | JSON logs with request ID and user ID | Verify log entries for writes include user_id | PASS – Automated audit logging checks passed. |
