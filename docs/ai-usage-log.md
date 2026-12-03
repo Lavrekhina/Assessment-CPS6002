@@ -30,6 +30,15 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 
 ---
 
+## 2026-12-02 · SAST and dependency review for #19
+
+- Who: Gadah Bengalha
+- Tool: ChatGPT (OpenAI)
+- Generated: Guidance on interpreting Bandit and pip-audit results, investigating the B608 suppression and drafting the security review documentation.
+- How I reviewed it: I inspected GitHub Actions CI #85, verified the original Bandit JSON artifact, examined the update_equipment() function at commit 7931531, checked pip-audit results and captured four supporting screenshots.
+- Problems found in the AI output: The initial evidence plan assumed both reports might be available in the artifact. Inspection confirmed that only the Bandit JSON report was included. The documentation was adjusted accordingly.
+- Limitations: Successful static analysis and dependency checks do not establish complete application security. Defect #64 remains outstanding. The optional OWASP ZAP baseline scan was not performed.
+- PRs: Pending submission.
 ## 2026-12-02 · Adaptive risk register V2/V3
 
 - Who: Gadah Bengalha
