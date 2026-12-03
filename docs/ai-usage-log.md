@@ -153,3 +153,13 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 - How I reviewed it: Ran them with hypothesis on my machine (11 tests x 100 generated cases, 0 failures; statistics saved in docs/evidence/property-tests-2026-11-26.txt). Checked that each property matches a business rule in docs/requirements.md.
 - Problems found in the AI output: The AI could not run hypothesis itself (no internet in its workspace) and only sanity-checked the rules with random sampling, so my local run was the real verification. Domain limits (years 2000-2100, whole minutes) are an assumption, documented in the file.
 - PRs: (this PR)
+
+---
+
+## 2026-12-03 · DEF-012 detailed defect investigation (#76)
+
+- Who: Gadah
+- Generated: Draft defect investigation following the team's DEF-000 template, including root cause analysis, proposed remediation and regression testing recommendations.
+- How I reviewed it: Retrieved the failing test results, source-code evidence and seeded equipment data. Compared the investigation against the strengthened T03 test assertions and existing security findings.
+- Problems found in the AI output: Literal substring searching must be treated as an assumption until confirmed by the team. The investigation distinguishes incorrect wildcard handling from SQL injection because parameter binding remains in use. No successful remediation is claimed.
+- PRs: #65; defect investigation PR pending.
