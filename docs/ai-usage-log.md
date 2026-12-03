@@ -28,6 +28,27 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 - Problems found in the AI output: None in these tests. Separately, my own tests found two bugs (DEF-003, DEF-004) in the AI-generated app code.
 - PRs: #34, #36, #38, #39
 
+---
+
+## 2026-11-28 · DEF-006 booking filter validation follow-up
+
+- Who: Melisa
+- Tool: ChatGPT (OpenAI)
+- Generated: Guidance on root cause analysis, regression test implementation, booking filter validation correction and manual API testing using Postman.
+
+- How I reviewed it: I reproduced the remaining validation defect by submitting a non-numeric equipment ID (`abc`), which returned HTTP 200 instead of HTTP 422. I committed the failing regression test before implementing the correction. Following the fix, both DEF-006 regression tests passed, alongside the full pytest suite and Ruff checks. I also performed four manual Postman checks covering non-numeric, empty, valid and omitted equipment ID parameters. All returned the expected HTTP status codes.
+
+- Problems found in the AI output:
+
+  - The original AI-assisted correction in PR #52 was too narrow because it retained the `isdigit()` condition, allowing non-numeric input to bypass validation. This limitation was identified through peer review.
+
+  - The correction was revised to use the existing `_int_arg()` helper whenever the equipment ID parameter is supplied.
+
+  - Manual testing confirmed the expected HTTP responses, but the successful requests returned empty booking lists, limiting verification of filtering accuracy with populated data.
+
+- Related issue: #47
+
+- PRs: #52; follow-up PR pending.
 ## 2026-11-27 · Performance experiment EXP-01 (#23)
 
 - Who: Sofia
