@@ -144,3 +144,14 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 - How I reviewed it: Ran them with hypothesis on my machine (11 tests x 100 generated cases, 0 failures; statistics saved in docs/evidence/property-tests-2026-11-26.txt). Checked that each property matches a business rule in docs/requirements.md.
 - Problems found in the AI output: The AI could not run hypothesis itself (no internet in its workspace) and only sanity-checked the rules with random sampling, so my local run was the real verification. Domain limits (years 2000-2100, whole minutes) are an assumption, documented in the file.
 - PRs: (this PR)
+
+---
+
+## 2026-12-03 · Coverage gap tests for #14 (fault lifecycle, HTML form flows)
+
+- Who: Sofia
+- Tool: Claude (Anthropic)
+- Generated: Draft tests test_fault_lifecycle.py (BR-F3 state-transition table, BR-F4 boundary) and test_web_flows.py (every HTML form handler, including error paths)
+- How I reviewed it: Used the per-file coverage report to choose WHERE to test (faults.py 64%: BR-F3/F4 had no tests at all; web.py 54%: error paths untested anywhere). Checked each test asserts an outcome (database state and the message shown), not just that a page loads. Ran lint and the full suite: 256 passed, coverage 79% to 90%.
+- Problems found in the AI output: The first draft left a stray placeholder line and a misleading test name; both removed before commit. Coverage alone does not prove these tests are strong; a mutation run on web.py and faults.py would confirm it.
+- PRs: (this PR)
