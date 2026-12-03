@@ -35,3 +35,11 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 - How I reviewed it: Measured the test suite before and after the DEF-005 fix (29.6 s to 1.4 s). Inspected each surviving mutant with mutmut show and classified it myself. Re-ran mutmut after adding the tests to confirm the survivors were killed (91 to 3).
 - Problems found in the AI output: My first count of remaining survivors showed 0 because the command searched for the wrong text; I corrected it and found 5. The first DEF-005 patch failed the lint check (line too long) and needed a follow-up fix.
 - PRs: #42, #43
+---
+
+## 2026-11-26 · Property-based tests (#12)
+- Who: Sofia
+- Generated: Draft property tests in test_properties.py (symmetry, independent oracle, back-to-back bookings, every valid duration and tag, round trip, idempotence)
+- How I reviewed it: Ran them with hypothesis on my machine (11 tests x 100 generated cases, 0 failures; statistics saved in docs/evidence/property-tests-2026-11-26.txt). Checked that each property matches a business rule in docs/requirements.md.
+- Problems found in the AI output: The AI could not run hypothesis itself (no internet in its workspace) and only sanity-checked the rules with random sampling, so my local run was the real verification. Domain limits (years 2000-2100, whole minutes) are an assumption, documented in the file.
+- PRs: (this PR)
