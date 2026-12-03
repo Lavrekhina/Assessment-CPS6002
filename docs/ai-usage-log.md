@@ -153,3 +153,13 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 - How I reviewed it: Ran them with hypothesis on my machine (11 tests x 100 generated cases, 0 failures; statistics saved in docs/evidence/property-tests-2026-11-26.txt). Checked that each property matches a business rule in docs/requirements.md.
 - Problems found in the AI output: The AI could not run hypothesis itself (no internet in its workspace) and only sanity-checked the rules with random sampling, so my local run was the real verification. Domain limits (years 2000-2100, whole minutes) are an assumption, documented in the file.
 - PRs: (this PR)
+
+---
+
+## 2026-12-03 · R07 adaptive risk evidence correction
+
+- Who: Gadah
+- Generated: Suggested wording for the R07 evidence correction and follow-up revision entry following the discovery of DEF-012.
+- How I reviewed it: Compared the latest develop risk register against the original V3 assessment and reviewed the Git diff to confirm that only R07 evidence and its revision history were changed.
+- Problems found in the AI output: The existing likelihood score of 1 remains a qualitative judgement. The score is retained provisionally pending team review because incorrect wildcard handling does not establish SQL injection.
+- PRs: #65, #67; follow-up PR pending.
