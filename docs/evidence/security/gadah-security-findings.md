@@ -177,3 +177,31 @@ testing are required before the associated risks can be
 considered resolved.
 
 The original results above are retained as historical evidence.
+
+## 4 December 2026 — Peer review follow-up
+
+Following Sofia's review of PR #65, the original T03
+wildcard test retains its response and data-integrity checks.
+A separate parameterised regression test,
+test_t03_wildcards_are_literal, records DEF-012 (#76)
+using strict XFAIL for both % and _.
+
+### Verification results
+
+- Targeted T03 tests: 5 passed, 2 xfailed, 27 deselected.
+- Security suite: 35 passed, 3 xfailed in 0.63 seconds.
+- Post-merge regression: 321 passed, 3 xfailed,
+  24 deselected in 2.93 seconds.
+- Ruff: all checks passed.
+
+### Evidence
+
+- DEF-012-split-regression.txt
+- updated-strict-xfail-results.txt
+- post-merge-strict-xfail-results.txt
+
+DEF-011 and DEF-012 remain open. T03 remains a partial
+pass because literal wildcard handling is not yet correct.
+DEF-012 remediation will be undertaken in a separate PR,
+including the location filter and normal-search regression
+checks, as agreed with Sofia.
