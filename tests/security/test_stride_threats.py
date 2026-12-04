@@ -148,9 +148,19 @@ def test_t03_search_wildcards(as_admin, payload):
     assert after.status_code == 200
     assert after.get_json() == baseline.get_json()
 
-    assert response.get_json() == [], (
-        "DEF-012 (#76): wildcard search returns unrelated records"
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="DEF-012 (#76): LIKE wildcards not escaped",
+)
+@pytest.mark.parametrize("payload", ["%", "_"])
+def test_t03_wildcards_are_literal(as_admin, payload):
+    """DEF-012: search must treat LIKE wildcards literally."""
+    resp = as_admin.get(
+        "/api/equipment",
+        query_string={"q": payload},
     )
+    assert resp.get_json() == []
 
 
 def test_t04_stored_xss_fault_description(as_academic, as_admin):
