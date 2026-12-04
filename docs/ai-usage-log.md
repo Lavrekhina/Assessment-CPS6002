@@ -181,6 +181,13 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 
 ---
 
+## 2026-12-03 · DEF-011 detailed defect investigation (#64)
+
+- Who: Gadah
+- Generated: Draft defect investigation using the team's existing DEF-000 template, including diagnostic reasoning, proposed remediation, regression protection and residual risk evaluation.
+- How I reviewed it: Retrieved the original security findings, strict XFAIL execution evidence and relevant commit history from the security testing branch. Compared the investigation against the documented test results and existing threat assessment.
+- Problems found in the AI output: The initial whitespace validation did not include the untracked investigation file. The document also required clarification that strict XFAIL does not demonstrate successful remediation and may conceal unrelated failures within the marked test. The original discovery date requires confirmation against issue #64.
+- PRs: #65, #67; defect investigation PR pending.
 ## 2026-12-03 · Retrospective record of exploratory and usability testing
 
 - Who: Gadah
