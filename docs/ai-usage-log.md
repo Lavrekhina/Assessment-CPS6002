@@ -4,6 +4,13 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 
 ---
 
+## 2026-12-03 · Traceability matrix update
+
+- Who: Sofia
+- Tool: Claude
+- Generated: Restructured docs/traceability-matrix.md into sections and drafted the rows for my own tests and experiments, plus draft rows for Gadah's open PRs marked TBC
+- How I reviewed it: Checked every test path I own exists and passes, and that each result matches the evidence files. Melisa's rows were kept as she wrote them; only the two "pending merge" notes were updated because #55 and #57 are now merged.
+- Problems found in the AI output: None found so far; Gadah must confirm her rows.
 ## 2026-12-03 · DEF-007 investigation write-up
 
 - Who: Sofia
