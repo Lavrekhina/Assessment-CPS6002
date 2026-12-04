@@ -50,14 +50,15 @@ Update this whenever you add a test file or close a defect. Test IDs are pytest 
 | NFR-06 | R13, R14 | Mutation | `mutmut` (CI stage 4), `docs/evidence/mutation-services-analysis.md` | Mutation analysis, survivor classification | Sofia | Partly met: services 64% (target 70%) | DEF-002 (#31), DEF-005 (#41) |
 | NFR-07 | R09 | Integration | `tests/integration/test_booking_contract.py::test_booking_created_event_is_logged` | Observability: structured log event checked | Sofia | Pass (PR #72) | |
 
-## Q3 / Q4 security, accessibility and exploratory (Gadah to confirm results)
+## Q3 / Q4 security, accessibility and exploratory
 
 | Req | Risks | Test level | Test(s) | Technique | Owner | Last result | Defects |
 |-----|-------|-----------|---------|-----------|-------|-------------|---------|
 | NFR-01 | R07, R08 | Security | `tests/security/test_security_baseline.py` | Threat-based (starter) | Gadah | Pass | |
-| NFR-01 | R03, R07, R08 | Security | `tests/security/test_stride_threats.py` | STRIDE T01-T12 | Gadah | TBC by Gadah (PR #65) | DEF-011 (#64) |
-| NFR-01 | R07, R13 | Static | Bandit, pip-audit (CI stage 1) | SAST + dependency review | Gadah | TBC by Gadah (PR #66) | |
-| NFR-04 | R11 | E2E / a11y | `tests/e2e/test_accessibility.py` | axe-core WCAG scan + keyboard-only booking | Gadah | TBC by Gadah (PR #62) | |
-| NFR-05 | R11, R12 | E2E | `tests/e2e/test_user_journeys.py` | Cross-browser user journeys (Playwright) | Gadah | TBC by Gadah (PR #63) | |
-| REQ-01 to REQ-03 | R12 | Exploratory | `docs/exploratory/gadah-session-0*.md` | Charter-based sessions (3 roles) | Gadah | TBC by Gadah (session 3 in PR #61) | DEF-009 (#59) |
-| REQ-02 | R12 | Integration | `tests/integration/test_usability_regression.py` | Regression for usability defect | Gadah | Pass | DEF-010 (#60) |
+| NFR-01 | R03, R07, R08 | Security | `tests/security/test_stride_threats.py` | STRIDE T01-T12 | Gadah | 35 passed, 3 strict XFAIL locally (PR #65; review pending) | DEF-011 (#64), DEF-012 (#76) |
+| REQ-01, NFR-01 | R07 | Security regression | `tests/security/test_stride_threats.py::test_t03_wildcards_are_literal` | T03: literal wildcard validation | Gadah | PARTIAL PASS: SQL injection and data-integrity checks passed; 2 strict XFAIL cases for literal wildcards (PR #65; review pending) | DEF-012 (#76), open |
+| NFR-01 | R07, R13 | Static | Bandit, pip-audit (CI stage 1) | SAST + dependency review | Gadah | Bandit: no findings; pip-audit: no known vulnerabilities at scan time; B608 manually reviewed (PR #66) | |
+| NFR-04 | R11 | E2E / a11y | `tests/e2e/test_accessibility.py` | axe-core WCAG scan + keyboard-only booking | Gadah | 14 axe scenarios passed; keyboard-only booking passed; screen reader not tested (PR #62) | |
+| NFR-05 | R11, R12 | E2E | `tests/e2e/test_user_journeys.py` | Cross-browser user journeys (Playwright) | Gadah | 12/12 executions passed across Chromium, Firefox and WebKit (PR #63) | |
+| REQ-01 to REQ-05, REQ-08 | R12 | Exploratory | `docs/exploratory/gadah-session-0*.md` | Charter-based sessions (3 roles) | Gadah | 42 checks across 3 sessions; two usability defects identified (PR #61) | DEF-009 (#59), DEF-010 (#60) |
+| REQ-02 | R12 | Integration | `tests/integration/test_usability_regression.py::test_booking_form_respects_equipment_status` | Regression for usability defect | Gadah | 4/4 passed; closed in PR #68 | DEF-010 (#60) |
