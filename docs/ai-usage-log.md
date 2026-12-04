@@ -181,6 +181,13 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 
 ---
 
+## 2026-12-03 · R07 adaptive risk evidence correction
+
+- Who: Gadah
+- Generated: Suggested wording for the R07 evidence correction and follow-up revision entry following the discovery of DEF-012.
+- How I reviewed it: Compared the latest develop risk register against the original V3 assessment and reviewed the Git diff to confirm that only R07 evidence and its revision history were changed.
+- Problems found in the AI output: The existing likelihood score of 1 remains a qualitative judgement. The score is retained provisionally pending team review because incorrect wildcard handling does not establish SQL injection.
+- PRs: #65, #67; follow-up PR pending.
 ## 2026-12-03 · DEF-012 detailed defect investigation (#76)
 
 - Who: Gadah
