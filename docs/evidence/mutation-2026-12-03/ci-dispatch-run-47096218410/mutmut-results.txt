@@ -1,0 +1,754 @@
+    app.validation.x_parse_datetime__mutmut_11: survived
+    app.validation.x_parse_datetime__mutmut_12: survived
+    app.validation.x_parse_datetime__mutmut_13: survived
+    app.auth.x_can__mutmut_7: survived
+    app.auth.x_can__mutmut_9: survived
+    app.auth.x_authenticate__mutmut_1: survived
+    app.auth.x_authenticate__mutmut_4: survived
+    app.auth.x_authenticate__mutmut_5: survived
+    app.auth.x_authenticate__mutmut_6: survived
+    app.auth.x_authenticate__mutmut_7: survived
+    app.auth.x_authenticate__mutmut_14: survived
+    app.auth.x_authenticate__mutmut_15: survived
+    app.auth.x_authenticate__mutmut_16: survived
+    app.auth.x_authenticate__mutmut_24: survived
+    app.auth.x_authenticate__mutmut_25: survived
+    app.auth.x_authenticate__mutmut_26: survived
+    app.auth.x_authenticate__mutmut_27: survived
+    app.auth.x_authenticate__mutmut_28: survived
+    app.auth.x_load_current_user__mutmut_13: survived
+    app.auth.x_load_current_user__mutmut_14: survived
+    app.auth.x_load_current_user__mutmut_17: survived
+    app.services.maintenance.x_is_overdue__mutmut_8: survived
+    app.services.maintenance.x_is_overdue__mutmut_13: survived
+    app.services.maintenance.x_is_overdue__mutmut_14: survived
+    app.services.maintenance.x_get_task__mutmut_7: survived
+    app.services.maintenance.x_get_task__mutmut_8: survived
+    app.services.maintenance.x_get_task__mutmut_10: survived
+    app.services.maintenance.x__check_technician__mutmut_2: survived
+    app.services.maintenance.x__check_technician__mutmut_5: survived
+    app.services.maintenance.x__check_technician__mutmut_6: survived
+    app.services.maintenance.x__check_technician__mutmut_7: survived
+    app.services.maintenance.x__check_technician__mutmut_8: survived
+    app.services.maintenance.x__check_technician__mutmut_9: survived
+    app.services.maintenance.x__check_technician__mutmut_10: survived
+    app.services.maintenance.x__check_technician__mutmut_11: survived
+    app.services.maintenance.x__check_technician__mutmut_12: survived
+    app.services.maintenance.x__check_technician__mutmut_13: survived
+    app.services.maintenance.x__check_technician__mutmut_14: survived
+    app.services.maintenance.x__check_technician__mutmut_21: survived
+    app.services.maintenance.x__check_technician__mutmut_22: survived
+    app.services.maintenance.x__check_technician__mutmut_23: survived
+    app.services.maintenance.x__check_technician__mutmut_26: survived
+    app.services.maintenance.x__check_technician__mutmut_30: survived
+    app.services.maintenance.x__check_technician__mutmut_31: survived
+    app.services.maintenance.x__check_technician__mutmut_32: survived
+    app.services.maintenance.x__check_technician__mutmut_33: survived
+    app.services.maintenance.x__check_technician__mutmut_34: survived
+    app.services.maintenance.x__check_technician__mutmut_35: survived
+    app.services.maintenance.x__check_technician__mutmut_36: survived
+    app.services.maintenance.x__check_technician__mutmut_37: survived
+    app.services.maintenance.x__check_technician__mutmut_38: survived
+    app.services.maintenance.x__check_technician__mutmut_39: survived
+    app.services.maintenance.x__check_technician__mutmut_40: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_15: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_16: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_17: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_18: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_19: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_20: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_21: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_22: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_23: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_24: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_28: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_35: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_36: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_39: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_44: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_45: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_47: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_48: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_49: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_50: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_51: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_52: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_53: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_54: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_55: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_56: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_64: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_70: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_71: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_72: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_73: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_74: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_75: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_76: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_77: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_78: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_79: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_80: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_81: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_83: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_91: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_92: survived
+    app.services.maintenance.x_schedule_maintenance__mutmut_94: survived
+    app.services.maintenance.x_assign_technician__mutmut_6: survived
+    app.services.maintenance.x_assign_technician__mutmut_7: survived
+    app.services.maintenance.x_assign_technician__mutmut_8: survived
+    app.services.maintenance.x_assign_technician__mutmut_9: survived
+    app.services.maintenance.x_assign_technician__mutmut_10: survived
+    app.services.maintenance.x_assign_technician__mutmut_11: survived
+    app.services.maintenance.x_assign_technician__mutmut_15: survived
+    app.services.maintenance.x_assign_technician__mutmut_16: survived
+    app.services.maintenance.x_assign_technician__mutmut_17: survived
+    app.services.maintenance.x_assign_technician__mutmut_18: survived
+    app.services.maintenance.x_assign_technician__mutmut_19: survived
+    app.services.maintenance.x_assign_technician__mutmut_20: survived
+    app.services.maintenance.x_assign_technician__mutmut_21: survived
+    app.services.maintenance.x_assign_technician__mutmut_22: survived
+    app.services.maintenance.x_assign_technician__mutmut_23: survived
+    app.services.maintenance.x_assign_technician__mutmut_24: survived
+    app.services.maintenance.x_assign_technician__mutmut_31: survived
+    app.services.maintenance.x_assign_technician__mutmut_32: survived
+    app.services.maintenance.x__check_actor__mutmut_3: survived
+    app.services.maintenance.x__check_actor__mutmut_4: survived
+    app.services.maintenance.x__check_actor__mutmut_5: survived
+    app.services.maintenance.x__check_actor__mutmut_6: survived
+    app.services.maintenance.x__check_actor__mutmut_19: survived
+    app.services.maintenance.x__check_actor__mutmut_20: survived
+    app.services.maintenance.x__check_actor__mutmut_21: survived
+    app.services.maintenance.x__check_actor__mutmut_22: survived
+    app.services.maintenance.x__check_actor__mutmut_23: survived
+    app.services.maintenance.x__check_actor__mutmut_24: survived
+    app.services.maintenance.x__check_actor__mutmut_25: survived
+    app.services.maintenance.x__check_actor__mutmut_26: survived
+    app.services.maintenance.x__check_actor__mutmut_27: survived
+    app.services.maintenance.x__check_actor__mutmut_28: survived
+    app.services.maintenance.x__check_actor__mutmut_29: survived
+    app.services.maintenance.x_start_maintenance__mutmut_12: survived
+    app.services.maintenance.x_start_maintenance__mutmut_13: survived
+    app.services.maintenance.x_start_maintenance__mutmut_14: survived
+    app.services.maintenance.x_start_maintenance__mutmut_23: survived
+    app.services.maintenance.x_start_maintenance__mutmut_24: survived
+    app.services.maintenance.x_start_maintenance__mutmut_27: survived
+    app.services.maintenance.x_start_maintenance__mutmut_30: survived
+    app.services.maintenance.x_start_maintenance__mutmut_35: survived
+    app.services.maintenance.x_start_maintenance__mutmut_41: survived
+    app.services.maintenance.x_complete_maintenance__mutmut_1: survived
+    app.services.maintenance.x_complete_maintenance__mutmut_13: survived
+    app.services.maintenance.x_complete_maintenance__mutmut_14: survived
+    app.services.maintenance.x_complete_maintenance__mutmut_15: survived
+    app.services.maintenance.x_complete_maintenance__mutmut_16: survived
+    app.services.maintenance.x_complete_maintenance__mutmut_20: survived
+    app.services.maintenance.x_complete_maintenance__mutmut_23: survived
+    app.services.maintenance.x_complete_maintenance__mutmut_28: survived
+    app.services.maintenance.x_complete_maintenance__mutmut_34: survived
+    app.services.maintenance.x_complete_maintenance__mutmut_40: survived
+    app.services.maintenance.x_complete_maintenance__mutmut_46: survived
+    app.services.maintenance.x_complete_maintenance__mutmut_47: survived
+    app.services.maintenance.x_complete_maintenance__mutmut_48: survived
+    app.services.maintenance.x_complete_maintenance__mutmut_49: survived
+    app.services.maintenance.x_complete_maintenance__mutmut_50: survived
+    app.services.maintenance.x_complete_maintenance__mutmut_51: survived
+    app.services.maintenance.x_complete_maintenance__mutmut_52: survived
+    app.services.maintenance.x_complete_maintenance__mutmut_53: survived
+    app.services.maintenance.x_list_tasks__mutmut_1: survived
+    app.services.maintenance.x_list_tasks__mutmut_4: survived
+    app.services.maintenance.x_list_tasks__mutmut_5: survived
+    app.services.maintenance.x_list_tasks__mutmut_7: survived
+    app.services.maintenance.x_list_tasks__mutmut_8: survived
+    app.services.maintenance.x_list_tasks__mutmut_10: survived
+    app.services.maintenance.x_list_tasks__mutmut_11: survived
+    app.services.maintenance.x_list_tasks__mutmut_13: survived
+    app.services.maintenance.x_list_tasks__mutmut_14: survived
+    app.services.maintenance.x_list_tasks__mutmut_15: survived
+    app.services.maintenance.x_list_tasks__mutmut_16: survived
+    app.services.maintenance.x_list_tasks__mutmut_17: survived
+    app.services.maintenance.x_list_tasks__mutmut_18: survived
+    app.services.maintenance.x_list_tasks__mutmut_19: survived
+    app.services.maintenance.x_list_tasks__mutmut_20: survived
+    app.services.maintenance.x_list_tasks__mutmut_21: survived
+    app.services.maintenance.x_list_tasks__mutmut_22: survived
+    app.services.maintenance.x_list_tasks__mutmut_23: survived
+    app.services.maintenance.x_list_tasks__mutmut_24: survived
+    app.services.maintenance.x_list_tasks__mutmut_25: survived
+    app.services.maintenance.x_list_tasks__mutmut_26: survived
+    app.services.maintenance.x_list_tasks__mutmut_28: survived
+    app.services.maintenance.x_list_tasks__mutmut_29: survived
+    app.services.maintenance.x_list_tasks__mutmut_30: survived
+    app.services.maintenance.x_list_tasks__mutmut_31: survived
+    app.services.maintenance.x_list_tasks__mutmut_32: survived
+    app.services.maintenance.x_list_tasks__mutmut_33: survived
+    app.services.maintenance.x_list_tasks__mutmut_37: survived
+    app.services.maintenance.x_list_tasks__mutmut_38: survived
+    app.services.maintenance.x_list_tasks__mutmut_44: survived
+    app.services.faults.x_get_fault__mutmut_7: survived
+    app.services.faults.x_get_fault__mutmut_8: survived
+    app.services.faults.x_get_fault__mutmut_10: survived
+    app.services.faults.x_report_fault__mutmut_15: survived
+    app.services.faults.x_report_fault__mutmut_16: survived
+    app.services.faults.x_report_fault__mutmut_17: survived
+    app.services.faults.x_report_fault__mutmut_18: survived
+    app.services.faults.x_report_fault__mutmut_19: survived
+    app.services.faults.x_report_fault__mutmut_20: survived
+    app.services.faults.x_report_fault__mutmut_21: survived
+    app.services.faults.x_report_fault__mutmut_22: survived
+    app.services.faults.x_report_fault__mutmut_23: survived
+    app.services.faults.x_report_fault__mutmut_24: survived
+    app.services.faults.x_report_fault__mutmut_27: survived
+    app.services.faults.x_report_fault__mutmut_33: survived
+    app.services.faults.x_report_fault__mutmut_36: survived
+    app.services.faults.x_report_fault__mutmut_37: survived
+    app.services.faults.x_report_fault__mutmut_38: survived
+    app.services.faults.x_report_fault__mutmut_39: survived
+    app.services.faults.x_report_fault__mutmut_42: survived
+    app.services.faults.x_report_fault__mutmut_49: survived
+    app.services.faults.x_report_fault__mutmut_50: survived
+    app.services.faults.x_report_fault__mutmut_64: survived
+    app.services.faults.x_report_fault__mutmut_65: survived
+    app.services.faults.x_report_fault__mutmut_67: survived
+    app.services.faults.x_report_fault__mutmut_71: survived
+    app.services.faults.x_report_fault__mutmut_85: survived
+    app.services.faults.x_report_fault__mutmut_88: survived
+    app.services.faults.x_report_fault__mutmut_91: survived
+    app.services.faults.x_report_fault__mutmut_92: survived
+    app.services.faults.x_report_fault__mutmut_93: survived
+    app.services.faults.x_report_fault__mutmut_95: survived
+    app.services.faults.x_report_fault__mutmut_96: survived
+    app.services.faults.x_report_fault__mutmut_97: survived
+    app.services.faults.x_report_fault__mutmut_98: survived
+    app.services.faults.x_report_fault__mutmut_99: survived
+    app.services.faults.x_report_fault__mutmut_100: survived
+    app.services.faults.x_report_fault__mutmut_101: survived
+    app.services.faults.x_report_fault__mutmut_102: survived
+    app.services.faults.x_report_fault__mutmut_103: survived
+    app.services.faults.x_update_fault__mutmut_1: no tests
+    app.services.faults.x_update_fault__mutmut_2: no tests
+    app.services.faults.x_update_fault__mutmut_3: no tests
+    app.services.faults.x_update_fault__mutmut_4: no tests
+    app.services.faults.x_update_fault__mutmut_5: no tests
+    app.services.faults.x_update_fault__mutmut_6: no tests
+    app.services.faults.x_update_fault__mutmut_7: no tests
+    app.services.faults.x_update_fault__mutmut_8: no tests
+    app.services.faults.x_update_fault__mutmut_9: no tests
+    app.services.faults.x_update_fault__mutmut_10: no tests
+    app.services.faults.x_update_fault__mutmut_11: no tests
+    app.services.faults.x_update_fault__mutmut_12: no tests
+    app.services.faults.x_update_fault__mutmut_13: no tests
+    app.services.faults.x_update_fault__mutmut_14: no tests
+    app.services.faults.x_update_fault__mutmut_15: no tests
+    app.services.faults.x_update_fault__mutmut_16: no tests
+    app.services.faults.x_update_fault__mutmut_17: no tests
+    app.services.faults.x_update_fault__mutmut_18: no tests
+    app.services.faults.x_update_fault__mutmut_19: no tests
+    app.services.faults.x_update_fault__mutmut_20: no tests
+    app.services.faults.x_update_fault__mutmut_21: no tests
+    app.services.faults.x_update_fault__mutmut_22: no tests
+    app.services.faults.x_update_fault__mutmut_23: no tests
+    app.services.faults.x_update_fault__mutmut_24: no tests
+    app.services.faults.x_update_fault__mutmut_25: no tests
+    app.services.faults.x_update_fault__mutmut_26: no tests
+    app.services.faults.x_update_fault__mutmut_27: no tests
+    app.services.faults.x_update_fault__mutmut_28: no tests
+    app.services.faults.x_update_fault__mutmut_29: no tests
+    app.services.faults.x_update_fault__mutmut_30: no tests
+    app.services.faults.x_update_fault__mutmut_31: no tests
+    app.services.faults.x_update_fault__mutmut_32: no tests
+    app.services.faults.x_update_fault__mutmut_33: no tests
+    app.services.faults.x_update_fault__mutmut_34: no tests
+    app.services.faults.x_update_fault__mutmut_35: no tests
+    app.services.faults.x_update_fault__mutmut_36: no tests
+    app.services.faults.x_update_fault__mutmut_37: no tests
+    app.services.faults.x_update_fault__mutmut_38: no tests
+    app.services.faults.x_update_fault__mutmut_39: no tests
+    app.services.faults.x_update_fault__mutmut_40: no tests
+    app.services.faults.x_update_fault__mutmut_41: no tests
+    app.services.faults.x_update_fault__mutmut_42: no tests
+    app.services.faults.x_update_fault__mutmut_43: no tests
+    app.services.faults.x_update_fault__mutmut_44: no tests
+    app.services.faults.x_update_fault__mutmut_45: no tests
+    app.services.faults.x_update_fault__mutmut_46: no tests
+    app.services.faults.x_update_fault__mutmut_47: no tests
+    app.services.faults.x_update_fault__mutmut_48: no tests
+    app.services.faults.x_update_fault__mutmut_49: no tests
+    app.services.faults.x_update_fault__mutmut_50: no tests
+    app.services.faults.x_update_fault__mutmut_51: no tests
+    app.services.faults.x_update_fault__mutmut_52: no tests
+    app.services.faults.x_update_fault__mutmut_53: no tests
+    app.services.faults.x_update_fault__mutmut_54: no tests
+    app.services.faults.x_update_fault__mutmut_55: no tests
+    app.services.faults.x_update_fault__mutmut_56: no tests
+    app.services.faults.x_update_fault__mutmut_57: no tests
+    app.services.faults.x_update_fault__mutmut_58: no tests
+    app.services.faults.x_update_fault__mutmut_59: no tests
+    app.services.faults.x_update_fault__mutmut_60: no tests
+    app.services.faults.x_update_fault__mutmut_61: no tests
+    app.services.faults.x_update_fault__mutmut_62: no tests
+    app.services.faults.x_update_fault__mutmut_63: no tests
+    app.services.faults.x_update_fault__mutmut_64: no tests
+    app.services.faults.x_update_fault__mutmut_65: no tests
+    app.services.faults.x_update_fault__mutmut_66: no tests
+    app.services.faults.x_update_fault__mutmut_67: no tests
+    app.services.faults.x_list_faults__mutmut_3: survived
+    app.services.faults.x_list_faults__mutmut_4: survived
+    app.services.faults.x_list_faults__mutmut_6: survived
+    app.services.faults.x_list_faults__mutmut_7: survived
+    app.services.faults.x_list_faults__mutmut_9: survived
+    app.services.faults.x_list_faults__mutmut_10: survived
+    app.services.faults.x_list_faults__mutmut_11: survived
+    app.services.faults.x_list_faults__mutmut_12: survived
+    app.services.faults.x_list_faults__mutmut_13: survived
+    app.services.faults.x_list_faults__mutmut_14: survived
+    app.services.faults.x_list_faults__mutmut_15: survived
+    app.services.faults.x_list_faults__mutmut_16: survived
+    app.services.faults.x_list_faults__mutmut_17: survived
+    app.services.faults.x_list_faults__mutmut_18: survived
+    app.services.faults.x_list_faults__mutmut_19: survived
+    app.services.faults.x_list_faults__mutmut_20: survived
+    app.services.faults.x_list_faults__mutmut_21: survived
+    app.services.faults.x_list_faults__mutmut_22: survived
+    app.services.faults.x_list_faults__mutmut_23: survived
+    app.services.faults.x_list_faults__mutmut_27: survived
+    app.services.faults.x_list_faults__mutmut_28: survived
+    app.services.faults.x_list_faults__mutmut_29: survived
+    app.services.faults.x_list_faults__mutmut_33: survived
+    app.services.faults.x_list_faults__mutmut_34: survived
+    app.services.faults.x_list_faults__mutmut_35: survived
+    app.services.status.x_can_transition__mutmut_3: survived
+    app.services.status.x_can_transition__mutmut_5: survived
+    app.services.status.x_check_transition__mutmut_3: survived
+    app.services.status.x_check_transition__mutmut_5: survived
+    app.services.status.x_check_transition__mutmut_6: survived
+    app.services.status.x_check_transition__mutmut_7: survived
+    app.services.status.x_check_transition__mutmut_8: survived
+    app.services.status.x_check_transition__mutmut_9: survived
+    app.services.status.x_check_transition__mutmut_11: survived
+    app.services.status.x_check_transition__mutmut_12: survived
+    app.services.status.x_check_transition__mutmut_13: survived
+    app.services.status.x_check_transition__mutmut_14: survived
+    app.services.status.x_check_transition__mutmut_15: survived
+    app.services.status.x_check_transition__mutmut_16: survived
+    app.services.status.x_check_transition__mutmut_17: survived
+    app.services.status.x_check_transition__mutmut_18: survived
+    app.services.status.x_check_transition__mutmut_24: survived
+    app.services.status.x_check_transition__mutmut_25: survived
+    app.services.status.x_check_transition__mutmut_26: survived
+    app.services.status.x_check_transition__mutmut_27: survived
+    app.services.status.x_check_transition__mutmut_28: survived
+    app.services.status.x_check_transition__mutmut_29: survived
+    app.services.status.x_check_transition__mutmut_30: survived
+    app.services.status.x_check_transition__mutmut_31: survived
+    app.services.status.x_check_transition__mutmut_32: survived
+    app.services.status.x_check_transition__mutmut_33: survived
+    app.services.status.x_check_transition__mutmut_35: survived
+    app.services.status.x_check_transition__mutmut_36: survived
+    app.services.status.x_check_transition__mutmut_38: survived
+    app.services.reports.x_availability_summary__mutmut_2: survived
+    app.services.reports.x_availability_summary__mutmut_5: survived
+    app.services.reports.x_availability_summary__mutmut_6: survived
+    app.services.reports.x_availability_summary__mutmut_9: survived
+    app.services.reports.x_availability_summary__mutmut_11: survived
+    app.services.reports.x_availability_summary__mutmut_12: survived
+    app.services.reports.x_availability_summary__mutmut_14: survived
+    app.services.reports.x_availability_summary__mutmut_15: survived
+    app.services.reports.x_availability_summary__mutmut_16: survived
+    app.services.reports.x_availability_summary__mutmut_17: survived
+    app.services.reports.x_availability_summary__mutmut_18: survived
+    app.services.reports.x_availability_summary__mutmut_19: survived
+    app.services.reports.x_availability_summary__mutmut_20: survived
+    app.services.reports.x_availability_summary__mutmut_21: survived
+    app.services.reports.x_availability_summary__mutmut_23: survived
+    app.services.reports.x_availability_summary__mutmut_24: survived
+    app.services.reports.x_availability_summary__mutmut_25: survived
+    app.services.reports.x_availability_summary__mutmut_26: survived
+    app.services.reports.x_availability_summary__mutmut_27: survived
+    app.services.reports.x_availability_summary__mutmut_30: survived
+    app.services.reports.x_availability_summary__mutmut_31: survived
+    app.services.reports.x_availability_summary__mutmut_32: survived
+    app.services.reports.x_outstanding_faults_summary__mutmut_2: survived
+    app.services.reports.x_outstanding_faults_summary__mutmut_5: survived
+    app.services.reports.x_outstanding_faults_summary__mutmut_6: survived
+    app.services.reports.x_outstanding_faults_summary__mutmut_7: survived
+    app.services.reports.x_outstanding_faults_summary__mutmut_8: survived
+    app.services.reports.x_outstanding_faults_summary__mutmut_9: survived
+    app.services.reports.x_outstanding_faults_summary__mutmut_10: survived
+    app.services.reports.x_outstanding_faults_summary__mutmut_11: survived
+    app.services.reports.x_outstanding_faults_summary__mutmut_12: survived
+    app.services.reports.x_outstanding_faults_summary__mutmut_13: survived
+    app.services.reports.x_outstanding_faults_summary__mutmut_15: survived
+    app.services.reports.x_outstanding_faults_summary__mutmut_16: survived
+    app.services.reports.x_maintenance_summary__mutmut_2: survived
+    app.services.reports.x_maintenance_summary__mutmut_3: survived
+    app.services.reports.x_maintenance_summary__mutmut_5: survived
+    app.services.reports.x_maintenance_summary__mutmut_6: survived
+    app.services.reports.x_maintenance_summary__mutmut_7: survived
+    app.services.reports.x_maintenance_summary__mutmut_8: survived
+    app.services.reports.x_maintenance_summary__mutmut_9: survived
+    app.services.reports.x_maintenance_summary__mutmut_10: survived
+    app.services.reports.x_maintenance_summary__mutmut_11: survived
+    app.services.reports.x_maintenance_summary__mutmut_12: survived
+    app.services.reports.x_maintenance_summary__mutmut_14: survived
+    app.services.reports.x_maintenance_summary__mutmut_15: survived
+    app.services.reports.x_maintenance_summary__mutmut_16: survived
+    app.services.reports.x_maintenance_summary__mutmut_17: survived
+    app.services.reports.x_maintenance_summary__mutmut_18: survived
+    app.services.reports.x_maintenance_summary__mutmut_19: survived
+    app.services.reports.x_maintenance_summary__mutmut_20: survived
+    app.services.reports.x_maintenance_summary__mutmut_21: survived
+    app.services.reports.x_maintenance_summary__mutmut_23: survived
+    app.services.reports.x_maintenance_summary__mutmut_24: survived
+    app.services.reports.x_maintenance_summary__mutmut_25: survived
+    app.services.reports.x_maintenance_summary__mutmut_26: survived
+    app.services.reports.x_maintenance_summary__mutmut_27: survived
+    app.services.reports.x_maintenance_summary__mutmut_28: survived
+    app.services.reports.x_maintenance_summary__mutmut_29: survived
+    app.services.reports.x_maintenance_summary__mutmut_30: survived
+    app.services.reports.x_maintenance_summary__mutmut_32: survived
+    app.services.reports.x_maintenance_summary__mutmut_33: survived
+    app.services.reports.x_maintenance_summary__mutmut_34: survived
+    app.services.reports.x_full_report__mutmut_1: survived
+    app.services.reports.x_full_report__mutmut_2: survived
+    app.services.reports.x_full_report__mutmut_3: survived
+    app.services.reports.x_full_report__mutmut_4: survived
+    app.services.reports.x_full_report__mutmut_5: survived
+    app.services.reports.x_full_report__mutmut_6: survived
+    app.services.bookings.x_validate_booking_window__mutmut_2: survived
+    app.services.bookings.x_validate_booking_window__mutmut_6: survived
+    app.services.bookings.x_validate_booking_window__mutmut_7: survived
+    app.services.bookings.x_validate_booking_window__mutmut_13: survived
+    app.services.bookings.x_validate_booking_window__mutmut_17: survived
+    app.services.bookings.x_validate_booking_window__mutmut_18: survived
+    app.services.bookings.x_validate_booking_window__mutmut_19: survived
+    app.services.bookings.x_validate_booking_window__mutmut_27: survived
+    app.services.bookings.x_validate_booking_window__mutmut_31: survived
+    app.services.bookings.x_validate_booking_window__mutmut_32: survived
+    app.services.bookings.x_validate_booking_window__mutmut_33: survived
+    app.services.bookings.x_validate_booking_window__mutmut_40: survived
+    app.services.bookings.x_get_booking__mutmut_7: survived
+    app.services.bookings.x_get_booking__mutmut_8: survived
+    app.services.bookings.x_get_booking__mutmut_10: survived
+    app.services.bookings.x_find_conflicts__mutmut_7: survived
+    app.services.bookings.x_find_conflicts__mutmut_10: survived
+    app.services.bookings.x_find_conflicts__mutmut_11: survived
+    app.services.bookings.x_find_conflicts__mutmut_12: survived
+    app.services.bookings.x_find_conflicts__mutmut_13: survived
+    app.services.bookings.x_find_conflicts__mutmut_14: survived
+    app.services.bookings.x_find_conflicts__mutmut_15: survived
+    app.services.bookings.x_find_conflicts__mutmut_25: survived
+    app.services.bookings.x_find_conflicts__mutmut_29: survived
+    app.services.bookings.x_find_conflicts__mutmut_30: survived
+    app.services.bookings.x_find_conflicts__mutmut_31: survived
+    app.services.bookings.x_find_conflicts__mutmut_33: survived
+    app.services.bookings.x_find_conflicts__mutmut_37: survived
+    app.services.bookings.x_find_conflicts__mutmut_38: survived
+    app.services.bookings.x_find_conflicts__mutmut_39: survived
+    app.services.bookings.x_create_booking__mutmut_15: survived
+    app.services.bookings.x_create_booking__mutmut_17: survived
+    app.services.bookings.x_create_booking__mutmut_18: survived
+    app.services.bookings.x_create_booking__mutmut_19: survived
+    app.services.bookings.x_create_booking__mutmut_20: survived
+    app.services.bookings.x_create_booking__mutmut_21: survived
+    app.services.bookings.x_create_booking__mutmut_22: survived
+    app.services.bookings.x_create_booking__mutmut_23: survived
+    app.services.bookings.x_create_booking__mutmut_24: survived
+    app.services.bookings.x_create_booking__mutmut_25: survived
+    app.services.bookings.x_create_booking__mutmut_26: survived
+    app.services.bookings.x_create_booking__mutmut_29: survived
+    app.services.bookings.x_create_booking__mutmut_30: survived
+    app.services.bookings.x_create_booking__mutmut_31: survived
+    app.services.bookings.x_create_booking__mutmut_32: survived
+    app.services.bookings.x_create_booking__mutmut_33: survived
+    app.services.bookings.x_create_booking__mutmut_34: survived
+    app.services.bookings.x_create_booking__mutmut_35: survived
+    app.services.bookings.x_create_booking__mutmut_36: survived
+    app.services.bookings.x_create_booking__mutmut_37: survived
+    app.services.bookings.x_create_booking__mutmut_38: survived
+    app.services.bookings.x_create_booking__mutmut_41: survived
+    app.services.bookings.x_create_booking__mutmut_46: survived
+    app.services.bookings.x_create_booking__mutmut_47: survived
+    app.services.bookings.x_create_booking__mutmut_50: survived
+    app.services.bookings.x_create_booking__mutmut_55: survived
+    app.services.bookings.x_create_booking__mutmut_56: survived
+    app.services.bookings.x_create_booking__mutmut_59: survived
+    app.services.bookings.x_create_booking__mutmut_65: survived
+    app.services.bookings.x_create_booking__mutmut_66: survived
+    app.services.bookings.x_create_booking__mutmut_67: survived
+    app.services.bookings.x_create_booking__mutmut_68: survived
+    app.services.bookings.x_create_booking__mutmut_69: survived
+    app.services.bookings.x_create_booking__mutmut_70: survived
+    app.services.bookings.x_create_booking__mutmut_71: survived
+    app.services.bookings.x_create_booking__mutmut_72: survived
+    app.services.bookings.x_create_booking__mutmut_73: survived
+    app.services.bookings.x_create_booking__mutmut_74: survived
+    app.services.bookings.x_create_booking__mutmut_75: survived
+    app.services.bookings.x_create_booking__mutmut_76: survived
+    app.services.bookings.x_create_booking__mutmut_78: survived
+    app.services.bookings.x_create_booking__mutmut_97: survived
+    app.services.bookings.x_create_booking__mutmut_107: survived
+    app.services.bookings.x_create_booking__mutmut_108: survived
+    app.services.bookings.x_create_booking__mutmut_116: survived
+    app.services.bookings.x_create_booking__mutmut_128: survived
+    app.services.bookings.x_create_booking__mutmut_129: survived
+    app.services.bookings.x_create_booking__mutmut_130: survived
+    app.services.bookings.x_create_booking__mutmut_135: survived
+    app.services.bookings.x_create_booking__mutmut_136: survived
+    app.services.bookings.x_create_booking__mutmut_145: survived
+    app.services.bookings.x_create_booking__mutmut_146: survived
+    app.services.bookings.x_create_booking__mutmut_148: survived
+    app.services.bookings.x_create_booking__mutmut_155: survived
+    app.services.bookings.x_create_booking__mutmut_156: survived
+    app.services.bookings.x_create_booking__mutmut_158: survived
+    app.services.bookings.x_create_booking__mutmut_159: survived
+    app.services.bookings.x_create_booking__mutmut_160: survived
+    app.services.bookings.x_create_booking__mutmut_161: survived
+    app.services.bookings.x_create_booking__mutmut_162: survived
+    app.services.bookings.x_create_booking__mutmut_163: survived
+    app.services.bookings.x_create_booking__mutmut_164: survived
+    app.services.bookings.x_cancel_booking__mutmut_16: survived
+    app.services.bookings.x_cancel_booking__mutmut_17: survived
+    app.services.bookings.x_cancel_booking__mutmut_18: survived
+    app.services.bookings.x_cancel_booking__mutmut_19: survived
+    app.services.bookings.x_cancel_booking__mutmut_20: survived
+    app.services.bookings.x_cancel_booking__mutmut_21: survived
+    app.services.bookings.x_cancel_booking__mutmut_22: survived
+    app.services.bookings.x_cancel_booking__mutmut_23: survived
+    app.services.bookings.x_cancel_booking__mutmut_24: survived
+    app.services.bookings.x_cancel_booking__mutmut_25: survived
+    app.services.bookings.x_cancel_booking__mutmut_26: survived
+    app.services.bookings.x_cancel_booking__mutmut_32: survived
+    app.services.bookings.x_cancel_booking__mutmut_33: survived
+    app.services.bookings.x_cancel_booking__mutmut_34: survived
+    app.services.bookings.x_cancel_booking__mutmut_35: survived
+    app.services.bookings.x_cancel_booking__mutmut_40: survived
+    app.services.bookings.x_cancel_booking__mutmut_45: survived
+    app.services.bookings.x_cancel_booking__mutmut_46: survived
+    app.services.bookings.x_cancel_booking__mutmut_47: survived
+    app.services.bookings.x_cancel_booking__mutmut_48: survived
+    app.services.bookings.x_cancel_booking__mutmut_49: survived
+    app.services.bookings.x_cancel_booking__mutmut_50: survived
+    app.services.bookings.x_cancel_booking__mutmut_51: survived
+    app.services.bookings.x_cancel_booking__mutmut_52: survived
+    app.services.bookings.x_cancel_booking__mutmut_53: survived
+    app.services.bookings.x_cancel_booking__mutmut_54: survived
+    app.services.bookings.x_cancel_booking__mutmut_55: survived
+    app.services.bookings.x_cancel_booking__mutmut_56: survived
+    app.services.bookings.x_cancel_booking__mutmut_57: survived
+    app.services.bookings.x_cancel_booking__mutmut_58: survived
+    app.services.bookings.x_cancel_booking__mutmut_65: survived
+    app.services.bookings.x_list_bookings__mutmut_1: survived
+    app.services.bookings.x_list_bookings__mutmut_4: survived
+    app.services.bookings.x_list_bookings__mutmut_5: survived
+    app.services.bookings.x_list_bookings__mutmut_7: survived
+    app.services.bookings.x_list_bookings__mutmut_8: survived
+    app.services.bookings.x_list_bookings__mutmut_10: survived
+    app.services.bookings.x_list_bookings__mutmut_11: survived
+    app.services.bookings.x_list_bookings__mutmut_12: survived
+    app.services.bookings.x_list_bookings__mutmut_15: survived
+    app.services.bookings.x_list_bookings__mutmut_16: survived
+    app.services.bookings.x_list_bookings__mutmut_20: survived
+    app.services.bookings.x_list_bookings__mutmut_21: survived
+    app.services.bookings.x_list_bookings__mutmut_25: survived
+    app.services.bookings.x_list_bookings__mutmut_29: survived
+    app.services.bookings.x_list_bookings__mutmut_30: survived
+    app.services.bookings.x_list_bookings__mutmut_32: survived
+    app.services.bookings.x_list_bookings__mutmut_36: survived
+    app.services.bookings.x_list_bookings__mutmut_41: survived
+    app.services.bookings.x_list_bookings__mutmut_42: survived
+    app.services.equipment.x_get_equipment__mutmut_7: survived
+    app.services.equipment.x_get_equipment__mutmut_8: survived
+    app.services.equipment.x_create_equipment__mutmut_17: survived
+    app.services.equipment.x_create_equipment__mutmut_23: survived
+    app.services.equipment.x_create_equipment__mutmut_26: survived
+    app.services.equipment.x_create_equipment__mutmut_27: survived
+    app.services.equipment.x_create_equipment__mutmut_28: survived
+    app.services.equipment.x_create_equipment__mutmut_29: survived
+    app.services.equipment.x_create_equipment__mutmut_32: survived
+    app.services.equipment.x_create_equipment__mutmut_38: survived
+    app.services.equipment.x_create_equipment__mutmut_41: survived
+    app.services.equipment.x_create_equipment__mutmut_42: survived
+    app.services.equipment.x_create_equipment__mutmut_43: survived
+    app.services.equipment.x_create_equipment__mutmut_44: survived
+    app.services.equipment.x_create_equipment__mutmut_47: survived
+    app.services.equipment.x_create_equipment__mutmut_53: survived
+    app.services.equipment.x_create_equipment__mutmut_54: survived
+    app.services.equipment.x_create_equipment__mutmut_55: survived
+    app.services.equipment.x_create_equipment__mutmut_56: survived
+    app.services.equipment.x_create_equipment__mutmut_57: survived
+    app.services.equipment.x_create_equipment__mutmut_58: survived
+    app.services.equipment.x_create_equipment__mutmut_59: survived
+    app.services.equipment.x_create_equipment__mutmut_60: survived
+    app.services.equipment.x_create_equipment__mutmut_61: survived
+    app.services.equipment.x_create_equipment__mutmut_62: survived
+    app.services.equipment.x_create_equipment__mutmut_63: survived
+    app.services.equipment.x_create_equipment__mutmut_64: survived
+    app.services.equipment.x_create_equipment__mutmut_66: survived
+    app.services.equipment.x_create_equipment__mutmut_75: survived
+    app.services.equipment.x_create_equipment__mutmut_76: survived
+    app.services.equipment.x_create_equipment__mutmut_78: survived
+    app.services.equipment.x_create_equipment__mutmut_80: survived
+    app.services.equipment.x_create_equipment__mutmut_81: survived
+    app.services.equipment.x_create_equipment__mutmut_82: survived
+    app.services.equipment.x_create_equipment__mutmut_84: survived
+    app.services.equipment.x_create_equipment__mutmut_85: survived
+    app.services.equipment.x_create_equipment__mutmut_86: survived
+    app.services.equipment.x_create_equipment__mutmut_87: survived
+    app.services.equipment.x_create_equipment__mutmut_88: survived
+    app.services.equipment.x_update_equipment__mutmut_1: survived
+    app.services.equipment.x_update_equipment__mutmut_4: survived
+    app.services.equipment.x_update_equipment__mutmut_5: survived
+    app.services.equipment.x_update_equipment__mutmut_7: survived
+    app.services.equipment.x_update_equipment__mutmut_8: survived
+    app.services.equipment.x_update_equipment__mutmut_9: survived
+    app.services.equipment.x_update_equipment__mutmut_10: survived
+    app.services.equipment.x_update_equipment__mutmut_11: survived
+    app.services.equipment.x_update_equipment__mutmut_12: survived
+    app.services.equipment.x_update_equipment__mutmut_13: survived
+    app.services.equipment.x_update_equipment__mutmut_14: survived
+    app.services.equipment.x_update_equipment__mutmut_15: survived
+    app.services.equipment.x_update_equipment__mutmut_16: survived
+    app.services.equipment.x_update_equipment__mutmut_17: survived
+    app.services.equipment.x_update_equipment__mutmut_18: survived
+    app.services.equipment.x_update_equipment__mutmut_19: survived
+    app.services.equipment.x_update_equipment__mutmut_20: survived
+    app.services.equipment.x_update_equipment__mutmut_21: survived
+    app.services.equipment.x_update_equipment__mutmut_22: survived
+    app.services.equipment.x_update_equipment__mutmut_23: survived
+    app.services.equipment.x_update_equipment__mutmut_24: survived
+    app.services.equipment.x_update_equipment__mutmut_25: survived
+    app.services.equipment.x_update_equipment__mutmut_26: survived
+    app.services.equipment.x_update_equipment__mutmut_29: survived
+    app.services.equipment.x_update_equipment__mutmut_31: survived
+    app.services.equipment.x_update_equipment__mutmut_37: survived
+    app.services.equipment.x_update_equipment__mutmut_40: survived
+    app.services.equipment.x_update_equipment__mutmut_41: survived
+    app.services.equipment.x_update_equipment__mutmut_42: survived
+    app.services.equipment.x_update_equipment__mutmut_43: survived
+    app.services.equipment.x_update_equipment__mutmut_44: survived
+    app.services.equipment.x_update_equipment__mutmut_45: survived
+    app.services.equipment.x_update_equipment__mutmut_47: survived
+    app.services.equipment.x_update_equipment__mutmut_48: survived
+    app.services.equipment.x_update_equipment__mutmut_49: survived
+    app.services.equipment.x_update_equipment__mutmut_50: survived
+    app.services.equipment.x_update_equipment__mutmut_51: survived
+    app.services.equipment.x_update_equipment__mutmut_52: survived
+    app.services.equipment.x_update_equipment__mutmut_53: survived
+    app.services.equipment.x_update_equipment__mutmut_54: survived
+    app.services.equipment.x_update_equipment__mutmut_55: survived
+    app.services.equipment.x_update_equipment__mutmut_56: survived
+    app.services.equipment.x_update_equipment__mutmut_57: survived
+    app.services.equipment.x_update_equipment__mutmut_58: survived
+    app.services.equipment.x_update_equipment__mutmut_59: survived
+    app.services.equipment.x_update_equipment__mutmut_60: survived
+    app.services.equipment.x_update_equipment__mutmut_61: survived
+    app.services.equipment.x_update_equipment__mutmut_62: survived
+    app.services.equipment.x_update_equipment__mutmut_63: survived
+    app.services.equipment.x_update_equipment__mutmut_64: survived
+    app.services.equipment.x_update_equipment__mutmut_65: survived
+    app.services.equipment.x_update_equipment__mutmut_66: survived
+    app.services.equipment.x_update_equipment__mutmut_67: survived
+    app.services.equipment.x_update_equipment__mutmut_69: survived
+    app.services.equipment.x_update_equipment__mutmut_70: survived
+    app.services.equipment.x_update_equipment__mutmut_71: survived
+    app.services.equipment.x_update_equipment__mutmut_72: survived
+    app.services.equipment.x_update_equipment__mutmut_73: survived
+    app.services.equipment.x_update_equipment__mutmut_74: survived
+    app.services.equipment.x_update_equipment__mutmut_75: survived
+    app.services.equipment.x_update_equipment__mutmut_78: survived
+    app.services.equipment.x_update_equipment__mutmut_87: survived
+    app.services.equipment.x_update_equipment__mutmut_88: survived
+    app.services.equipment.x_update_equipment__mutmut_89: survived
+    app.services.equipment.x_update_equipment__mutmut_90: survived
+    app.services.equipment.x_delete_equipment__mutmut_1: survived
+    app.services.equipment.x_delete_equipment__mutmut_10: survived
+    app.services.equipment.x_delete_equipment__mutmut_13: survived
+    app.services.equipment.x_delete_equipment__mutmut_14: survived
+    app.services.equipment.x_delete_equipment__mutmut_15: survived
+    app.services.equipment.x_delete_equipment__mutmut_16: survived
+    app.services.equipment.x_delete_equipment__mutmut_22: survived
+    app.services.equipment.x_delete_equipment__mutmut_23: survived
+    app.services.equipment.x_delete_equipment__mutmut_24: survived
+    app.services.equipment.x_delete_equipment__mutmut_25: survived
+    app.services.equipment.x_delete_equipment__mutmut_27: survived
+    app.services.equipment.x_delete_equipment__mutmut_28: survived
+    app.services.equipment.x_delete_equipment__mutmut_29: survived
+    app.services.equipment.x_delete_equipment__mutmut_30: survived
+    app.services.equipment.x_delete_equipment__mutmut_31: survived
+    app.services.equipment.x_search_equipment__mutmut_1: no tests
+    app.services.equipment.x_search_equipment__mutmut_2: no tests
+    app.services.equipment.x_search_equipment__mutmut_3: no tests
+    app.services.equipment.x_search_equipment__mutmut_4: no tests
+    app.services.equipment.x_search_equipment__mutmut_5: no tests
+    app.services.equipment.x_search_equipment__mutmut_6: no tests
+    app.services.equipment.x_search_equipment__mutmut_7: no tests
+    app.services.equipment.x_search_equipment__mutmut_8: no tests
+    app.services.equipment.x_search_equipment__mutmut_9: no tests
+    app.services.equipment.x_search_equipment__mutmut_10: no tests
+    app.services.equipment.x_search_equipment__mutmut_11: no tests
+    app.services.equipment.x_search_equipment__mutmut_12: no tests
+    app.services.equipment.x_search_equipment__mutmut_13: no tests
+    app.services.equipment.x_search_equipment__mutmut_14: no tests
+    app.services.equipment.x_search_equipment__mutmut_15: no tests
+    app.services.equipment.x_search_equipment__mutmut_16: no tests
+    app.services.equipment.x_search_equipment__mutmut_17: no tests
+    app.services.equipment.x_search_equipment__mutmut_18: no tests
+    app.services.equipment.x_search_equipment__mutmut_19: no tests
+    app.services.equipment.x_search_equipment__mutmut_20: no tests
+    app.services.equipment.x_search_equipment__mutmut_21: no tests
+    app.services.equipment.x_search_equipment__mutmut_22: no tests
+    app.services.equipment.x_search_equipment__mutmut_23: no tests
+    app.services.equipment.x_search_equipment__mutmut_24: no tests
+    app.services.equipment.x_search_equipment__mutmut_25: no tests
+    app.services.equipment.x_search_equipment__mutmut_26: no tests
+    app.services.equipment.x_search_equipment__mutmut_27: no tests
+    app.services.equipment.x_search_equipment__mutmut_28: no tests
+    app.services.equipment.x_search_equipment__mutmut_29: no tests
+    app.services.equipment.x_search_equipment__mutmut_30: no tests
+    app.services.equipment.x_search_equipment__mutmut_31: no tests
+    app.services.equipment.x_search_equipment__mutmut_32: no tests
+    app.services.equipment.x_search_equipment__mutmut_33: no tests
+    app.services.equipment.x_search_equipment__mutmut_34: no tests
+    app.services.equipment.x_search_equipment__mutmut_35: no tests
+    app.services.equipment.x_search_equipment__mutmut_36: no tests
+    app.services.equipment.x_search_equipment__mutmut_37: no tests
+    app.services.equipment.x_search_equipment__mutmut_38: no tests
+    app.services.equipment.x_search_equipment__mutmut_39: no tests
+    app.services.equipment.x_search_equipment__mutmut_40: no tests
+    app.services.equipment.x_search_equipment__mutmut_41: no tests
+    app.services.equipment.x_search_equipment__mutmut_42: no tests
+    app.services.equipment.x_search_equipment__mutmut_43: no tests
+    app.services.equipment.x_search_equipment__mutmut_44: no tests
+    app.services.equipment.x_search_equipment__mutmut_45: no tests
+    app.services.equipment.x_search_equipment__mutmut_46: no tests
+    app.services.equipment.x_search_equipment__mutmut_47: no tests
+    app.services.equipment.x_search_equipment__mutmut_48: no tests
+    app.services.equipment.x_search_equipment__mutmut_49: no tests
+    app.services.equipment.x_search_equipment__mutmut_50: no tests
+    app.services.equipment.x_search_equipment__mutmut_51: no tests
+    app.services.equipment.x_search_equipment__mutmut_52: no tests
+    app.services.equipment.x_search_equipment__mutmut_53: no tests
+    app.services.equipment.x_search_equipment__mutmut_54: no tests
+    app.services.equipment.x_search_equipment__mutmut_55: no tests
+    app.services.equipment.x_search_equipment__mutmut_56: no tests
+    app.services.equipment.x_search_equipment__mutmut_57: no tests
+    app.services.equipment.x_search_equipment__mutmut_58: no tests
+    app.services.equipment.x_search_equipment__mutmut_59: no tests
+    app.services.equipment.x_search_equipment__mutmut_60: no tests
+    app.services.equipment.x_search_equipment__mutmut_61: no tests
+    app.services.equipment.x_search_equipment__mutmut_62: no tests
+    app.services.equipment.x_search_equipment__mutmut_63: no tests
+    app.services.equipment.x_search_equipment__mutmut_64: no tests
+    app.services.equipment.x_set_status__mutmut_16: survived
+    app.services.equipment.x_set_status__mutmut_17: survived
+    app.services.equipment.x_set_status__mutmut_18: survived
+    app.services.equipment.x_set_status__mutmut_19: survived
+    app.services.equipment.x_set_status__mutmut_21: survived
+    app.services.equipment.x_set_status__mutmut_22: survived
+    app.services.equipment.x_set_status__mutmut_23: survived
+    app.services.equipment.x_set_status__mutmut_24: survived
+    app.services.equipment.x_set_status__mutmut_25: survived
+    app.services.equipment.x_set_status__mutmut_26: survived
+    app.services.equipment.x_set_status__mutmut_27: survived
+    app.services.equipment.x_set_status__mutmut_30: survived
+    app.services.equipment.x_set_status__mutmut_31: survived
