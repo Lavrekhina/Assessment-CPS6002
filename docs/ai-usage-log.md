@@ -4,6 +4,14 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 
 ---
 
+## 2026-12-03 · DEF-007 investigation write-up
+
+- Who: Sofia
+- Tool: Claude
+- Generated: Draft of docs/defects/DEF-007.md from my EXP-02 results, the JSON server log and the fix commit, including the explanation of why the duplicates produced no errors and the table of alternative fixes
+- How I reviewed it: Checked the numbers against the raw files (176 booking_created events in the log = 4 + 12 + 8 x 20 from the results table). Read every section and kept the warm-up explanation for rounds 3-10 marked as an unproven hypothesis.
+- Problems found in the AI output: The first draft said EXP-01 showed "no measurable slowdown" from the fix, but EXP-01 has no before/after comparison, so I changed it to report only what was measured.
+- PRs: #73
 ## 2026-12-03 · Services mutation analysis: status.py and bookings.py (R04, R14)
 
 - Who: Sofia
