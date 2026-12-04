@@ -181,6 +181,66 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 
 ---
 
+## 2026-12-03 · Retrospective record of exploratory and usability testing
+
+- Who: Gadah
+- Generated: Assistance with exploratory charters, test scenarios, evidence organisation, defect descriptions and usability regression tests.
+- How I reviewed it: Manually executed 42 checks across three exploratory sessions, captured screenshots and compared observed behaviour against requirements.
+- Problems found in the AI output: Functional success alone did not establish usability. The booking interface allowed an unnecessary booking attempt for unavailable equipment.
+- Validation: Four equipment-status regression scenarios passed following the booking form visibility change. Clear explanatory feedback requires further verification.
+- Evidence: docs/exploratory/, PR #61, issues #59 and #60.
+
+---
+
+## 2026-12-03 · Retrospective record of accessibility testing
+
+- Who: Gadah
+- Generated: Assistance with axe-core test expansion, keyboard walkthrough planning and accessibility documentation.
+- How I reviewed it: Executed 14 automated accessibility scenarios and manually completed a keyboard-only booking journey.
+- Problems found in the AI output: Automated accessibility results cannot establish complete WCAG 2.2 AA conformance.
+- Validation: All 14 automated scenarios passed. Screen-reader testing and wider manual accessibility testing remain outstanding.
+- Evidence: PR #62, issue #22, docs/evidence/accessibility/.
+
+---
+
+## 2026-12-03 · Retrospective record of cross-browser testing
+
+- Who: Gadah
+- Generated: Assistance with Playwright test implementation, browser execution commands and evidence documentation.
+- How I reviewed it: Executed four user journeys across Chromium, Firefox and WebKit and reviewed the generated test results.
+- Problems found in the AI output: Ruff identified a missing final newline, which was corrected. Passing selected journeys does not establish complete browser compatibility.
+- Validation: All 12 cross-browser executions passed.
+- Evidence: PR #63, issue #21, docs/evidence/playwright/.
+
+---
+
+## 2026-12-03 · Q3/Q4 traceability matrix
+
+- Who: Gadah
+- Generated: Python scripts and suggested traceability entries linking requirements, risks, tests, results and defects.
+- How I reviewed it: Checked requirement IDs, actual test function names, evidence paths and existing team documentation.
+- Problems found in the AI output: The initial approach used the older matrix structure. A newer team branch contained a dedicated Q3/Q4 section, requiring coordination before integration.
+- Validation: 23 entries prepared and preserved in local commit 6b2581e. Final integration and reference validation remain pending.
+
+---
+
+## 2026-12-03 · Individual reflection preparation
+
+- Who: Gadah
+- Generated: Suggested reflection structure and draft wording covering exploratory testing, accessibility, security and teamwork.
+- How I reviewed it: Compared factual claims against recorded testing outcomes and project evidence.
+- Limitations: Personal reflections require my own review and must accurately represent my experience.
+- Status: Draft prepared; submission pending integration of the shared reflection document.
+
+---
+
+## 2026-12-03 · Individual Part B report preparation
+
+- Who: Gadah
+- Generated: AI-assisted report structure, draft wording and Word document formatting covering the five individual marking criteria.
+- How I reviewed it: Initial draft based on recorded test results, defect investigations, risk assessments and the team guide.
+- Limitations: Final personal review, evidence verification and confirmation of outstanding PR statuses are required before submission.
+- Status: Draft prepared; final submission pending.
 ## 2026-12-03 · Coverage gap tests for #14 (fault lifecycle, HTML form flows)
 
 - Who: Sofia
