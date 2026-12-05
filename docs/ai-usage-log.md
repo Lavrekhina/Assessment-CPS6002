@@ -4,6 +4,16 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 
 ---
 
+## 2026-12-05 · Release decision draft
+
+- Who: Sofia
+- Tool: Claude
+- Generated: Draft v1 of docs/release-decision.md: exit-criteria table, residual-risk table and conditions, from the risk register, defect log, CI results and experiment reports on develop
+- How I reviewed it: Checked every number against its source file (coverage in the PR #69 run, mutation in mutation-services-analysis.md, axe in the accessibility audit, p95 in EXP-01). The decision itself is a proposal for the team meeting on 8 Dec, not final.
+- Problems found in the AI output: None in the numbers so far. Limitation: Melisa's R01, R03 and R05 have no v3 scores yet, so the "high risks mitigated" row is incomplete until she adds them.
+- PRs: (this PR)
+---
+
 ## 2026-12-03 · Traceability matrix update
 
 - Who: Sofia
