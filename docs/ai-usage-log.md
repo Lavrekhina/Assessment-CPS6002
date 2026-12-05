@@ -271,6 +271,18 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 - Problems found in the AI output: The first draft left a stray placeholder line and a misleading test name; both removed before commit. Coverage alone does not prove these tests are strong; a mutation run on web.py and faults.py would confirm it.
 - PRs: (this PR)
 
+---
+
+## 2026-12-04 · Q3/Q4 traceability integration
+
+- Who: Gadah Bengalha
+- Tool: ChatGPT (OpenAI)
+- Generated: Scripts and guidance for integrating Q3/Q4 testing results into the shared traceability matrix.
+- How I reviewed it: Inspected the Git diff, checked recorded test results and defect references, and executed structural validation checks.
+- Problems found: The earlier draft used an outdated matrix structure and security results. These were updated to preserve the team's latest structure and reflect the strict XFAIL cases.
+- Validation: Eight data rows, eight columns per row, no identical rows, no outstanding Gadah TBC placeholders, and other team sections unchanged.
+- Limitations: DEF-011 and DEF-012 remain open. Security results are locally verified on PR #65 and remain subject to integration and review.
+- Related files: docs/traceability-matrix.md
 ## 2026-12-02 · STRIDE security testing for #18
 
 - Who: Gadah Bengalha
