@@ -402,3 +402,15 @@ The 72 assertions represent 15 API requests, not 72 independent test cases. Newm
 **Related defects:** DEF-006 (#47), DEF-008 (#56).
 
 **Related PRs:** #52, #55, #57, #75 and #84.
+
+### 5 December 2026 — Individual reflection
+
+**AI tool used:** ChatGPT (OpenAI)
+
+**Purpose:** Assisted with structuring and drafting my individual reflection using evidence from my testing, defect investigations, peer reviews and risk assessments.
+
+**How I used and reviewed the output:** I reviewed the draft against my technical contributions and shared it with the team for feedback. Following Sofia's feedback, I added evidence references, included a separate DEF-008 section and updated the Postman reflection to acknowledge Newman CI integration in Stage 3b (#87).
+
+**Limitations:** AI-assisted reflection must accurately represent my own experiences and understanding. The Newman integration update was based on Sofia's confirmation rather than independent verification of PR #87.
+
+**Related PRs:** #33, #46, #52, #55, #57, #58, #75, #84, #85 and #87.
