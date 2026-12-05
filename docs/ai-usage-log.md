@@ -283,3 +283,57 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 - Validation: Eight data rows, eight columns per row, no identical rows, no outstanding Gadah TBC placeholders, and other team sections unchanged.
 - Limitations: DEF-011 and DEF-012 remain open. Security results are locally verified on PR #65 and remain subject to integration and review.
 - Related files: docs/traceability-matrix.md
+## 2026-12-02 · STRIDE security testing for #18
+
+- Who: Gadah Bengalha
+- Tool: ChatGPT (OpenAI)
+- Generated: Guidance and draft automated security tests for STRIDE threats T01–T12, defect investigation, threat model results and security findings documentation.
+- How I reviewed it: Inspected the application source code, reviewed individual test assertions, executed tests against the local Flask application and collected 19 evidence screenshots. Ran the combined security suite, which returned 35 passed and 1 failed. Verified the new test file using Ruff.
+- Problems found in the AI output:
+  - A missing trailing newline caused Ruff violation W292, which was corrected and revalidated.
+  - Security conclusions required manual verification against actual test assertions to avoid overstating the effectiveness of existing controls.
+  - Test coverage is limited to the selected scenarios and local test environment.
+- Defects identified through testing: Q4-SEC-001 (#64), missing detected brute-force protection on the API login endpoint. The failing test and supporting evidence were retained.
+- Related files: tests/security/test_stride_threats.py, docs/threat-model.md, docs/evidence/security/gadah-security-findings.md.
+- PR: Pending.
+
+---
+
+## 2026-12-03 · STRIDE security testing review and regression improvements
+
+- Who: Gadah Bengalha
+- Tool: ChatGPT (OpenAI)
+- Generated: Guidance and draft changes for strict XFAIL handling of T01, stronger T03 wildcard assertions, defect investigation, threat model updates and security documentation.
+- How I reviewed it: Inspected application source code, verified the five seeded equipment records, reviewed Git diffs and executed targeted and combined security tests. The updated security suite returned 33 passed, 2 failed and 1 xfailed.
+- Problems found in the AI output:
+  - The original wildcard tests checked response validity but did not adequately verify search-result correctness.
+  - An initial automated code replacement failed to match the existing source. No changes were made by that attempt, and a targeted replacement was subsequently verified.
+  - Wildcard behaviour must not be misrepresented as confirmed SQL injection because parameter binding remains in use.
+- Defects: DEF-011 (#64) remains open with a strict XFAIL marker. DEF-012 (#76) remains open with two failing regression cases.
+- Limitations: Application remediation has not been completed. The treatment of DEF-012 remains subject to team agreement.
+- Related files: tests/security/test_stride_threats.py, docs/threat-model.md, docs/defects/README.md and docs/evidence/security/.
+- PR: #65.
+
+---
+
+## 2026-12-04 · STRIDE peer review follow-up
+
+- Who: Gadah Bengalha
+- Tool: ChatGPT (OpenAI)
+- Generated: Guidance and scripts for separating wildcard
+  regression tests, resolving documentation merge conflicts
+  and recording updated security evidence.
+- How I reviewed it: Inspected the Git diff, ran targeted
+  and full security tests, compared AI log entries and
+  verified the post-merge regression results.
+- Problems found: The previous combined wildcard test
+  caused unexpected CI failures. Following peer review,
+  the literal-result assertion was moved into a separate
+  strict XFAIL regression test.
+- Results: 35 security tests passed with 3 expected failures.
+  Post-merge regression returned 321 passed, 3 xfailed
+  and 24 deselected. Ruff passed.
+- Limitations: Strict XFAIL does not remediate either
+  defect and may mask unrelated failures within a marked
+  test. DEF-012 requires a separate application fix.
+- Related PR: #65.

@@ -1,0 +1,54 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /Users/gadahbengalha/Assessment-CPS6002/.venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+metadata: {'Python': '3.11.18', 'Platform': 'macOS-26.6.2-arm64-arm-64bit', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'hypothesis': '6.170.15', 'cov': '7.1.0', 'metadata': '3.1.1', 'locust': '2.47.0', 'html': '4.2.0', 'platformdirs': '4.14.7', 'playwright': '0.10.0'}}
+rootdir: /Users/gadahbengalha/Assessment-CPS6002
+configfile: pyproject.toml
+plugins: hypothesis-6.170.15, cov-7.1.0, metadata-3.1.1, locust-2.47.0, html-4.2.0, platformdirs-4.14.7, playwright-0.10.0
+collecting ... collected 38 items
+
+tests/security/test_security_baseline.py::test_login_error_does_not_reveal_which_field_was_wrong PASSED [  2%]
+tests/security/test_security_baseline.py::test_security_headers_present PASSED [  5%]
+tests/security/test_security_baseline.py::test_html_form_post_without_csrf_token_rejected PASSED [  7%]
+tests/security/test_security_baseline.py::test_api_rejects_form_encoded_writes PASSED [ 10%]
+tests/security/test_stride_threats.py::test_t01_brute_force_protection XFAIL [ 13%]
+tests/security/test_stride_threats.py::test_t02_session_fixation PASSED  [ 15%]
+tests/security/test_stride_threats.py::test_t02_html_session_fixation PASSED [ 18%]
+tests/security/test_stride_threats.py::test_t03_sql_injection[' OR 1=1--] PASSED [ 21%]
+tests/security/test_stride_threats.py::test_t03_sql_injection[' OR '1'='1] PASSED [ 23%]
+tests/security/test_stride_threats.py::test_t03_sql_injection['; DROP TABLE equipment;--] PASSED [ 26%]
+tests/security/test_stride_threats.py::test_t03_search_wildcards[%] PASSED [ 28%]
+tests/security/test_stride_threats.py::test_t03_search_wildcards[_] PASSED [ 31%]
+tests/security/test_stride_threats.py::test_t03_wildcards_are_literal[%] XFAIL [ 34%]
+tests/security/test_stride_threats.py::test_t03_wildcards_are_literal[_] XFAIL [ 36%]
+tests/security/test_stride_threats.py::test_t04_stored_xss_fault_description PASSED [ 39%]
+tests/security/test_stride_threats.py::test_t05_session_cookie_protection PASSED [ 42%]
+tests/security/test_stride_threats.py::test_t05_html_invalid_csrf_token PASSED [ 44%]
+tests/security/test_stride_threats.py::test_t06_audit_logging PASSED     [ 47%]
+tests/security/test_stride_threats.py::test_t07_malformed_json[{"equipment_id":] PASSED [ 50%]
+tests/security/test_stride_threats.py::test_t07_malformed_json[[]] PASSED [ 52%]
+tests/security/test_stride_threats.py::test_t07_malformed_json["invalid"] PASSED [ 55%]
+tests/security/test_stride_threats.py::test_t07_malformed_json[null] PASSED [ 57%]
+tests/security/test_stride_threats.py::test_t07_generic_exception_handler PASSED [ 60%]
+tests/security/test_stride_threats.py::test_t08_booking_ownership PASSED [ 63%]
+tests/security/test_stride_threats.py::test_t09_open_redirect[https://example.invalid-/] PASSED [ 65%]
+tests/security/test_stride_threats.py::test_t09_open_redirect[//example.invalid-/] PASSED [ 68%]
+tests/security/test_stride_threats.py::test_t09_open_redirect[/equipment-/equipment] PASSED [ 71%]
+tests/security/test_stride_threats.py::test_t10_pagination_limit PASSED  [ 73%]
+tests/security/test_stride_threats.py::test_t10_negative_offset PASSED   [ 76%]
+tests/security/test_stride_threats.py::test_t10_invalid_pagination[limit] PASSED [ 78%]
+tests/security/test_stride_threats.py::test_t10_invalid_pagination[offset] PASSED [ 81%]
+tests/security/test_stride_threats.py::test_t11_maintenance_permissions[tech1-200] PASSED [ 84%]
+tests/security/test_stride_threats.py::test_t11_maintenance_permissions[tech2-403] PASSED [ 86%]
+tests/security/test_stride_threats.py::test_t11_maintenance_permissions[admin-200] PASSED [ 89%]
+tests/security/test_stride_threats.py::test_t11_maintenance_permissions[acad1-403] PASSED [ 92%]
+tests/security/test_stride_threats.py::test_t12_equipment_status_permissions[admin-200] PASSED [ 94%]
+tests/security/test_stride_threats.py::test_t12_equipment_status_permissions[tech1-200] PASSED [ 97%]
+tests/security/test_stride_threats.py::test_t12_equipment_status_permissions[acad1-403] PASSED [100%]
+
+=========================== short test summary info ============================
+XFAIL tests/security/test_stride_threats.py::test_t01_brute_force_protection - DEF #64 (Q4-SEC-001): no rate limiting or lockout yet
+XFAIL tests/security/test_stride_threats.py::test_t03_wildcards_are_literal[%] - DEF-012 (#76): LIKE wildcards not escaped
+XFAIL tests/security/test_stride_threats.py::test_t03_wildcards_are_literal[_] - DEF-012 (#76): LIKE wildcards not escaped
+======================== 35 passed, 3 xfailed in 0.63s =========================
