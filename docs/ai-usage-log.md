@@ -4,6 +4,16 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 
 ---
 
+## 2026-12-05 · CI stage 3b: Newman runs the Postman collection
+
+- Who: Sofia
+- Tool: Claude
+- Generated: The new CI job in .github/workflows/ci.yml that seeds a temporary database, starts the app and runs Melisa's Postman collection with Newman
+- How I reviewed it: Checked that no password is stored anywhere: it is generated per run, masked in the logs and passed in as {{password}}; the environment file keeps an empty value. Validated the YAML and confirmed the job passes in the PR's CI run before merging.
+- Problems found in the AI output: The job had to be built on top of the Node 24 branch (#82) to avoid a conflict in ci.yml.
+- PRs: (this PR)
+---
+
 ## 2026-12-03 · Traceability matrix update
 
 - Who: Sofia
