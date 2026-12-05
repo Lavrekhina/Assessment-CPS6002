@@ -1,6 +1,6 @@
 # Release Decision (M4)
 
-**Status: DRAFT v1** for the team meeting on 8 Dec. Scores and defects as on `develop` at commit `a384934` (5 Dec 2026).
+**Status: DRAFT v2** for the team meeting on 8 Dec. Scores and defects as on `develop` at commit `c451bb5` (5 Dec 2026).
 
 **Decision (proposed): GO WITH CONDITIONS for a supervised internal pilot. NO-GO for an internet-facing release until DEF-011 is fixed.**
 
@@ -10,7 +10,7 @@ Three of the six exit criteria are met. The core business rules are well protect
 
 | Exit criterion | Target | Actual | Evidence | Met? |
 |---|---|---|---|---|
-| High risks mitigated | all | R08 = 20 and R13 = 20 still open; R01 v3 not yet re-scored (DEF-007 fixed, 0/30 in EXP-02) | `risk-register.md` v3 | No |
+| High risks mitigated | all | R01 lowered 20 → 10 (DEF-007 fixed, 0/30 in EXP-02); R08 = 20 and R13 = 20 still open; R03 and R05 v3 pending | `risk-register.md` v3 | No |
 | Open critical/high defects | 0 | 1 high open: DEF-011 (tracked by a strict xfail) | `defects/README.md`, `DEF-011.md` | No |
 | Branch coverage | 85% or more | 90% (statement + branch), CI gate set to 85% | PR #69 CI run | Yes |
 | Mutation score on `app/services` | 70% or more | 64% (66% excluding equivalent mutants); bookings 90%, status 100%, validation.py 98% | `evidence/mutation-services-analysis.md` | No |
@@ -35,7 +35,7 @@ Also relevant: no double bookings under concurrency (NFR-03) after the DEF-007 f
 ## Conditions / recommendations
 
 1. **Before any internet-facing release:** fix DEF-011 (rate limiting, e.g. HTTP 429 after 5 failed logins) and remove the T01 strict xfail.
-2. **Before the pilot:** merge #75 (DEF-008 follow-up: integer validation in faults and maintenance).
+2. Done: DEF-008 closed in #75 (shared integer validation in bookings, faults and maintenance).
 3. Fix DEF-012 (escape LIKE wildcards in search and the location filter) and DEF-009.
 4. Next test work, by risk: mutation analysis of maintenance.py and equipment.py; fault-injection tests for R09; screen-reader testing for R11; a load test to saturation on a production server for R10.
 
