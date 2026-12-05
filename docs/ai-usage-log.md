@@ -4,6 +4,31 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 
 ---
 
+## 2026-12-03 · Traceability matrix update
+
+- Who: Sofia
+- Tool: Claude
+- Generated: Restructured docs/traceability-matrix.md into sections and drafted the rows for my own tests and experiments, plus draft rows for Gadah's open PRs marked TBC
+- How I reviewed it: Checked every test path I own exists and passes, and that each result matches the evidence files. Melisa's rows were kept as she wrote them; only the two "pending merge" notes were updated because #55 and #57 are now merged.
+- Problems found in the AI output: None found so far; Gadah must confirm her rows.
+## 2026-12-03 · DEF-007 investigation write-up
+
+- Who: Sofia
+- Tool: Claude
+- Generated: Draft of docs/defects/DEF-007.md from my EXP-02 results, the JSON server log and the fix commit, including the explanation of why the duplicates produced no errors and the table of alternative fixes
+- How I reviewed it: Checked the numbers against the raw files (176 booking_created events in the log = 4 + 12 + 8 x 20 from the results table). Read every section and kept the warm-up explanation for rounds 3-10 marked as an unproven hypothesis.
+- Problems found in the AI output: The first draft said EXP-01 showed "no measurable slowdown" from the fix, but EXP-01 has no before/after comparison, so I changed it to report only what was measured.
+- PRs: #73
+## 2026-12-03 · Services mutation analysis: status.py and bookings.py (R04, R14)
+
+- Who: Sofia
+- Tool: Claude
+- Generated: Per-module breakdown of the local mutmut results, a diff of each surviving status.py mutant, the draft test files test_status_messages.py and test_booking_contract.py, a proposed classification of the 142 bookings.py survivors (38 equivalent) and the first draft of mutation-services-analysis.md
+- How I reviewed it: Ran the new tests (9 and 25 passed), then re-ran mutmut myself: status.py 29 to 0 survivors, bookings.py 142 to 38. Checked that the 38 left were exactly the mutants classified as equivalent, and read each of them myself before accepting the equivalent label. Checked the CI log to confirm which commit the nightly run used before accepting any explanation for the CI/local difference.
+- Problems found in the AI output: The AI first suggested that CI or mutmut was faulty. The real cause was simpler: the nightly ran on a 27 Nov commit that did not contain my validation tests yet. It also missed at first that my local mutants/ folder was a stale copy from 26 Nov, which made mutmut stop with "failed to collect stats".
+- PRs: (this PR)
+---
+
 ## 2026-11-15 · Initial application scaffold
 
 - Who: Sofia
@@ -153,6 +178,167 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 - How I reviewed it: Ran them with hypothesis on my machine (11 tests x 100 generated cases, 0 failures; statistics saved in docs/evidence/property-tests-2026-11-26.txt). Checked that each property matches a business rule in docs/requirements.md.
 - Problems found in the AI output: The AI could not run hypothesis itself (no internet in its workspace) and only sanity-checked the rules with random sampling, so my local run was the real verification. Domain limits (years 2000-2100, whole minutes) are an assumption, documented in the file.
 - PRs: (this PR)
+
+---
+
+## 2026-12-03 · R07 adaptive risk evidence correction
+
+- Who: Gadah
+- Generated: Suggested wording for the R07 evidence correction and follow-up revision entry following the discovery of DEF-012.
+- How I reviewed it: Compared the latest develop risk register against the original V3 assessment and reviewed the Git diff to confirm that only R07 evidence and its revision history were changed.
+- Problems found in the AI output: The existing likelihood score of 1 remains a qualitative judgement. The score is retained provisionally pending team review because incorrect wildcard handling does not establish SQL injection.
+- PRs: #65, #67; follow-up PR pending.
+## 2026-12-03 · DEF-012 detailed defect investigation (#76)
+
+- Who: Gadah
+- Generated: Draft defect investigation following the team's DEF-000 template, including root cause analysis, proposed remediation and regression testing recommendations.
+- How I reviewed it: Retrieved the failing test results, source-code evidence and seeded equipment data. Compared the investigation against the strengthened T03 test assertions and existing security findings.
+- Problems found in the AI output: Literal substring searching must be treated as an assumption until confirmed by the team. The investigation distinguishes incorrect wildcard handling from SQL injection because parameter binding remains in use. No successful remediation is claimed.
+- PRs: #65; defect investigation PR pending.
+## 2026-12-03 · DEF-011 detailed defect investigation (#64)
+
+- Who: Gadah
+- Generated: Draft defect investigation using the team's existing DEF-000 template, including diagnostic reasoning, proposed remediation, regression protection and residual risk evaluation.
+- How I reviewed it: Retrieved the original security findings, strict XFAIL execution evidence and relevant commit history from the security testing branch. Compared the investigation against the documented test results and existing threat assessment.
+- Problems found in the AI output: The initial whitespace validation did not include the untracked investigation file. The document also required clarification that strict XFAIL does not demonstrate successful remediation and may conceal unrelated failures within the marked test. The original discovery date requires confirmation against issue #64.
+- PRs: #65, #67; defect investigation PR pending.
+## 2026-12-03 · Retrospective record of exploratory and usability testing
+
+- Who: Gadah
+- Generated: Assistance with exploratory charters, test scenarios, evidence organisation, defect descriptions and usability regression tests.
+- How I reviewed it: Manually executed 42 checks across three exploratory sessions, captured screenshots and compared observed behaviour against requirements.
+- Problems found in the AI output: Functional success alone did not establish usability. The booking interface allowed an unnecessary booking attempt for unavailable equipment.
+- Validation: Four equipment-status regression scenarios passed following the booking form visibility change. Clear explanatory feedback requires further verification.
+- Evidence: docs/exploratory/, PR #61, issues #59 and #60.
+
+---
+
+## 2026-12-03 · Retrospective record of accessibility testing
+
+- Who: Gadah
+- Generated: Assistance with axe-core test expansion, keyboard walkthrough planning and accessibility documentation.
+- How I reviewed it: Executed 14 automated accessibility scenarios and manually completed a keyboard-only booking journey.
+- Problems found in the AI output: Automated accessibility results cannot establish complete WCAG 2.2 AA conformance.
+- Validation: All 14 automated scenarios passed. Screen-reader testing and wider manual accessibility testing remain outstanding.
+- Evidence: PR #62, issue #22, docs/evidence/accessibility/.
+
+---
+
+## 2026-12-03 · Retrospective record of cross-browser testing
+
+- Who: Gadah
+- Generated: Assistance with Playwright test implementation, browser execution commands and evidence documentation.
+- How I reviewed it: Executed four user journeys across Chromium, Firefox and WebKit and reviewed the generated test results.
+- Problems found in the AI output: Ruff identified a missing final newline, which was corrected. Passing selected journeys does not establish complete browser compatibility.
+- Validation: All 12 cross-browser executions passed.
+- Evidence: PR #63, issue #21, docs/evidence/playwright/.
+
+---
+
+## 2026-12-03 · Q3/Q4 traceability matrix
+
+- Who: Gadah
+- Generated: Python scripts and suggested traceability entries linking requirements, risks, tests, results and defects.
+- How I reviewed it: Checked requirement IDs, actual test function names, evidence paths and existing team documentation.
+- Problems found in the AI output: The initial approach used the older matrix structure. A newer team branch contained a dedicated Q3/Q4 section, requiring coordination before integration.
+- Validation: 23 entries prepared and preserved in local commit 6b2581e. Final integration and reference validation remain pending.
+
+---
+
+## 2026-12-03 · Individual reflection preparation
+
+- Who: Gadah
+- Generated: Suggested reflection structure and draft wording covering exploratory testing, accessibility, security and teamwork.
+- How I reviewed it: Compared factual claims against recorded testing outcomes and project evidence.
+- Limitations: Personal reflections require my own review and must accurately represent my experience.
+- Status: Draft prepared; submission pending integration of the shared reflection document.
+
+---
+
+## 2026-12-03 · Individual Part B report preparation
+
+- Who: Gadah
+- Generated: AI-assisted report structure, draft wording and Word document formatting covering the five individual marking criteria.
+- How I reviewed it: Initial draft based on recorded test results, defect investigations, risk assessments and the team guide.
+- Limitations: Final personal review, evidence verification and confirmation of outstanding PR statuses are required before submission.
+- Status: Draft prepared; final submission pending.
+## 2026-12-03 · Coverage gap tests for #14 (fault lifecycle, HTML form flows)
+
+- Who: Sofia
+- Tool: Claude (Anthropic)
+- Generated: Draft tests test_fault_lifecycle.py (BR-F3 state-transition table, BR-F4 boundary) and test_web_flows.py (every HTML form handler, including error paths)
+- How I reviewed it: Used the per-file coverage report to choose WHERE to test (faults.py 64%: BR-F3/F4 had no tests at all; web.py 54%: error paths untested anywhere). Checked each test asserts an outcome (database state and the message shown), not just that a page loads. Ran lint and the full suite: 256 passed, coverage 79% to 90%.
+- Problems found in the AI output: The first draft left a stray placeholder line and a misleading test name; both removed before commit. Coverage alone does not prove these tests are strong; a mutation run on web.py and faults.py would confirm it.
+- PRs: (this PR)
+
+---
+
+## 2026-12-04 · Q3/Q4 traceability integration
+
+- Who: Gadah Bengalha
+- Tool: ChatGPT (OpenAI)
+- Generated: Scripts and guidance for integrating Q3/Q4 testing results into the shared traceability matrix.
+- How I reviewed it: Inspected the Git diff, checked recorded test results and defect references, and executed structural validation checks.
+- Problems found: The earlier draft used an outdated matrix structure and security results. These were updated to preserve the team's latest structure and reflect the strict XFAIL cases.
+- Validation: Eight data rows, eight columns per row, no identical rows, no outstanding Gadah TBC placeholders, and other team sections unchanged.
+- Limitations: DEF-011 and DEF-012 remain open. Security results are locally verified on PR #65 and remain subject to integration and review.
+- Related files: docs/traceability-matrix.md
+## 2026-12-02 · STRIDE security testing for #18
+
+- Who: Gadah Bengalha
+- Tool: ChatGPT (OpenAI)
+- Generated: Guidance and draft automated security tests for STRIDE threats T01–T12, defect investigation, threat model results and security findings documentation.
+- How I reviewed it: Inspected the application source code, reviewed individual test assertions, executed tests against the local Flask application and collected 19 evidence screenshots. Ran the combined security suite, which returned 35 passed and 1 failed. Verified the new test file using Ruff.
+- Problems found in the AI output:
+  - A missing trailing newline caused Ruff violation W292, which was corrected and revalidated.
+  - Security conclusions required manual verification against actual test assertions to avoid overstating the effectiveness of existing controls.
+  - Test coverage is limited to the selected scenarios and local test environment.
+- Defects identified through testing: Q4-SEC-001 (#64), missing detected brute-force protection on the API login endpoint. The failing test and supporting evidence were retained.
+- Related files: tests/security/test_stride_threats.py, docs/threat-model.md, docs/evidence/security/gadah-security-findings.md.
+- PR: Pending.
+
+---
+
+## 2026-12-03 · STRIDE security testing review and regression improvements
+
+- Who: Gadah Bengalha
+- Tool: ChatGPT (OpenAI)
+- Generated: Guidance and draft changes for strict XFAIL handling of T01, stronger T03 wildcard assertions, defect investigation, threat model updates and security documentation.
+- How I reviewed it: Inspected application source code, verified the five seeded equipment records, reviewed Git diffs and executed targeted and combined security tests. The updated security suite returned 33 passed, 2 failed and 1 xfailed.
+- Problems found in the AI output:
+  - The original wildcard tests checked response validity but did not adequately verify search-result correctness.
+  - An initial automated code replacement failed to match the existing source. No changes were made by that attempt, and a targeted replacement was subsequently verified.
+  - Wildcard behaviour must not be misrepresented as confirmed SQL injection because parameter binding remains in use.
+- Defects: DEF-011 (#64) remains open with a strict XFAIL marker. DEF-012 (#76) remains open with two failing regression cases.
+- Limitations: Application remediation has not been completed. The treatment of DEF-012 remains subject to team agreement.
+- Related files: tests/security/test_stride_threats.py, docs/threat-model.md, docs/defects/README.md and docs/evidence/security/.
+- PR: #65.
+
+---
+
+## 2026-12-04 · STRIDE peer review follow-up
+
+- Who: Gadah Bengalha
+- Tool: ChatGPT (OpenAI)
+- Generated: Guidance and scripts for separating wildcard
+  regression tests, resolving documentation merge conflicts
+  and recording updated security evidence.
+- How I reviewed it: Inspected the Git diff, ran targeted
+  and full security tests, compared AI log entries and
+  verified the post-merge regression results.
+- Problems found: The previous combined wildcard test
+  caused unexpected CI failures. Following peer review,
+  the literal-result assertion was moved into a separate
+  strict XFAIL regression test.
+- Results: 35 security tests passed with 3 expected failures.
+  Post-merge regression returned 321 passed, 3 xfailed
+  and 24 deselected. Ruff passed.
+- Limitations: Strict XFAIL does not remediate either
+  defect and may mask unrelated failures within a marked
+  test. DEF-012 requires a separate application fix.
+- Related PR: #65.
+
+---
 
 ### 3 December 2026 — DEF-008: Shared integer validation follow-up
 
