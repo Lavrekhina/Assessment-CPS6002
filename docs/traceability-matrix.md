@@ -38,6 +38,9 @@ Update this whenever you add a test file or close a defect. Test IDs are pytest 
 | REQ-08 | R12 | Integration | `tests/integration/test_api_errors.py` | Negative testing and structured error validation | Melisa | Pass | |
 | REQ-02, REQ-08 | R12, R15 | Integration | `tests/integration/test_booking_filter_regression.py` | EP, regression and Postman | Melisa | Pass (follow-up merged in #55) | DEF-006 (#47) |
 | REQ-02, REQ-08 | R09, R12, R15 | Integration | `tests/integration/test_booking_equipment_id_regression.py` | EP, regression, database verification and Postman | Melisa | Pass (merged in #57; follow-up open) | DEF-008 (#56) |
+| REQ-03, REQ-08 | R05, R09, R15 | Integration | `tests/integration/test_fault_equipment_id_regression.py::test_fault_rejects_invalid_equipment_id` | EP, regression, database and equipment status verification | Melisa | 2 failed before fix; 2 passed after fix | DEF-008 (#56) |
+| REQ-04, REQ-08 | R09, R15 | Integration | `tests/integration/test_maintenance_equipment_id_regression.py::test_maintenance_rejects_invalid_equipment_id` | EP, regression and database verification | Melisa | 2 failed before fix; 2 passed after fix | DEF-008 (#56) |
+| REQ-08 | R15 | Unit | `tests/unit/test_integer_validation.py` | EP, type conversion and structured validation errors | Melisa | 9 passed | DEF-008 (#56) |
 
 ## Non-functional requirements
 

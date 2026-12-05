@@ -15,7 +15,7 @@ from flask import current_app
 from ..auth import can
 from ..db import get_db
 from ..errors import ConflictError, NotFoundError, PermissionDenied, ValidationError
-from ..validation import fmt_dt, parse_date, require_fields, validate_choice, validate_string
+from ..validation import fmt_dt, parse_date, require_fields, validate_choice, validate_int, validate_string
 from .equipment import get_equipment, set_status
 
 MAINTENANCE_TYPES = ("routine", "repair", "calibration")
@@ -54,10 +54,7 @@ def _check_technician(technician_id):
 
 def schedule_maintenance(data):
     require_fields(data, ["equipment_id", "maintenance_type", "scheduled_date"])
-    try:
-        equipment_id = int(data["equipment_id"])
-    except (TypeError, ValueError):
-        raise ValidationError("equipment_id must be a number.", {"field": "equipment_id"}) from None
+    equipment_id = validate_int(data["equipment_id"], "equipment_id")
     get_equipment(equipment_id)
     mtype = validate_choice(data["maintenance_type"], "maintenance_type", MAINTENANCE_TYPES)
     scheduled = parse_date(data["scheduled_date"], "scheduled_date")
