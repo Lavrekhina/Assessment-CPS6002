@@ -1,0 +1,207 @@
+# STRIDE Security Testing – Findings and Evaluation
+
+## 1. Testing Overview
+
+- Tester: Gadah Bengalha
+- Assessment: CPS6002 Assessment 2
+- Scope: Q4 – Security Testing
+- GitHub issue: #18
+- Requirement: NFR-01
+- Associated risks: R03, R07, R08
+- Test environment: macOS, Python 3.11.18
+- Testing framework: pytest
+- Branch: test/18-security-threats
+
+## 2. Testing Methodology
+
+Security tests were derived from the 12 threats identified
+in docs/threat-model.md using the STRIDE framework.
+
+The investigation combined automated security testing,
+boundary value analysis, decision-table testing, negative
+testing and manual source-code inspection.
+
+Tests used isolated test data to avoid modifying the
+application's operational database.
+
+## 3. Execution Results
+
+| Metric | Result |
+|---|---|
+| STRIDE threats investigated | 12/12 |
+| New automated test cases | 32 |
+| Existing baseline tests | 4 |
+| Total tests executed | 36 |
+| Passed | 35 |
+| Failed | 1 |
+| Pass rate | 97.2% |
+| Execution time | 0.58 seconds |
+| Ruff validation | Passed |
+
+Execution command:
+
+    python -m pytest tests/security/ -v
+
+Detailed threat-level results are recorded in
+docs/threat-model.md.
+
+## 4. Security Defect Investigation
+
+### Q4-SEC-001 – Missing Brute-Force Protection
+
+- Threat: T01
+- GitHub defect: #64
+- Classification: Spoofing
+- Weakness classification: CWE-307
+- Status: Unresolved
+
+Twenty consecutive unsuccessful authentication attempts
+were submitted to the API login endpoint using a
+controlled test account.
+
+All twenty requests returned HTTP 401. No HTTP 429 or
+423 response was observed.
+
+Manual inspection of app/auth.py and app/api.py found
+no application-level rate-limiting or failed-attempt
+tracking mechanism in the inspected authentication code.
+
+This creates a residual risk of repeated password
+guessing and credential-stuffing attempts.
+
+### Recommended Remediation
+
+Introduce server-side authentication rate limiting,
+temporary throttling and monitoring of repeated
+authentication failures.
+
+Retain the failing automated test as regression
+evidence and repeat the investigation following
+remediation.
+
+## 5. Access Control and Data Integrity
+
+The T08, T11 and T12 investigations extended access
+control testing beyond HTTP response validation.
+
+The tests also checked whether rejected requests left
+booking, maintenance and equipment records unchanged.
+
+This provides stronger evidence that the tested
+authorisation controls protect application data
+integrity.
+
+## 6. Limitations
+
+- Passing tests do not establish that the application
+  is free from security vulnerabilities.
+- Testing was limited to selected STRIDE scenarios
+  within an isolated local environment.
+- Production infrastructure and external security
+  controls were not assessed.
+- The T01 test detects specific rate-limiting or
+  lockout response codes and does not measure every
+  possible authentication defence.
+- Pagination testing verifies record limits rather
+  than resistance to sustained denial-of-service attacks.
+- Static analysis and dependency vulnerability
+  assessment are addressed separately under issue #19.
+
+## 7. Conclusion
+
+All twelve identified STRIDE threats were investigated
+through automated security testing.
+
+The combined security suite achieved a 97.2% pass rate.
+However, the unresolved authentication weakness
+identified in T01 demonstrates that a high pass rate
+does not establish complete security.
+
+Defect #64 remains an open residual risk and requires
+remediation and regression testing before the affected
+control can be considered verified.
+## Follow-up investigation – 3 December 2026
+
+Following peer review of PR #65, the security tests were
+strengthened and the combined security suite was re-executed.
+
+| Metric | Updated result |
+|---|---|
+| Total tests | 36 |
+| Passed | 33 |
+| Failed | 2 |
+| Expected failures (XFAIL) | 1 |
+| Actual pass rate | 91.7% |
+| Execution time | 0.62 seconds |
+
+### DEF-011 (#64) – Brute-force protection
+
+T01 is now marked as a strict expected failure. The
+underlying absence of detected rate limiting or account
+lockout remains unresolved. An unexpected pass will fail
+the test suite until the marker is reviewed.
+
+Evidence: `DEF-011-xfail.txt`.
+
+### DEF-012 (#76) – SQL wildcard handling
+
+The strengthened T03 tests confirmed that searches using
+percentage and underscore characters returned all five
+seeded equipment records rather than an empty list.
+
+The root cause was identified in
+`app/services/equipment.py`, lines 95–98, where user input
+is incorporated into a SQL LIKE pattern without escaping
+wildcard characters.
+
+Parameter binding remains in use. This finding demonstrates
+incorrect wildcard handling rather than confirmed SQL
+injection or unauthorised data access.
+
+The response status, response type and data integrity
+assertions passed before the search-result assertion failed.
+
+Evidence:
+
+- `DEF-012-before.txt`
+- `DEF-012-root-cause.txt`
+- `DEF-012-seed-data.txt`
+- `updated-security-results.txt`
+
+### Revised evaluation
+
+The reduction in pass rate reflects stronger test assertions,
+rather than a demonstrated deterioration in application code.
+Both defects remain open. Remediation and subsequent regression
+testing are required before the associated risks can be
+considered resolved.
+
+The original results above are retained as historical evidence.
+
+## 4 December 2026 — Peer review follow-up
+
+Following Sofia's review of PR #65, the original T03
+wildcard test retains its response and data-integrity checks.
+A separate parameterised regression test,
+test_t03_wildcards_are_literal, records DEF-012 (#76)
+using strict XFAIL for both % and _.
+
+### Verification results
+
+- Targeted T03 tests: 5 passed, 2 xfailed, 27 deselected.
+- Security suite: 35 passed, 3 xfailed in 0.63 seconds.
+- Post-merge regression: 321 passed, 3 xfailed,
+  24 deselected in 2.93 seconds.
+- Ruff: all checks passed.
+
+### Evidence
+
+- DEF-012-split-regression.txt
+- updated-strict-xfail-results.txt
+- post-merge-strict-xfail-results.txt
+
+DEF-011 and DEF-012 remain open. T03 remains a partial
+pass because literal wildcard handling is not yet correct.
+DEF-012 remediation will be undertaken in a separate PR,
+including the location filter and normal-search regression
+checks, as agreed with Sofia.
