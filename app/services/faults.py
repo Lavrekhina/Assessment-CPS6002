@@ -12,7 +12,7 @@ from flask import current_app
 
 from ..db import get_db
 from ..errors import NotFoundError, ValidationError
-from ..validation import fmt_dt, require_fields, validate_choice, validate_string
+from ..validation import fmt_dt, require_fields, validate_choice, validate_int, validate_string
 from .equipment import get_equipment, set_status
 from .status import can_transition
 
@@ -34,10 +34,7 @@ def get_fault(fault_id):
 
 def report_fault(user, data):
     require_fields(data, ["equipment_id", "description", "severity"])
-    try:
-        equipment_id = int(data["equipment_id"])
-    except (TypeError, ValueError):
-        raise ValidationError("equipment_id must be a number.", {"field": "equipment_id"}) from None
+    equipment_id = validate_int(data["equipment_id"], "equipment_id")
     description = validate_string(data["description"], "description", 10, 1000)
     severity = validate_choice(data["severity"], "severity", SEVERITIES)
     equipment = get_equipment(equipment_id)

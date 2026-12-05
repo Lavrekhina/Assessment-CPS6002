@@ -111,7 +111,7 @@ def list_bookings():
     return jsonify(
         bookings.list_bookings(
             g.user,
-            equipment_id=int(eq) if eq and eq.isdigit() else None,
+            equipment_id=_int_arg("equipment_id", None) if eq is not None else None,
             include_cancelled=request.args.get("include_cancelled") == "true",
         )
     )

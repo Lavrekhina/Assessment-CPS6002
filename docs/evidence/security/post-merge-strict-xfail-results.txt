@@ -1,0 +1,10 @@
+........................................................................ [ 22%]
+.......................................................x.......xx....... [ 44%]
+........................................................................ [ 66%]
+........................................................................ [ 88%]
+....................................                                     [100%]
+=========================== short test summary info ============================
+XFAIL tests/security/test_stride_threats.py::test_t01_brute_force_protection - DEF #64 (Q4-SEC-001): no rate limiting or lockout yet
+XFAIL tests/security/test_stride_threats.py::test_t03_wildcards_are_literal[%] - DEF-012 (#76): LIKE wildcards not escaped
+XFAIL tests/security/test_stride_threats.py::test_t03_wildcards_are_literal[_] - DEF-012 (#76): LIKE wildcards not escaped
+321 passed, 24 deselected, 3 xfailed in 2.93s
