@@ -1,0 +1,558 @@
+{
+  "info": {
+    "name": "LEMMS Automated API Regression Tests",
+    "description": "Run against a disposable seeded test database with a fresh cookie jar. REQ-08, DEF-006 and DEF-008.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const start = new Date(Date.now() + 86400000);",
+          "const end = new Date(start.getTime() + 7200000);",
+          "pm.variables.set(\"start_time\", start.toISOString().slice(0,16));",
+          "pm.variables.set(\"end_time\", end.toISOString().slice(0,16));",
+          "pm.variables.set(\"scheduled_date\", start.toISOString().slice(0,10));"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "TC-AUTH-00 - Unauthenticated booking access",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/bookings"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+              "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+              "pm.test(\"Error code\", () => pm.expect(pm.response.json().error.code).to.eql(\"unauthenticated\"));",
+              "pm.test(\"No traceback\", () => pm.expect(pm.response.text().toLowerCase()).not.to.include(\"traceback\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-AUTH-01 - Academic login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"{{academic_username}}\",\n  \"password\": \"{{password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON response\", () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-API-01 - Unicode filter (DEF-006)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/bookings?equipment_id=%C2%B2"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
+              "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+              "pm.test(\"Error code\", () => pm.expect(pm.response.json().error.code).to.eql(\"validation_error\"));",
+              "pm.test(\"No traceback\", () => pm.expect(pm.response.text().toLowerCase()).not.to.include(\"traceback\"));",
+              "pm.test(\"Validation field\", () => pm.expect(pm.response.json().error.details.field).to.eql(\"equipment_id\"));",
+              "pm.test(\"Validation message\", () => pm.expect(pm.response.json().error.message).to.eql(\"equipment_id must be a number.\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-API-02 - Non-numeric filter (DEF-006)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/bookings?equipment_id=abc"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
+              "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+              "pm.test(\"Error code\", () => pm.expect(pm.response.json().error.code).to.eql(\"validation_error\"));",
+              "pm.test(\"No traceback\", () => pm.expect(pm.response.text().toLowerCase()).not.to.include(\"traceback\"));",
+              "pm.test(\"Validation field\", () => pm.expect(pm.response.json().error.details.field).to.eql(\"equipment_id\"));",
+              "pm.test(\"Validation message\", () => pm.expect(pm.response.json().error.message).to.eql(\"equipment_id must be a number.\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-API-03 - Empty filter (DEF-006)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/bookings?equipment_id="
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
+              "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+              "pm.test(\"Error code\", () => pm.expect(pm.response.json().error.code).to.eql(\"validation_error\"));",
+              "pm.test(\"No traceback\", () => pm.expect(pm.response.text().toLowerCase()).not.to.include(\"traceback\"));",
+              "pm.test(\"Validation field\", () => pm.expect(pm.response.json().error.details.field).to.eql(\"equipment_id\"));",
+              "pm.test(\"Validation message\", () => pm.expect(pm.response.json().error.message).to.eql(\"equipment_id must be a number.\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-API-04 - Valid filter",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/bookings?equipment_id=1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+              "pm.test(\"Booking array\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-API-05 - Omitted filter",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/bookings"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+              "pm.test(\"Booking array\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-API-06 - Fractional booking ID (DEF-008)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/bookings",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"equipment_id\": 1.9,\n  \"start_time\": \"{{start_time}}\",\n  \"end_time\": \"{{end_time}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
+              "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+              "pm.test(\"Error code\", () => pm.expect(pm.response.json().error.code).to.eql(\"validation_error\"));",
+              "pm.test(\"No traceback\", () => pm.expect(pm.response.text().toLowerCase()).not.to.include(\"traceback\"));",
+              "pm.test(\"Validation field\", () => pm.expect(pm.response.json().error.details.field).to.eql(\"equipment_id\"));",
+              "pm.test(\"Validation message\", () => pm.expect(pm.response.json().error.message).to.eql(\"equipment_id must be an integer.\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-API-07 - Boolean booking ID (DEF-008)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/bookings",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"equipment_id\": true,\n  \"start_time\": \"{{start_time}}\",\n  \"end_time\": \"{{end_time}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
+              "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+              "pm.test(\"Error code\", () => pm.expect(pm.response.json().error.code).to.eql(\"validation_error\"));",
+              "pm.test(\"No traceback\", () => pm.expect(pm.response.text().toLowerCase()).not.to.include(\"traceback\"));",
+              "pm.test(\"Validation field\", () => pm.expect(pm.response.json().error.details.field).to.eql(\"equipment_id\"));",
+              "pm.test(\"Validation message\", () => pm.expect(pm.response.json().error.message).to.eql(\"equipment_id must be an integer.\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-API-08 - Fractional fault ID (DEF-008)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/faults",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"equipment_id\": 1.9,\n  \"description\": \"Equipment has completely stopped working.\",\n  \"severity\": \"critical\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
+              "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+              "pm.test(\"Error code\", () => pm.expect(pm.response.json().error.code).to.eql(\"validation_error\"));",
+              "pm.test(\"No traceback\", () => pm.expect(pm.response.text().toLowerCase()).not.to.include(\"traceback\"));",
+              "pm.test(\"Validation field\", () => pm.expect(pm.response.json().error.details.field).to.eql(\"equipment_id\"));",
+              "pm.test(\"Validation message\", () => pm.expect(pm.response.json().error.message).to.eql(\"equipment_id must be an integer.\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-API-09 - Boolean fault ID (DEF-008)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/faults",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"equipment_id\": true,\n  \"description\": \"Equipment has completely stopped working.\",\n  \"severity\": \"critical\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
+              "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+              "pm.test(\"Error code\", () => pm.expect(pm.response.json().error.code).to.eql(\"validation_error\"));",
+              "pm.test(\"No traceback\", () => pm.expect(pm.response.text().toLowerCase()).not.to.include(\"traceback\"));",
+              "pm.test(\"Validation field\", () => pm.expect(pm.response.json().error.details.field).to.eql(\"equipment_id\"));",
+              "pm.test(\"Validation message\", () => pm.expect(pm.response.json().error.message).to.eql(\"equipment_id must be an integer.\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-API-12 - Missing booking fields",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/bookings",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
+              "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+              "pm.test(\"Error code\", () => pm.expect(pm.response.json().error.code).to.eql(\"validation_error\"));",
+              "pm.test(\"No traceback\", () => pm.expect(pm.response.text().toLowerCase()).not.to.include(\"traceback\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-AUTH-02 - Admin login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"{{admin_username}}\",\n  \"password\": \"{{password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON response\", () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-API-10 - Fractional maintenance ID (DEF-008)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/maintenance",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"equipment_id\": 1.9,\n  \"maintenance_type\": \"repair\",\n  \"scheduled_date\": \"{{scheduled_date}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
+              "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+              "pm.test(\"Error code\", () => pm.expect(pm.response.json().error.code).to.eql(\"validation_error\"));",
+              "pm.test(\"No traceback\", () => pm.expect(pm.response.text().toLowerCase()).not.to.include(\"traceback\"));",
+              "pm.test(\"Validation field\", () => pm.expect(pm.response.json().error.details.field).to.eql(\"equipment_id\"));",
+              "pm.test(\"Validation message\", () => pm.expect(pm.response.json().error.message).to.eql(\"equipment_id must be an integer.\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-API-11 - Boolean maintenance ID (DEF-008)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/maintenance",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"equipment_id\": true,\n  \"maintenance_type\": \"repair\",\n  \"scheduled_date\": \"{{scheduled_date}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
+              "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+              "pm.test(\"Error code\", () => pm.expect(pm.response.json().error.code).to.eql(\"validation_error\"));",
+              "pm.test(\"No traceback\", () => pm.expect(pm.response.text().toLowerCase()).not.to.include(\"traceback\"));",
+              "pm.test(\"Validation field\", () => pm.expect(pm.response.json().error.details.field).to.eql(\"equipment_id\"));",
+              "pm.test(\"Validation message\", () => pm.expect(pm.response.json().error.message).to.eql(\"equipment_id must be an integer.\"));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

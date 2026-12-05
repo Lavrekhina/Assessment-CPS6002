@@ -337,3 +337,58 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
   defect and may mask unrelated failures within a marked
   test. DEF-012 requires a separate application fix.
 - Related PR: #65.
+
+---
+
+### 3 December 2026 — DEF-008: Shared integer validation follow-up
+
+**AI tool used:** ChatGPT
+
+**Purpose:** Assisted with investigating inconsistent equipment ID validation across the booking, fault and maintenance services, designing regression tests and implementing a reusable validation function.
+
+**How I used the output:** I reproduced the defect using fractional and Boolean equipment IDs in the fault and maintenance endpoints. All four regression cases initially failed because the application accepted invalid IDs and returned HTTP 201 rather than HTTP 422. I committed the failing tests before implementing the correction (commit `4888556`).
+
+I introduced a shared `validate_int()` function and updated all three services to use consistent integer validation. I also implemented nine parametrised unit test cases covering representative valid and invalid input partitions.
+
+**How I reviewed and verified it:** I inspected the Git diffs, executed regression and unit tests, and checked database integrity through assertions verifying that rejected requests did not create unwanted records. The fault regression tests also verified that equipment status remained unchanged.
+
+The selected full-suite run produced 240 passing tests, zero failures and six deselected tests. Ruff checks passed after correcting formatting issues.
+
+**Problems and limitations:** The initial manual refactoring attempt accidentally duplicated an exception-handling block. Although the booking regression tests passed, inspection of the Git diff revealed that the intended refactoring had not been implemented correctly. I restored the affected file and applied a targeted replacement before retesting.
+
+The correction preserves compatibility with integer strings and whole-number floats. Technician ID validation remains outside the scope of this correction, and the representative test partitions do not establish correctness for every possible integer input. The six deselected tests were not verified by the reported test run.
+
+**Related defect:** DEF-008 (#56).
+
+
+---
+
+### 5 December 2026 — Merge resolution, adaptive risk and API regression testing
+
+**AI tool used:** ChatGPT (OpenAI)
+
+**Purpose:** Assisted with resolving documentation merge conflicts, revising the R01 risk assessment and generating an automated Postman API regression collection.
+
+**How I used and reviewed the output:**
+
+- PR #75: Resolved conflicts in the traceability matrix and AI usage log, preserving existing team contributions and relocating my three regression entries into the functional requirements section. The selected regression suite returned 334 passed, 3 expected failures and 24 deselected tests.
+- PR #84: Revised R01 from 20 to 10 following the DEF-007 correction and EXP-02 results of zero double bookings across 30 trials. Impact remained unchanged because the consequences of a double booking remain significant.
+- Postman: Generated 15 API requests covering authentication, DEF-006, DEF-008, valid and omitted filters, and missing required fields. Reviewed request payloads against existing integration tests and used dynamic dates to prevent time-dependent failures.
+- Executed the collection against an isolated seeded SQLite database after PR #75 was merged. All 72 assertions passed, with zero failures, skipped assertions or execution errors.
+- Verified both JSON files were syntactically valid, the collection contained 15 requests and the exported environment password was empty.
+
+**Problems found in the AI output and workflow:**
+
+The initial script execution failed because the terminal paste combined the closing delimiter with another command. I subsequently imported generated JSON files directly into Postman and verified them through execution.
+
+The collection required correct request ordering, session handling and environment configuration. A separate database and server port were used to protect existing application data.
+
+**Limitations:**
+
+The revised R01 likelihood score is a qualitative judgement rather than a statistically established probability. The Postman collection verifies representative API responses but does not independently establish database integrity or exhaustive input coverage. The valid filter assertions verify response status and structure rather than complete filtering correctness.
+
+The 72 assertions represent 15 API requests, not 72 independent test cases. Newman CI integration remains pending.
+
+**Related defects:** DEF-006 (#47), DEF-008 (#56).
+
+**Related PRs:** #52, #55, #57, #75 and #84.
