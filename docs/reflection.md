@@ -163,7 +163,7 @@ fault → maintenance → booking workflow. Review feedback from #33 addressed i
 
 # Gadah (Q3 exploratory, usability, accessibility; Q4 security)
 
-### 1. Exploratory sessions 1–2 (#40)
+### 1. Exploratory sessions 1–3 (#40)
 
 **Facts:** I completed 42 checks across three exploratory testing sessions covering equipment search, academic bookings and technician workflows. Two usability defects were identified: Q3-USE-001 (DEF-009, #59) and Q3-USE-002 (DEF-010, #60).
 
