@@ -111,16 +111,25 @@ Evidence: docs/experiments/EXP-02-*.
 
 ---
 
-### 7. Performance experiment EXP-01 (#23)
-**Facts:** (fill in after the run)
+### 7. Performance experiment EXP-01 (#23, PR #54)
+**Facts:** Locust at 5 / 20 / 50 users with 5 and 1,005 equipment items, 3 runs each. Every read endpoint met
+NFR-02 with p95 of 90 ms or less, and 0 failures in every run. Login p95 grew to 1.7–8.8 s at 50 users (scrypt).
+Method correction: v1 judged on the aggregated p95, which flipped between FAIL and PASS because logins were about 5%
+of requests; v2 reports each endpoint separately. The server was never saturated, so maximum capacity is unknown.
+Evidence: docs/experiments/EXP-01-*.
 
 **My reflection:**
+- Why was the aggregated p95 misleading, and how did I notice?
+- What does "target met" tell me, and what does it not tell me (capacity)?
+- Is slow login under load a problem or a feature (scrypt vs brute force, R08)?
 
 ---
 
 ### 8. Working with AI (ongoing)
 **Facts:** see docs/ai-usage-log.md. Problems caught in AI output: lint failures, a wrong survivor count (0 instead
-of 5), a patch with a too-long line, a race condition the AI's own run understated.
+of 5), a patch with a too-long line, a race condition the AI's own run understated, a wrong first explanation of the
+CI/local mutation difference (it was an old commit, not a tool fault), and an overclaim about EXP-01 in the DEF-007
+write-up. DEF-006, DEF-007 and DEF-008 were all in AI-generated code (R13 stays at 20).
 
 **My reflection:**
 - When was AI most useful, and when did I have to correct it?
@@ -132,6 +141,47 @@ of 5), a patch with a too-long line, a race condition the AI's own run understat
 **My reflection:**
 - What worked in reviewing Melisa's and Gadah's PRs?
 - What would I organise differently from the start?
+
+---
+
+### 10. Services mutation analysis (3 Dec, PR #72)
+**Facts:** services baseline 54% (710 killed / 1,312). status.py 29 survivors, 0 equivalent → 100%. bookings.py 142
+survivors: 38 equivalent (SQL case, sqlite Row keys, dead `exclude_id` parameter), 104 killed → 90%. Services total
+64% (66% excluding equivalents), below the 70% exit criterion. Found that no test checked who sees which bookings
+(a privacy rule, T08). The nightly CI showed old validation numbers because it ran on a commit from before #43 was
+merged; a manual run (47096218410) reproduced my local numbers exactly.
+Evidence: docs/evidence/mutation-services-analysis.md, docs/evidence/mutation-2026-12-03/.
+
+**My reflection:**
+- Why did the same weakness (asserting THAT, not WHICH) appear in three modules?
+- How did I decide which mutants were equivalent, and could I defend each one?
+- Is 64% against a 70% target a failure? How do I justify stopping where I did?
+- What did the CI/local difference teach me about where evidence comes from?
+
+---
+
+### 11. CI pipeline: coverage gate, Node 24, Newman (PRs #69, #82, #87)
+**Facts:** coverage 79% → 90% with tests for the BR-F3/F4 fault lifecycle and 14 HTML form flows; gate raised to
+85% (ratchet 60 / 75 / 85). Actions moved to Node 24 versions to remove the deprecation warning (#14). Added stage
+3b: Newman runs Melisa's Postman collection (15 requests, 72 assertions) against a seeded server, with a password
+generated per run. I checked the log to confirm the 72 assertions really ran, after the DEF-002 lesson.
+Evidence: .github/workflows/ci.yml, PR #87 run 47536152627.
+
+**My reflection:**
+- Why raise the coverage gate in steps instead of all at once?
+- Why did I check the Newman log instead of trusting the green tick?
+- What would I add to the pipeline next?
+
+---
+
+### 12. Release decision (PR #83)
+**Facts:** draft proposes GO WITH CONDITIONS for an internal pilot, NO-GO for an internet-facing release until
+DEF-011 is fixed. 3 of 6 exit criteria met (coverage 90%, 0 axe violations, read p95 of 90 ms or less); not met:
+services mutation 64%, one open high defect (DEF-011), high risks R08 and R13 at 20.
+
+**My reflection:**
+- How did I weigh "criteria not met" against the risk of each gap?
+- Would I make the same decision if I were the lab manager? What would change it?
 
 ---
 
