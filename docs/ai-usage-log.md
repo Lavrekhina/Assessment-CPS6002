@@ -2,25 +2,23 @@
 
 The brief requires us to acknowledge AI use and critically review its output. Add an entry every time an AI tool produces code, tests, data or text that we keep.
 
----
-
 ## 2026-12-05 · CI stage 3b: Newman runs the Postman collection
 
 - Who: Sofia
-- Tool: Claude
 - Generated: The new CI job in .github/workflows/ci.yml that seeds a temporary database, starts the app and runs Melisa's Postman collection with Newman
 - How I reviewed it: Checked that no password is stored anywhere: it is generated per run, masked in the logs and passed in as {{password}}; the environment file keeps an empty value. Validated the YAML and confirmed the job passes in the PR's CI run before merging.
 - Problems found in the AI output: The job had to be built on top of the Node 24 branch (#82) to avoid a conflict in ci.yml.
 - PRs: (this PR)
+
 ---
 
 ## 2026-12-03 · Traceability matrix update
 
 - Who: Sofia
-- Tool: Claude
 - Generated: Restructured docs/traceability-matrix.md into sections and drafted the rows for my own tests and experiments, plus draft rows for Gadah's open PRs marked TBC
 - How I reviewed it: Checked every test path I own exists and passes, and that each result matches the evidence files. Melisa's rows were kept as she wrote them; only the two "pending merge" notes were updated because #55 and #57 are now merged.
 - Problems found in the AI output: None found so far; Gadah must confirm her rows.
+
 ## 2026-12-03 · DEF-007 investigation write-up
 
 - Who: Sofia
@@ -29,6 +27,7 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 - How I reviewed it: Checked the numbers against the raw files (176 booking_created events in the log = 4 + 12 + 8 x 20 from the results table). Read every section and kept the warm-up explanation for rounds 3-10 marked as an unproven hypothesis.
 - Problems found in the AI output: The first draft said EXP-01 showed "no measurable slowdown" from the fix, but EXP-01 has no before/after comparison, so I changed it to report only what was measured.
 - PRs: #73
+
 ## 2026-12-03 · Services mutation analysis: status.py and bookings.py (R04, R14)
 
 - Who: Sofia
@@ -37,6 +36,7 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 - How I reviewed it: Ran the new tests (9 and 25 passed), then re-ran mutmut myself: status.py 29 to 0 survivors, bookings.py 142 to 38. Checked that the 38 left were exactly the mutants classified as equivalent, and read each of them myself before accepting the equivalent label. Checked the CI log to confirm which commit the nightly run used before accepting any explanation for the CI/local difference.
 - Problems found in the AI output: The AI first suggested that CI or mutmut was faulty. The real cause was simpler: the nightly ran on a 27 Nov commit that did not contain my validation tests yet. It also missed at first that my local mutants/ folder was a stale copy from 26 Nov, which made mutmut stop with "failed to collect stats".
 - PRs: (this PR)
+
 ---
 
 ## 2026-11-15 · Initial application scaffold
@@ -74,6 +74,7 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 - Problems found in the AI output: The initial evidence plan assumed both reports might be available in the artifact. Inspection confirmed that only the Bandit JSON report was included. The documentation was adjusted accordingly.
 - Limitations: Successful static analysis and dependency checks do not establish complete application security. Defect #64 remains outstanding. The optional OWASP ZAP baseline scan was not performed.
 - PRs: Pending submission.
+
 ## 2026-12-02 · Adaptive risk register V2/V3
 
 - Who: Gadah Bengalha
@@ -85,6 +86,7 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 - Limitations: Risk scores represent qualitative judgements rather than measured probabilities. V2 assessments were reconstructed retrospectively. Proposed scores require team review.
 - Related defects: Q3-USE-001, Q3-USE-002 (#60) and Q4-SEC-001 (#64).
 - PRs: #67. Supporting evidence in #61, #62, #65 and #66.
+
 ## 2026-11-28 · M2 test improvements and adaptive risk assessment
 
 - **Who:** Melisa
@@ -97,7 +99,6 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
   - Proposed risk scores rely on qualitative judgement rather than measured failure probabilities.
   - Passing workflow tests do not eliminate residual risks associated with concurrency, partial failures or untested authorisation scenarios.
 - **PRs:** #58.
-
 
 ## 2026-11-28 · Retrospective record of booking and workflow integration testing
 
@@ -135,6 +136,7 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
   - The correction retains support for numeric strings and whole-valued floats for compatibility. This decision requires peer review because the requirements do not explicitly define these input types.
 - **Related issue:** #56
 - **PRs:** Pending.
+
 ---
 
 ## 2026-11-28 · DEF-006 booking filter validation follow-up
@@ -146,7 +148,6 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 - How I reviewed it: I reproduced the remaining validation defect by submitting a non-numeric equipment ID (`abc`), which returned HTTP 200 instead of HTTP 422. I committed the failing regression test before implementing the correction. Following the fix, both DEF-006 regression tests passed, alongside the full pytest suite and Ruff checks. I also performed four manual Postman checks covering non-numeric, empty, valid and omitted equipment ID parameters. All returned the expected HTTP status codes.
 
 - Problems found in the AI output:
-
   - The original AI-assisted correction in PR #52 was too narrow because it retained the `isdigit()` condition, allowing non-numeric input to bypass validation. This limitation was identified through peer review.
 
   - The correction was revised to use the existing `_int_arg()` helper whenever the equipment ID parameter is supplied.
@@ -156,6 +157,7 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 - Related issue: #47
 
 - PRs: #52; follow-up PR pending.
+
 ## 2026-11-27 · Performance experiment EXP-01 (#23)
 
 - Who: Sofia
@@ -173,6 +175,7 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 - How I reviewed it: Ran the experiment myself on my Mac before the fix (10/10 rounds double-booked, up to 20 bookings per slot) and after (0/30). Traced the duplicates in the server's JSON log by request ID. Ran the full suite and lint.
 - Problems found in the AI output: The script failed lint (S310, urllib URL scheme), fixed by checking for http/https explicitly. The AI's own run showed only 3/10 failures on Linux, so a single environment would have understated the defect.
 - PRs: #50
+
 ## 2026-11-26 · Mutation analysis and fixes for #13 and DEF-005
 
 - Who: Sofia
@@ -180,9 +183,11 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 - How I reviewed it: Measured the test suite before and after the DEF-005 fix (29.6 s to 1.4 s). Inspected each surviving mutant with mutmut show and classified it myself. Re-ran mutmut after adding the tests to confirm the survivors were killed (91 to 3).
 - Problems found in the AI output: My first count of remaining survivors showed 0 because the command searched for the wrong text; I corrected it and found 5. The first DEF-005 patch failed the lint check (line too long) and needed a follow-up fix.
 - PRs: #42, #43
+
 ---
 
 ## 2026-11-26 · Property-based tests (#12)
+
 - Who: Sofia
 - Generated: Draft property tests in test_properties.py (symmetry, independent oracle, back-to-back bookings, every valid duration and tag, round trip, idempotence)
 - How I reviewed it: Ran them with hypothesis on my machine (11 tests x 100 generated cases, 0 failures; statistics saved in docs/evidence/property-tests-2026-11-26.txt). Checked that each property matches a business rule in docs/requirements.md.
@@ -198,6 +203,7 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 - How I reviewed it: Compared the latest develop risk register against the original V3 assessment and reviewed the Git diff to confirm that only R07 evidence and its revision history were changed.
 - Problems found in the AI output: The existing likelihood score of 1 remains a qualitative judgement. The score is retained provisionally pending team review because incorrect wildcard handling does not establish SQL injection.
 - PRs: #65, #67; follow-up PR pending.
+
 ## 2026-12-03 · DEF-012 detailed defect investigation (#76)
 
 - Who: Gadah
@@ -205,6 +211,7 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 - How I reviewed it: Retrieved the failing test results, source-code evidence and seeded equipment data. Compared the investigation against the strengthened T03 test assertions and existing security findings.
 - Problems found in the AI output: Literal substring searching must be treated as an assumption until confirmed by the team. The investigation distinguishes incorrect wildcard handling from SQL injection because parameter binding remains in use. No successful remediation is claimed.
 - PRs: #65; defect investigation PR pending.
+
 ## 2026-12-03 · DEF-011 detailed defect investigation (#64)
 
 - Who: Gadah
@@ -212,6 +219,7 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 - How I reviewed it: Retrieved the original security findings, strict XFAIL execution evidence and relevant commit history from the security testing branch. Compared the investigation against the documented test results and existing threat assessment.
 - Problems found in the AI output: The initial whitespace validation did not include the untracked investigation file. The document also required clarification that strict XFAIL does not demonstrate successful remediation and may conceal unrelated failures within the marked test. The original discovery date requires confirmation against issue #64.
 - PRs: #65, #67; defect investigation PR pending.
+
 ## 2026-12-03 · Retrospective record of exploratory and usability testing
 
 - Who: Gadah
@@ -272,6 +280,7 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 - How I reviewed it: Initial draft based on recorded test results, defect investigations, risk assessments and the team guide.
 - Limitations: Final personal review, evidence verification and confirmation of outstanding PR statuses are required before submission.
 - Status: Draft prepared; final submission pending.
+
 ## 2026-12-03 · Coverage gap tests for #14 (fault lifecycle, HTML form flows)
 
 - Who: Sofia
@@ -293,6 +302,7 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 - Validation: Eight data rows, eight columns per row, no identical rows, no outstanding Gadah TBC placeholders, and other team sections unchanged.
 - Limitations: DEF-011 and DEF-012 remain open. Security results are locally verified on PR #65 and remain subject to integration and review.
 - Related files: docs/traceability-matrix.md
+
 ## 2026-12-02 · STRIDE security testing for #18
 
 - Who: Gadah Bengalha
@@ -369,7 +379,6 @@ The selected full-suite run produced 240 passing tests, zero failures and six de
 The correction preserves compatibility with integer strings and whole-number floats. Technician ID validation remains outside the scope of this correction, and the representative test partitions do not establish correctness for every possible integer input. The six deselected tests were not verified by the reported test run.
 
 **Related defect:** DEF-008 (#56).
-
 
 ---
 
