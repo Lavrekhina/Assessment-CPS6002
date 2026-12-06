@@ -142,22 +142,62 @@ of 5), a patch with a too-long line, a race condition the AI's own run understat
 fault → maintenance → booking workflow. Review feedback from #33 addressed in #46.
 
 **My reflection:**
-- Why did I choose decision tables for the booking rules?
-- What did the review comments change in my tests (e.g. asserting rule IDs)?
-- Which rules are still weakly tested?
+
+I chose decision table testing because the outcome of a booking depends on several conditions, including the user's role, equipment availability and whether an existing booking overlaps with the requested time. This allowed me to test combinations of conditions systematically rather than testing individual requirements in isolation.
+
+Following peer review, I improved my tests by asserting specific business rule identifiers rather than relying solely on HTTP status codes. I also expanded my coverage to include equipment under maintenance, technician booking restrictions and additional boundary conditions. This taught me that a passing test does not necessarily demonstrate that the correct business rule has been enforced.
+
+Although my integration tests provide evidence that booking rules operate correctly under the tested conditions, sequential testing alone cannot establish reliability during concurrent requests. In future projects, I would incorporate concurrency testing earlier and document decision tables before implementation.
+
+**Evidence:** PRs #33, #46 and #58.
 
 ### 2. DEF-006: Unicode equipment filter causes HTTP 500 (#47)
 **My reflection:**
-- How did I find it? How did I narrow down the cause?
-- Fix and regression test: what did I do and how did I verify it?
 
-### 3. Postman API tests
-**My reflection:**
-- What does Postman add compared with the pytest integration tests?
-- What were its limitations?
+During API validation testing, I discovered that supplying the Unicode character `²` as an equipment identifier caused an HTTP 500 response instead of a controlled validation error. Investigating the implementation revealed that Python's `isdigit()` accepted the character, although `int()` could not convert it.
 
-### 4. Working with the team and AI
+I reproduced the defect through a failing regression test before implementing the correction. However, peer review identified that my initial fix did not adequately handle other invalid inputs, such as alphabetic characters. I subsequently strengthened the validation and expanded the regression testing.
+
+This experience taught me that correcting one failing input does not necessarily address the underlying validation weakness. In future, I would examine related input partitions before implementing a correction, rather than concentrating only on the original defect.
+
+**Evidence:** Issue #47; PRs #52 and #55.
+
+### 3. DEF-008: Incorrect integer validation (#56)
 **My reflection:**
+
+I discovered that supplying a fractional equipment identifier, such as `1.9`, resulted in a successful booking because Python's `int()` silently converted it to `1`. Further investigation identified similar validation weaknesses in the fault and maintenance services.
+
+I introduced shared integer validation and regression tests covering fractional and Boolean values. I also strengthened the tests by checking that rejected requests did not create unintended database records or modify equipment status where applicable.
+
+During refactoring, an incorrect implementation initially went undetected by the targeted tests. Reviewing the Git diff helped identify and correct this mistake. This demonstrated the importance of combining automated testing with source code inspection.
+
+Although the correction improved consistency across three services, technician identifier validation remained outside its scope. In future, I would investigate equivalent validation paths earlier to reduce the possibility of related defects remaining undetected.
+
+**Evidence:** Issue #56; PRs #57 and #75; docs/defects/DEF-008.md.
+
+### 4. Postman API tests
+**My reflection:**
+
+Using Postman allowed me to examine API behaviour through actual HTTP requests and inspect structured JSON responses. I developed an automated regression collection containing 15 requests and successfully executed 72 assertions without failures locally.
+
+I learned that reliable API testing requires appropriate session handling, controlled test data and meaningful assertions. Using an isolated database reduced the risk of interfering with existing application data, while environment variables allowed authentication credentials to remain outside version control.
+
+However, successful response assertions do not independently establish database integrity or exhaustive input coverage. The collection complements the pytest integration suite rather than replacing it. Sofia subsequently integrated the collection into CI through Newman in Stage 3b (#87), improving repeatability and providing continuous API regression evidence.
+
+**Evidence:** PRs #85 and #87; postman/lemms.postman_collection.json.
+
+### 5. Working with the team and AI
+**My reflection:**
+
+Peer review played an important role in improving my testing approach. Feedback helped me identify missing scenarios, strengthen assertions and improve persistence testing by creating a separate application instance rather than simply creating another client.
+
+I used ChatGPT to support test design, debugging, code implementation and documentation. However, generated suggestions required verification through test execution, Git diff inspection and peer review. I documented mistakes and limitations in the AI usage log rather than treating generated output as automatically correct.
+
+Updating the risk register also taught me that passing tests do not automatically justify reducing every risk score. Risk assessments must reflect the available evidence and remaining uncertainties.
+
+In future projects, I would establish stronger test design documentation earlier, review related implementation paths before correcting defects and maintain traceability throughout development rather than updating it retrospectively.
+
+**Evidence:** PRs #46, #58, #75, #84 and #85; peer review of #82; docs/ai-usage-log.md and docs/risk-register.md.
 
 ---
 
