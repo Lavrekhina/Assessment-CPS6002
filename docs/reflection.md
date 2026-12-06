@@ -45,143 +45,176 @@ Newest first. Copy the template for each new meeting.
 # Sofia (Q1 unit testing, mutation analysis, CI, performance and reliability)
 
 ### 1. CI setup and the two CI defects (15–16 Nov)
-**Facts:** DEF-001 (#30) lint failures in the generated scaffold, fixed in #25. DEF-002 (#31) mutation stage green
+Facts: DEF-001 (#30) lint failures in the generated scaffold, fixed in #25. DEF-002 (#31) mutation stage green
 in 30 s while testing nothing; fixed in #27, verified by a 26-minute run with real results. Baseline 24.4% (#28).
 
-**My reflection:**
-- How did I notice that the 30-second mutation stage was wrong?
-- What does this tell me about trusting a green CI tick?
-- What would I check first next time?
+My reflection:
+
+The 30-second mutation stage looked wrong as soon as I compared it with what mutmut actually does. A real run on this codebase takes tens of minutes, not half a minute. I opened the job log and saw that the stage had finished with a green tick while reporting that it had tested nothing, or almost nothing. That was DEF-002. The pipeline had been configured so that the mutation command succeeded even when it had no mutants to run, which is the opposite of a quality gate.
+
+A green tick only means the job exited zero. It does not mean the check measured what I think it measured. DEF-001 was the more obvious kind of failure (lint on the generated scaffold), so it was easy to trust. DEF-002 was worse because it looked healthy. I would have shipped a 24.4% mutation baseline thinking CI was already watching mutation, when it was not.
+
+Next time I add a CI stage I will treat the first green run as suspicious until I have read the log. I want to see a non-zero number of cases, a runtime that matches a local run, and an artefact I can point to. If a stage that should take 20 minutes finishes in 30 seconds, I assume it is broken until I can explain why.
 
 ---
 
 ### 2. Unit tests for validation.py, booking rules, overdue (22 Nov, #9–#11)
-**Facts:** EP + BVA tables before coding. 56 tests for validation.py, 23 for booking rules, 9 for overdue.
+Facts: EP + BVA tables before coding. 56 tests for validation.py, 23 for booking rules, 9 for overdue.
 Found DEF-003 (#35, trailing junk accepted via `[:16]`) and DEF-004 (#37, `\d` accepts non-ASCII digits).
 Evidence: docs/evidence/DEF-003-*, DEF-004-*.
 
-**My reflection:**
-- Why did choosing partitions on paper first find bugs that "happy path" tests would miss?
-- DEF-004: what did I learn about `\d` in Python? Would I have thought of it without EP?
-- The first red CI run for DEF-003 failed for the wrong reason (lint). What did that teach me?
+My reflection:
+
+Writing the EP and BVA tables before the tests forced me to name the invalid classes instead of only checking that a normal date and a normal asset tag work. Happy-path tests would have used values the parser already expected, so they would never have sent a datetime with trailing junk after the 16th character, or a tag with non-ASCII digits. Those two cases only existed because I had written "too long / extra characters" and "digit-like but not ASCII 0-9" as partitions. DEF-003 and DEF-004 came from those rows, not from exploring the code after the fact.
+
+DEF-004 taught me that Python's `\d` in a regular expression is Unicode-aware by default, so it matches digits such as ², not only 0-9. I would not have thought of that from reading the requirement, which just said "digits". The partition "looks numeric but is not ASCII" put the character in the test; then the failure made me look up what `\d` actually matches. Without EP I would probably have used `\d` myself and believed the format was locked down.
+
+The first red CI run for DEF-003 failed on lint, not on the failing test I had added. That was annoying, but it was useful. It reminded me that a red job is not a diagnosis: I have to read which check failed. It also showed that I needed a clean lint pass before I could even see whether the regression test was doing its job. I now treat "the pipeline is red" as a queue of independent checks, not as proof that the bug I care about has been caught.
 
 ---
 
 ### 3. CI timeout DEF-005 (26 Nov, #41, PR #42)
-**Facts:** nightly mutation runs failed 3 nights in a row at 60 min. Root cause: scrypt password hashing in every
+Facts: nightly mutation runs failed 3 nights in a row at 60 min. Root cause: scrypt password hashing in every
 test fixture (~70 ms per hash). Test suite 29.6 s → 1.4 s (~22×); mutation stage then finished in ~10 min.
 
-**My reflection:**
-- Why was "just raise the time limit" not the right first fix?
-- How did timing data (`--durations`) change my diagnosis?
-- What trade-off did I make (fast hashing in tests only), and is it safe?
+My reflection:
+
+Raising the 60-minute timeout would have made the nightly job pass without telling me why three nights in a row had hit the cap. A longer limit hides a cost that every test pays. Mutation multiplies that cost by hundreds of mutants, so a slow fixture is not a scheduling problem, it is a design problem. I wanted the suite itself to be cheap enough that mutation could finish, not a pipeline that simply waited longer.
+
+pytest --durations showed the real picture. The tests were not slow because of assertions or the database. Almost every expensive call was password hashing in the seed fixture, about 70 ms of scrypt each time. Once I saw that, the 29.6 s suite and the 60-minute mutation timeout were the same bug. Switching the test hash to pbkdf2 with one iteration brought the suite to about 1.4 s, and mutation finished in around 10 minutes. The timeout was never the defect.
+
+The trade-off is that tests no longer use production hashing. That is safe only because the fast hash is confined to fixtures and never used by the live app. Production still uses scrypt. I would not have been comfortable changing the default in auth.py. The risk I accepted is that a hashing-configuration bug in production would not be caught by these unit tests; that belongs to a separate security check, not to every booking test paying 70 ms.
 
 ---
 
 ### 4. Mutation analysis (26 Nov, #13, PR #43)
-**Facts:** whole app 24.4% → 43.7%; "no tests" 561 → 250 but survivors flat (~650). validation.py 91 survivors → 3
+Facts: whole app 24.4% → 43.7%; "no tests" 561 → 250 but survivors flat (~650). validation.py 91 survivors → 3
 (97.7%). Remaining 3 are equivalent mutants (internal ValueError text never observable).
 Evidence: docs/evidence/mutation-validation-analysis.md.
 
-**My reflection:**
-- 56 passing tests but 91 survivors: what does that say about coverage vs test strength?
-- How did I decide a mutant was "equivalent" rather than a test gap?
-- Which other module would I analyse next, and why?
+My reflection:
+
+Fifty-six passing tests and 91 survivors in validation.py is the clearest evidence I have that coverage is not strength. Those tests executed the functions. They mostly asked whether a ValidationError was raised, not which message, which field, or which rule. Mutmut could blank the message or skip require_fields and the tests still passed. Statement coverage would have looked fine. The mutation score of 29% was the honest one.
+
+I only labelled a mutant equivalent after I could not write a test that would fail if the mutant were present, because the changed value never leaves the function. The three remaining parse_datetime mutants change the text of an internal ValueError that is immediately caught and replaced with a user-facing ValidationError. No client, log, or test can see that string. If I could have asserted on the public error, I treated it as a gap and wrote a test. I would defend those three in a review by pointing at the except ValueError line.
+
+I analysed the services next, starting with status.py and bookings.py, because the booking rules and the state machine sit on R01, R02 and R04. That is where a weak assertion would actually hurt a lab. I would not have spent the same effort first on reports.py even though its score was lower.
 
 ---
 
 ### 5. Property-based tests (26 Nov, #12, PR #44)
-**Facts:** 11 properties × 100 generated cases, 0 failures. Includes an independent oracle for overlap.
+Facts: 11 properties × 100 generated cases, 0 failures. Includes an independent oracle for overlap.
 
-**My reflection:**
-- What do property tests give that my BVA tests don't, and the other way round?
-- Did finding no defects mean the work was wasted? Why or why not?
+My reflection:
+
+BVA gave me the exact edges the rules name: 29 versus 30 minutes, 168 hours, start equal to now, intervals that touch. Those cases are few, chosen, and easy to explain in a report. Property tests gave me volume and relations I would not have typed by hand: overlap is symmetric, a non-overlapping set of windows never conflicts, generated datetimes still round-trip through the parser. The independent oracle for overlap was the important part, because it did not reuse the production function as its own expected result.
+
+Finding no failures did not make the work wasted. The properties are a regression net over a much larger input space than the 23 booking-rule tests, and they sit next to those tests rather than replacing them. A green property run is evidence that the chosen invariants held for 1,100 generated cases. It is not evidence that every requirement is implemented. I would still have started with the paper partitions; the properties were there to shake the same code with inputs I had not imagined.
 
 ---
 
 ### 6. Reliability experiment EXP-02 and DEF-007 (26 Nov, #24, #49, PR #50)
-**Facts:** 20 simultaneous clients per round. Before fix: 10/10 rounds double-booked on my Mac (up to 20 bookings
+Facts: 20 simultaneous clients per round. Before fix: 10/10 rounds double-booked on my Mac (up to 20 bookings
 for one slot); 3/10 on Linux. After fix (BEGIN IMMEDIATE): 0/30. Traced via X-Request-ID in JSON logs.
 Evidence: docs/experiments/EXP-02-*.
 
-**My reflection:**
-- Why did none of the ~200 normal tests find this bug?
-- What does the Mac vs Linux difference say about testing concurrency?
-- What are the limits of the fix (dev server, SQLite only)?
+My reflection:
+
+The ordinary tests never found DEF-007 because they are sequential. Each test creates one booking, then another, and the second correctly sees the first. The bug is a check-then-act race: many requests pass the conflict check before any insert commits. You only see that if several clients hit the same slot at the same moment. About 200 passing tests were a false sense of safety for R01.
+
+The Mac versus Linux split (10/10 double bookings on my laptop, 3/10 on Linux) is the other warning. Timing is part of the environment. One passing concurrent run proves almost nothing. I needed repeated rounds, two machines, and the JSON log with X-Request-ID so I could show that four different request IDs had each created a booking in the same second, not that a client had retried.
+
+The fix is BEGIN IMMEDIATE around the check and the insert, which uses SQLite's single-writer lock. That is enough for this Flask dev server and this database. It would not be enough for several worker processes against Postgres without a unique constraint or an equivalent lock. Writes are also serialised now, so booking throughput under heavy load could suffer. EXP-01 did not saturate the server, so I cannot claim we measured that cost. For an internal pilot on SQLite I think the fix is the right one; for a multi-node deployment I would want a database constraint as well.
 
 ---
 
 ### 7. Performance experiment EXP-01 (#23, PR #54)
-**Facts:** Locust at 5 / 20 / 50 users with 5 and 1,005 equipment items, 3 runs each. Every read endpoint met
+Facts: Locust at 5 / 20 / 50 users with 5 and 1,005 equipment items, 3 runs each. Every read endpoint met
 NFR-02 with p95 of 90 ms or less, and 0 failures in every run. Login p95 grew to 1.7–8.8 s at 50 users (scrypt).
 Method correction: v1 judged on the aggregated p95, which flipped between FAIL and PASS because logins were about 5%
 of requests; v2 reports each endpoint separately. The server was never saturated, so maximum capacity is unknown.
 Evidence: docs/experiments/EXP-01-*.
 
-**My reflection:**
-- Why was the aggregated p95 misleading, and how did I notice?
-- What does "target met" tell me, and what does it not tell me (capacity)?
-- Is slow login under load a problem or a feature (scrypt vs brute force, R08)?
+My reflection:
+
+Locust's single aggregated p95 mixed a small number of scrypt logins with a large number of cheap GET requests. Logins were about 5% of the mix, which is exactly where a 95th percentile flips depending on whether a slow login sits just inside or just outside that tail. The same setup therefore failed NFR-02 in one run and passed it in the next. I noticed because the pass/fail result was unstable while the server felt fine, so I dumped per-endpoint timings. Every read was tens of milliseconds; POST /api/login was several seconds. v1 was measuring the request mix, not the reads the NFR talks about.
+
+"Target met" in v2 means that, on this laptop, with this Flask server, at 5, 20 and 50 users and at 5 and 1,005 items, every read endpoint stayed at 90 ms p95 or below with zero failures. Throughput still rose with users, so we never found the knee of the curve. I cannot say how many students the lab could support, only that we did not miss NFR-02 in the range we tried.
+
+Slow login under load is both a problem and a feature. scrypt is meant to be expensive so that guessing passwords is costly, which is the right side of R08. The same cost means a class logging in together waits seconds, and we still have no lockout or rate limit (DEF-011). I would keep scrypt, but I would not treat login latency as a reason to weaken hashing. The missing piece is throttling, not a faster hash.
 
 ---
 
 ### 8. Working with AI (ongoing)
-**Facts:** see docs/ai-usage-log.md. Problems caught in AI output: lint failures, a wrong survivor count (0 instead
+Facts: see docs/ai-usage-log.md. Problems caught in AI output: lint failures, a wrong survivor count (0 instead
 of 5), a patch with a too-long line, a race condition the AI's own run understated, a wrong first explanation of the
 CI/local mutation difference (it was an old commit, not a tool fault), and an overclaim about EXP-01 in the DEF-007
 write-up. DEF-006, DEF-007 and DEF-008 were all in AI-generated code (R13 stays at 20).
 
-**My reflection:**
-- When was AI most useful, and when did I have to correct it?
-- How did I check its output before trusting it?
+My reflection:
+
+AI was most useful as a drafter: scaffold, first-cut tests, YAML for CI, tables in a mutation write-up, Locust and concurrency scripts. That saved time on boilerplate I still had to understand. It was least trustworthy on numbers, on "why CI disagrees with my laptop", and on claims that went beyond the evidence. It once reported 0 survivors instead of 5, blamed mutmut for a nightly that had simply run an old commit, and wrote that EXP-01 showed "no measurable slowdown" from the DEF-007 fix when EXP-01 has no before/after comparison. DEF-006, DEF-007 and DEF-008 were all in AI-generated application code, which is why I have not lowered R13.
+
+I do not merge AI output because it looks plausible. I run the tests, read the CI log, compare counts with the raw mutmut or Locust files, and read the diff. For equivalent mutants I opened each surviving mutant myself. For Newman I checked that 72 assertions actually ran. The usage log is there so that "I used AI" is not the same sentence as "I accepted what it said".
 
 ---
 
 ### 9. Team and process
-**My reflection:**
-- What worked in reviewing Melisa's and Gadah's PRs?
-- What would I organise differently from the start?
+My reflection:
+
+Reviewing Melisa's PRs worked when I looked at what the tests asserted, not only whether they passed. On the booking work, asking for the business-rule id and for a check that a rejected request did not write a row made the tests describe the rule instead of the status code. That is the same lesson I had from mutation on my own code, so it was easy to see in someone else's. With Gadah, the useful part of review was keeping security and accessibility claims tied to a specific test or scan, and not letting a passing axe run stand in for a screen-reader check she had already marked as outstanding.
+
+What I would change from the start is the stream split and the review rota. We decided who owned Q1, Q2 and Q3/Q4 early, which was right for the 70% individual mark, but we were slow to put shared files (risk register, traceability, CI) on a single person per week. I also generated the app before we had tests, so DEF-001 to DEF-004 arrived as cleanup of my own scaffold. Next time I would write the partition tables and the CI log checks in the same week as the first commit, and I would agree that nobody merges a quality-gate job without pasting the line from the log that shows how many tests or mutants actually ran.
 
 ---
 
 ### 10. Services mutation analysis (3 Dec, PR #72)
-**Facts:** services baseline 54% (710 killed / 1,312). status.py 29 survivors, 0 equivalent → 100%. bookings.py 142
+Facts: services baseline 54% (710 killed / 1,312). status.py 29 survivors, 0 equivalent → 100%. bookings.py 142
 survivors: 38 equivalent (SQL case, sqlite Row keys, dead `exclude_id` parameter), 104 killed → 90%. Services total
 64% (66% excluding equivalents), below the 70% exit criterion. Found that no test checked who sees which bookings
 (a privacy rule, T08). The nightly CI showed old validation numbers because it ran on a commit from before #43 was
 merged; a manual run (47096218410) reproduced my local numbers exactly.
 Evidence: docs/evidence/mutation-services-analysis.md, docs/evidence/mutation-2026-12-03/.
 
-**My reflection:**
-- Why did the same weakness (asserting THAT, not WHICH) appear in three modules?
-- How did I decide which mutants were equivalent, and could I defend each one?
-- Is 64% against a 70% target a failure? How do I justify stopping where I did?
-- What did the CI/local difference teach me about where evidence comes from?
+My reflection:
+
+validation.py, status.py and bookings.py all had tests that used pytest.raises and then stopped. That style came from the starter tests and I copied it, and so did later tests. Mutation kept finding the same gap: the exception type is checked, the message, details and who-sees-what are not. Once I had seen it in validation I should have searched for every pytest.raises in services before writing more of the same. The privacy miss (T08: an academic could have seen everyone's bookings if the permission check were inverted) is the serious version of that habit.
+
+Equivalent mutants were the ones I could not kill without changing production code or inventing a corrupt database. SQLite ignores SQL identifier case, sqlite3.Row keys are case-insensitive, exclude_id is never passed, and date-field names on values already in the database only matter if the stored date is already invalid. I read each of the 38 remaining bookings.py survivors before accepting the label. If a reviewer asked me to defend one, I would show the mutant, the SQLite behaviour, and the absence of a caller. I would not call a mutant equivalent just because writing the test looked awkward.
+
+64% against a 70% exit criterion is a missed target, not a rounding error. I stopped after status.py (100%) and bookings.py (90% of killable mutants) because those modules carry the booking and state-machine risks. The remaining survivors sit in maintenance, equipment, reports and faults. Stopping is a resource choice recorded as residual R14, not a claim that 64% is 70%. For the release decision that means services mutation is not met, and I would rather say that plainly than average in the equivalent mutants to look closer.
+
+The nightly CI showing old validation numbers was not mutmut lying. It had run a 27 November commit from before PR #43. My local mutants/ folder was also stale at one point and mutmut refused to collect stats. Evidence comes from a commit hash plus a log, not from "I ran it on my machine" or "CI is green". The manual run 47096218410 matching my laptop is what I trust, because both names point at the same code.
 
 ---
 
 ### 11. CI pipeline: coverage gate, Node 24, Newman (PRs #69, #82, #87)
-**Facts:** coverage 79% → 90% with tests for the BR-F3/F4 fault lifecycle and 14 HTML form flows; gate raised to
+Facts: coverage 79% → 90% with tests for the BR-F3/F4 fault lifecycle and 14 HTML form flows; gate raised to
 85% (ratchet 60 / 75 / 85). Actions moved to Node 24 versions to remove the deprecation warning (#14). Added stage
 3b: Newman runs Melisa's Postman collection (15 requests, 72 assertions) against a seeded server, with a password
 generated per run. I checked the log to confirm the 72 assertions really ran, after the DEF-002 lesson.
 Evidence: .github/workflows/ci.yml, PR #87 run 47536152627.
 
-**My reflection:**
-- Why raise the coverage gate in steps instead of all at once?
-- Why did I check the Newman log instead of trusting the green tick?
-- What would I add to the pipeline next?
+My reflection:
+
+Raising the coverage gate 60 → 75 → 85, instead of jumping to 85% on day one, meant each step was a ratchet the current suite could already pass. An 85% gate on a 60% codebase would have blocked every PR, including bug fixes, until someone wrote a large dump of tests in a hurry. The steps also made it visible when we actually earned the next number: 79% to 90% came from the BR-F3/F4 fault lifecycle and the HTML form flows, and then the gate moved to 85%. A gate you cannot fail is theatre; a gate that fails every build is noise.
+
+I read the Newman log for the same reason I read the mutation log after DEF-002. A green stage 3b could have meant Newman started, or that the collection file was empty, or that assertions were skipped. The log for run 47536152627 showing 15 requests and 72 assertions is the evidence. The password is generated per run and not stored, which I also checked in the YAML rather than assuming.
+
+Next I would keep an artefact for the mutation score on the same commit as the coverage report, so the nightly cannot quietly test an old SHA, and I would add a small brute-force/rate-limit check once DEF-011 is fixed. I would not add more locust to every PR; that belongs on a schedule, not on the critical path.
 
 ---
 
 ### 12. Release decision (PR #83)
-**Facts:** draft proposes GO WITH CONDITIONS for an internal pilot, NO-GO for an internet-facing release until
+Facts: draft proposes GO WITH CONDITIONS for an internal pilot, NO-GO for an internet-facing release until
 DEF-011 is fixed. 3 of 6 exit criteria met (coverage 90%, 0 axe violations, read p95 of 90 ms or less); not met:
 services mutation 64%, one open high defect (DEF-011), high risks R08 and R13 at 20.
 
-**My reflection:**
-- How did I weigh "criteria not met" against the risk of each gap?
-- Would I make the same decision if I were the lab manager? What would change it?
+My reflection:
+
+I treated the six exit criteria as a list of claims, not as a score to average. Coverage, axe and read-endpoint p95 are met, and they matter for an internal pilot: the main paths are tested, pages are not obviously broken for automated a11y, and browsing stays fast on the hardware we have. The three misses are not equal. Services mutation at 64% is a test-strength gap I can explain module by module; I would not block a staff-only trial on that alone. R13 staying at 20 is a process warning we already mitigate with review. DEF-011 and R08 are different: there is no lockout, scrypt only slows guessing, and an internet-facing login page would be a gift to brute force. That is why the draft is GO WITH CONDITIONS for a lab-internal pilot and NO-GO until DEF-011 is fixed if the app is reachable from the internet.
+
+If I were the lab manager I would make the same split. I would let technicians and academics use it on the university network, with a named owner watching the concurrency regression and the booking logs, and I would not put it on a public URL. What would change my mind toward a fuller GO is a merged rate limit or lockout with a regression test, and a services mutation score at or above 70% or a written accept of R14 by the module owners. What would change me to a full NO-GO even internally is another DEF-007-style integrity bug, or evidence that bookings leak across users in production data, not only as a surviving mutant.
 
 ---
 
