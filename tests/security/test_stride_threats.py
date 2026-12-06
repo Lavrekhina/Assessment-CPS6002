@@ -149,10 +149,6 @@ def test_t03_search_wildcards(as_admin, payload):
     assert after.get_json() == baseline.get_json()
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="DEF-012 (#76): LIKE wildcards not escaped",
-)
 @pytest.mark.parametrize("payload", ["%", "_"])
 def test_t03_wildcards_are_literal(as_admin, payload):
     """DEF-012: search must treat LIKE wildcards literally."""

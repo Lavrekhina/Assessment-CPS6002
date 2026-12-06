@@ -7,7 +7,7 @@ from app.services.equipment import create_equipment, search_equipment
 pytestmark = pytest.mark.security
 
 
-@pytest.mark.parametrize("character", ["%", "_", "\\"])
+@pytest.mark.parametrize("character", ["%", "_", "\\", "!", "!%", "!_"])
 @pytest.mark.parametrize("field", ["name", "description", "location"])
 def test_def012_literal_character_matching(app, character, field):
     """DEF-012: Match literal characters without unrelated results."""

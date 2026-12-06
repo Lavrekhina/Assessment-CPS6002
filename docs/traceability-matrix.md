@@ -58,8 +58,8 @@ Update this whenever you add a test file or close a defect. Test IDs are pytest 
 | Req | Risks | Test level | Test(s) | Technique | Owner | Last result | Defects |
 |-----|-------|-----------|---------|-----------|-------|-------------|---------|
 | NFR-01 | R07, R08 | Security | `tests/security/test_security_baseline.py` | Threat-based (starter) | Gadah | Pass | |
-| NFR-01 | R03, R07, R08 | Security | `tests/security/test_stride_threats.py` | STRIDE T01-T12 | Gadah | 35 passed, 3 strict XFAIL locally (PR #65; review pending) | DEF-011 (#64), DEF-012 (#76) |
-| REQ-01, NFR-01 | R07 | Security regression | `tests/security/test_stride_threats.py::test_t03_wildcards_are_literal` | T03: literal wildcard validation | Gadah | PARTIAL PASS: SQL injection and data-integrity checks passed; 2 strict XFAIL cases for literal wildcards (PR #65; review pending) | DEF-012 (#76), open |
+| NFR-01 | R03, R07, R08 | Security | `tests/security/test_stride_threats.py` | STRIDE T01-T12 | Gadah | 56 passed, 1 strict XFAIL in full security suite locally (6 December); DEF-012 remediated; DEF-011 remains expected failure on this branch | DEF-011 (#64), DEF-012 (#76) |
+| REQ-01, NFR-01 | R07 | Security regression | `tests/security/test_stride_threats.py::test_t03_wildcards_are_literal`; `tests/security/test_equipment_wildcards.py` | T03: literal wildcard validation | Gadah | PASS locally: 2 original and 19 extended regression cases passed; strict XFAIL removed | DEF-012 (#76), CI and review pending |
 | NFR-01 | R07, R13 | Static | Bandit, pip-audit (CI stage 1) | SAST + dependency review | Gadah | Bandit: no findings; pip-audit: no known vulnerabilities at scan time; B608 manually reviewed (PR #66) | |
 | NFR-04 | R11 | E2E / a11y | `tests/e2e/test_accessibility.py` | axe-core WCAG scan + keyboard-only booking | Gadah | 14 axe scenarios passed; keyboard-only booking passed; screen reader not tested (PR #62) | |
 | NFR-05 | R11, R12 | E2E | `tests/e2e/test_user_journeys.py` | Cross-browser user journeys (Playwright) | Gadah | 12/12 executions passed across Chromium, Firefox and WebKit (PR #63) | |
