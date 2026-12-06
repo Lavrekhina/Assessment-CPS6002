@@ -26,12 +26,89 @@ Newest first. Copy the template for each new meeting.
 - **Actions:** (who, what, by when)
 -->
 
-## 2026-11-26 · Postman for API testing  (please check and correct)
-- **Attendees:** Sofia (+ team by message)
-- **Format:** chat, following the professor's suggestion in class
-- **Discussed:** the professor suggested Postman for API testing.
-- **Decisions:** Postman belongs to Q2 (Melisa). Collection to be exported to tests/postman/; password kept in a Postman environment variable, never committed. Sofia to add a Newman stage to CI.
-- **Actions:** Melisa: first Postman collection (login + booking flow). Sofia: Newman CI stage once the collection exists.
+## 2026-12-06 · Scope for the final days
+- **Attendees:** Sofia, Gadah
+- **Format:** group chat
+- **Discussed:** Sofia asked Gadah to open her reflection PR and to say by the evening whether she could fix DEF-011 before the 8 Dec meeting. Gadah is travelling on 7 Dec.
+- **Decisions:** Gadah focuses on the mandatory tasks only. The DEF-011 and DEF-012 fixes are optional; if they are not done, they are recorded as accepted residual risks in the release decision. No additional tasks were added.
+- **Actions:** Gadah: reflection PR and her Part B corrections, that evening. Sofia: release decision updated accordingly.
+
+## 2026-12-05 · Merges and remaining tasks
+- **Attendees:** Sofia, Melisa, Gadah
+- **Format:** group chat
+- **Discussed:** Melisa merged develop into #75 and moved her traceability rows (334 tests passed, 3 expected failures). Sofia merged #75 and #84 (DEF-008 closed) and #65 and #81 (#18 closed). Gadah asked what else she could do.
+- **Decisions:** Melisa: R03 and R05 v3 scores, review #82, export the Postman collection to `postman/` with no password (a `{{password}}` variable), then her reflection. Gadah: approve #51, then optional DEF-012 fix, DEF-011 fix and an evidence index.
+- **Actions:** Melisa and Gadah as above; Sofia to add a Newman stage to CI once the collection exists (done in #87).
+
+## 2026-12-04 · DEF-012 and reflections
+- **Attendees:** Sofia, Gadah, Melisa
+- **Format:** group chat
+- **Discussed:** Gadah asked whether to fix DEF-012 in a separate PR or mark the wildcard regression tests as strict xfail in #65. In the evening Gadah finished her reflection on a branch built on #51 and shared her Part B draft.
+- **Decisions:** Both, in order: split the wildcard check into its own strict-xfail test in #65 so CI stays green, then fix DEF-012 in a separate PR. Reflections go through PRs into develop once #51 is merged. Deadlines: Sunday 6 Dec for open tasks; 7-8 Dec for reflections and the report.
+- **Actions:** Gadah: update #65 (done 4 Dec). Melisa: R01 v3 row and Postman collection.
+
+## 2026-12-03 · Review split, remaining work and the report
+- **Attendees:** Sofia, Melisa, Gadah
+- **Format:** group chat
+- **Discussed:** Sofia merged her approved PRs and Melisa's #55, #57 and #58. Review of Gadah's security PR #65 (32 tests across 12 STRIDE threats). Gadah asked what she had left for the whole project. Sofia shared "CPS6002 Project Overview & Remaining Work (3 Dec)". Questions about the report and submission.
+- **Decisions:** Review split: Sofia reviews Melisa's #55, #57, #58 and Gadah's #65, #68; Melisa reviews Gadah's #61, #62, #63, #66; Gadah reviews Sofia's #48 and #51. #67 is merged after #48 and combined by Sofia. #65: T01 marked strict xfail, wildcard result checked. DEF-008 follow-up: a shared `validate_int()` for faults and maintenance; #56 stays open until then. Gadah asked to fix #64 (brute force, R08 = 20) by Saturday, or it becomes an accepted residual risk. Report: one report of 3,000 words (about 900 shared Part A, about 700 each for Part B). Sofia submits on Moodle as group lead. The lecturer will publish a report template by Sunday.
+- **Actions:** all reviews by Saturday 5 Dec; Gadah aims to finish by Sunday 6 Dec.
+
+## 2026-12-02 · STRIDE security results
+- **Attendees:** Gadah, Sofia
+- **Format:** group chat
+- **Discussed:** Gadah completed STRIDE testing for #18: 32 new automated tests covering all 12 threats. The security suite returned 35 passed and 1 failed; the failure is T01 (no brute-force protection), reported as #64.
+- **Decisions:** reviewed by Sofia on 3 Dec (see above).
+- **Actions:** none new.
+
+## 2026-11-30 · Gadah's M2 progress
+- **Attendees:** Gadah, Sofia
+- **Format:** group chat
+- **Discussed:** Gadah completed all three exploratory sessions (42 scenarios) with screenshots, including the technician session; raised Q3-USE-002 as defect #60 and opened PR #61 for session 3; her local setup results are on issue #2. She was working through accessibility and Playwright before the M2 deadline.
+- **Decisions:** Sofia to review the next day.
+- **Actions:** Gadah: accessibility and Playwright.
+
+## 2026-11-27 · Weekend update and M2 tasks
+- **Attendees:** Sofia, Melisa, Gadah
+- **Format:** group chat
+- **Discussed:** progress before the weekend (CI green, 7 defects logged). Follow-up from the review of #52: `equipment_id=abc` still returned all bookings.
+- **Decisions:** Melisa: validate any value, not only digits (DEF-006 follow-up), and add v2 scores for R01, R03 and R05 (R01 up because of DEF-007). Gadah, by Sunday: comment on issue #2, log Q3-USE-001 as an issue, session 3 as tech1, keyboard walkthrough and axe scan; Playwright can move if it is too much; v2 scores for R07, R08, R11 and R12. Everyone writes a few reflection lines after each task.
+- **Actions:** as above, by Sunday 29-30 Nov.
+
+## 2026-11-26 · Postman for API testing
+- **Attendees:** Sofia, Melisa
+- **Format:** group chat, after the lecture
+- **Discussed:** the lecturer covered Postman in class and said using it for API testing helps achieve a good mark. API testing is Melisa's area (Q2).
+- **Decisions:** Melisa uses Postman for the API tests and takes screenshots in Postman for the appendices.
+- **Actions:** Melisa: install Postman and build the collection. Outcome: collection in `postman/` with no password committed (#85), run in CI by Newman as stage 3b (#87).
+
+## 2026-11-26 · Status update and M2 actions
+- **Attendees:** Sofia, Melisa, Gadah
+- **Format:** group chat
+- **Discussed:** CI green again after the nightly timeout fix (tests about 22x faster, DEF-005). Mutation score 24.4% to 43.7%, partly thanks to Melisa's integration tests. Melisa's new commits on `test/melisa-booking-tests` were not visible because that branch was already merged in #33. Gadah still had M1 items overdue.
+- **Decisions:** Melisa opens a new PR for those commits. Gadah prioritises: log Q3-USE-001, session 3 as tech1, keyboard-only walkthrough, axe scan; Playwright moves to the next week if needed, as long as it is agreed.
+- **Actions:** both by M2 (Sunday 30 Nov); Gadah works on fresh branches from develop.
+
+## 2026-11-23 · Session 2 review
+- **Attendees:** Sofia, Gadah
+- **Format:** group chat
+- **Discussed:** Sofia approved and merged Gadah's PR #40 (exploratory session 2), with follow-ups in the review comment.
+- **Decisions:** new work starts on a fresh branch from develop: `git switch develop && git pull && git switch -c test/<issue#>-<short-name>`.
+- **Actions:** Gadah: next tasks on new branches.
+
+## 2026-11-22 · M1 check and M2 plan
+- **Attendees:** Sofia, Melisa, Gadah
+- **Format:** group chat
+- **Discussed:** Sofia asked Melisa to review her PRs #36, #38 and #39. Gadah asked for feedback: her search session write-up was thorough. M1 items (due 21 Nov) were overdue for Gadah.
+- **Decisions:** Gadah: comment setup results on issue #2, open her first PR, commit the 12 session screenshots to `docs/evidence/`. For M2 (30 Nov): sessions 2 (acad1) and 3 (tech1), keyboard-only walkthrough, Playwright journeys, axe scan, at least 2 defects logged. Cross-browser testing can be dropped if it is too much. Try special characters in the search box.
+- **Actions:** Gadah to reply with what she will have done by Wednesday 26 Nov.
+
+## 2026-11-17 · Repository access and team guide
+- **Attendees:** Sofia, Melisa, Gadah
+- **Format:** group chat
+- **Discussed:** GitHub usernames for repository access (melisasistek8, gadahbengalha). Sofia shared `LEMMS-Team-Guide.docx` explaining the project and who does what. There was still uncertainty about the report and submission.
+- **Decisions:** invitations sent to both. Tasks are independent, so everyone starts their own part straight away. Report questions to be clarified at Thursday's lecture.
+- **Actions:** Melisa starts the next day; progress check on Thursday 19 Nov.
 
 ## 2026-11-15 · Stream allocation  (please check and correct)
 - **Attendees:** Sofia, Melisa, Gadah
