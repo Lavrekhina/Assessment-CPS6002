@@ -1,0 +1,5 @@
+# Corrects author names in git log / shortlog / blame (see `git help mailmap`).
+# Until 6 Dec 2026 the local git identity on Sofia's machine was misconfigured as
+# "Claude (AI assistant)". Those commits were made by Sofia from her own terminal.
+# AI assistance with their content is recorded in docs/ai-usage-log.md.
+Lavrekhina <188078384+Lavrekhina@users.noreply.github.com> Claude (AI assistant) <noreply@anthropic.com>

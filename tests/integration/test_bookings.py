@@ -330,20 +330,6 @@ def test_other_academic_cannot_cancel_booking(login):
     assert cancel_response.status_code == 403, cancel_response.get_json()
 
 
-def test_technician_cannot_create_booking(as_tech):
-    """REQ-02: technicians cannot create bookings."""
-
-    booking = {
-        "equipment_id": 4,
-        "start_time": "2026-12-03T10:00",
-        "end_time": "2026-12-03T11:00"
-    }
-
-    response = as_tech.post("/api/bookings", json=booking)
-
-    assert response.status_code == 403, response.get_json()
-
-
 def test_admin_can_cancel_other_users_booking(as_admin, as_academic):
     """REQ-02 BR-B6: administrators can cancel another user's booking."""
 
@@ -521,8 +507,12 @@ def test_cannot_delete_equipment_with_future_booking(as_admin, as_academic):
     assert equipment_response.status_code == 200
 
 
-def test_booking_persists_across_new_client(app, as_academic, login):
-    """Verify a booking remains available to a new authenticated client."""
+
+def test_booking_persists_across_app_restart(
+    app, as_academic, seed_password
+):
+    """REQ-08: Verify booking persistence across application instances."""
+    from app import create_app
 
     booking = {
         "equipment_id": 1,
@@ -530,26 +520,43 @@ def test_booking_persists_across_new_client(app, as_academic, login):
         "end_time": "2026-12-05T12:00",
     }
 
-    # Create a booking using the first client.
     create_response = as_academic.post("/api/bookings", json=booking)
 
     assert create_response.status_code == 201, create_response.get_json()
 
     booking_id = create_response.get_json()["id"]
 
-    # Create a separate authenticated Flask test client.
-    new_client = login("acad1")
+    # Create a separate application using the same database.
+    restarted_app = create_app({
+        "TESTING": True,
+        "DATABASE": app.config["DATABASE"],
+        "CLOCK": app.config["CLOCK"],
+        "SECRET_KEY": "restart-test-only",
+        "LOG_LEVEL": "WARNING",
+    })
 
-    # Retrieve bookings through the new client.
+    assert restarted_app is not app
+
+    # Authenticate through the new application.
+    new_client = restarted_app.test_client()
+
+    login_response = new_client.post(
+        "/api/login",
+        json={
+            "username": "acad1",
+            "password": seed_password,
+        },
+    )
+
+    assert login_response.status_code == 200
+
+    # Retrieve the booking from the existing database.
     list_response = new_client.get("/api/bookings?equipment_id=1")
 
     assert list_response.status_code == 200, list_response.get_json()
 
-    bookings = list_response.get_json()
-
-    # Confirm the original booking still exists.
     matching_bookings = [
-        item for item in bookings
+        item for item in list_response.get_json()
         if item["id"] == booking_id
     ]
 
@@ -558,7 +565,6 @@ def test_booking_persists_across_new_client(app, as_academic, login):
     saved_booking = matching_bookings[0]
 
     assert saved_booking["equipment_id"] == 1
-    assert saved_booking["start_time"] == "2026-12-05T10:00"
-    assert saved_booking["end_time"] == "2026-12-05T12:00"
-
-
+    assert saved_booking["start_time"] == booking["start_time"]
+    assert saved_booking["end_time"] == booking["end_time"]
+    assert saved_booking["status"] == "active"

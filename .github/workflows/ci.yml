@@ -3,6 +3,7 @@
 #   Stage 1  static      ruff lint + format check, bandit SAST, pip-audit dependency scan
 #   Stage 2  tests       unit + integration + security tests, branch coverage gate, JUnit/HTML reports
 #   Stage 3  e2e         Playwright journeys + axe accessibility checks against a live server
+#   Stage 3b api         Postman collection run by Newman against a live seeded server
 #   Stage 4  mutation    mutmut mutation testing (nightly / manual - slow)
 #   Stage 5  perf        Locust load test with p95 threshold (nightly / manual)
 #
@@ -29,15 +30,15 @@ concurrency:
 
 env:
   PYTHON_VERSION: "3.12"
-  COVERAGE_MIN: "60"   # ratchet: raise to 75 at M2 and 85 at M3 (see docs/test-plan.md)
+  COVERAGE_MIN: "85"   # ratchet: raise to 75 at M2 and 85 at M3 (see docs/test-plan.md)
 
 jobs:
   static:
     name: "Stage 1 · Static analysis"
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: { python-version: "${{ env.PYTHON_VERSION }}", cache: pip }
       - run: pip install -r requirements-dev.txt
       - name: Lint (ruff)
@@ -49,7 +50,7 @@ jobs:
           bandit -c pyproject.toml -r app -ll
       - name: Dependency vulnerabilities (pip-audit)
         run: pip-audit -r requirements.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with: { name: static-reports, path: reports/ }
 
@@ -62,8 +63,8 @@ jobs:
       matrix:
         python: ["3.11", "3.12", "3.13"]   # compatibility testing
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: { python-version: "${{ matrix.python }}", cache: pip }
       - run: pip install -r requirements-dev.txt
       - name: Run tests with branch coverage gate
@@ -78,7 +79,7 @@ jobs:
         run: |
           echo "## Coverage" >> $GITHUB_STEP_SUMMARY
           python -m coverage report --format=markdown >> $GITHUB_STEP_SUMMARY || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with: { name: "test-reports-py${{ matrix.python }}", path: reports/ }
 
@@ -87,8 +88,8 @@ jobs:
     needs: tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: { python-version: "${{ env.PYTHON_VERSION }}", cache: pip }
       - run: pip install -r requirements-dev.txt && playwright install --with-deps chromium
       - name: Playwright + axe
@@ -97,9 +98,41 @@ jobs:
           pytest tests/e2e -m "e2e" --junitxml=reports/e2e-junit.xml \
                  --html=reports/e2e.html --self-contained-html \
                  --screenshot=only-on-failure --tracing=retain-on-failure --output=reports/playwright
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with: { name: e2e-reports, path: reports/ }
+
+  api:
+    name: "Stage 3b · API regression (Postman/Newman)"
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "${{ env.PYTHON_VERSION }}", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Generate throwaway credentials
+        run: |
+          # Created per run and masked in logs - no password is stored in the repo
+          # or in the Postman environment file (its password value is empty).
+          pw=$(openssl rand -hex 12)
+          echo "::add-mask::$pw"
+          echo "LAB_SEED_PASSWORD=$pw" >> $GITHUB_ENV
+          echo "LAB_SECRET_KEY=$(openssl rand -hex 32)" >> $GITHUB_ENV
+      - name: Start seeded server and run the collection
+        run: |
+          export LAB_DATABASE=$RUNNER_TEMP/api.sqlite
+          flask --app app seed-db
+          nohup flask --app app run --port 5000 > server.log 2>&1 &
+          for i in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:5000/ && break; sleep 0.5; done
+          mkdir -p reports
+          npx --yes newman@6 run postman/lemms.postman_collection.json \
+               -e postman/lemms.postman_environment.json \
+               --env-var "password=$LAB_SEED_PASSWORD" \
+               --reporters cli,junit --reporter-junit-export reports/newman-junit.xml
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with: { name: api-reports, path: "reports/\nserver.log" }
 
   mutation:
     name: "Stage 4 · Mutation testing"
@@ -108,8 +141,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 100   # DEF-005: was 60; runs exceeded it as the suite grew
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: { python-version: "${{ env.PYTHON_VERSION }}", cache: pip }
       - run: pip install -r requirements-dev.txt
       - name: Run mutmut
@@ -140,7 +173,7 @@ jobs:
           if [ "$total" -gt 0 ] && [ "$total" -eq "$unchecked" ]; then
             echo "::error::mutmut generated mutants but tested none of them"; exit 1
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with: { name: mutation-reports, path: reports/ }
 
@@ -150,8 +183,8 @@ jobs:
     if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_slow)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: { python-version: "${{ env.PYTHON_VERSION }}", cache: pip }
       - run: pip install -r requirements-dev.txt
       - name: Start seeded server
@@ -168,6 +201,6 @@ jobs:
           locust -f tests/performance/locustfile.py --host http://127.0.0.1:5000 \
                  --headless -u 20 -r 5 -t 60s --csv reports/perf --html reports/perf.html
           python scripts/check_perf.py reports/perf_stats.csv --p95-ms 300 --max-fail-ratio 0.01
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with: { name: perf-reports, path: "reports/\nserver.log" }

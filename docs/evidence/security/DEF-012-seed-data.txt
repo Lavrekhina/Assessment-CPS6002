@@ -1,0 +1,7 @@
+   118	    samples = [
+   119	        ("LAB-0001", "Oscilloscope", "4-channel 200MHz digital oscilloscope", "Room E101"),
+   120	        ("LAB-0002", "Centrifuge", "Benchtop centrifuge, 15,000 rpm", "Room B204"),
+   121	        ("LAB-0003", "3D Printer", "FDM printer, 250mm build volume", "Maker Lab"),
+   122	        ("LAB-0004", "Spectrophotometer", "UV-Vis spectrophotometer", "Room B210"),
+   123	        ("LAB-0005", "Raspberry Pi Kit", "Pi 5 with sensor pack", "Room E105"),
+   124	    ]
