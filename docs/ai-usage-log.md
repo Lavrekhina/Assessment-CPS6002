@@ -423,3 +423,50 @@ The 72 assertions represent 15 API requests, not 72 independent test cases. Newm
 **Limitations:** AI-assisted reflection must accurately represent my own experiences and understanding. The Newman integration update was based on Sofia's confirmation rather than independent verification of PR #87.
 
 **Related PRs:** #33, #46, #52, #55, #57, #58, #75, #84, #85 and #87.
+
+### 6 December 2026 — DEF-009 usability remediation
+
+**AI tool used:** ChatGPT (OpenAI)
+
+**Purpose:** Assisted with regression test design, diagnosis,
+browser validation message remediation and defect documentation
+for DEF-009 (#59).
+
+**How I used and reviewed the output:**
+
+- Inspected the booking service, browser route and existing API
+  contract tests before implementing the fix.
+- Created regression cases for reversed, equal and valid booking times.
+- Confirmed two expected failures and one passing case before remediation.
+- Committed failing regression tests separately in c881a72.
+- Restricted the implementation change to the browser booking route,
+  preserving the shared service and API error contract.
+- Verified three targeted regression cases and 46 integration tests.
+- Executed the default regression suite: 337 passed, 24 deselected
+  and 3 expected failures.
+- Ruff and Git whitespace checks passed.
+
+**Problems found in the AI output:**
+
+The initial generated script inserted a literal newline escape,
+causing a Python syntax error. This was corrected and compilation
+was verified.
+
+The initial regression tests also omitted CSRF tokens, causing
+three HTTP 400 responses. The existing CSRF implementation was
+inspected and legitimate session tokens were included in the tests.
+Security protection was not disabled.
+
+**Limitations:**
+
+The remediation depends on matching the original service error
+message. Structured error identifiers could improve maintainability.
+
+The three expected failures concern DEF-011 and DEF-012, which
+are being remediated on separate branches.
+
+Local regression success does not establish complete usability
+coverage. R12 remains at 8 pending integrated verification and
+team reassessment. CI verification and peer review remain pending.
+
+**Related defect:** DEF-009 (#59).

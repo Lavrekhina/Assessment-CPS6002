@@ -161,7 +161,10 @@ def equipment_book(equipment_id):
         bookings.create_booking(g.user, data)
         flash("Booking confirmed.", "success")
     except DomainError as err:
-        flash(err.message, "error")
+        message = err.message
+        if message == "start_time must be before end_time.":
+            message = "The booking end time must be later than the start time."
+        flash(message, "error")
     return redirect(url_for("web.equipment_detail", equipment_id=equipment_id))
 
 
