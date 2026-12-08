@@ -1,46 +1,48 @@
 # Release Decision (M4)
 
-**Status: DRAFT v2** for the team meeting on 8 Dec. Scores and defects as on `develop` at commit `c451bb5` (5 Dec 2026).
+**Status: DRAFT v3** for the team meeting on 8 Dec. Based on `develop` at commit `2bd474f` (8 Dec 2026): 370 tests passed, 0 failed, 0 expected failures.
 
-**Decision (proposed): GO WITH CONDITIONS for a supervised internal pilot. NO-GO for an internet-facing release until DEF-011 is fixed.**
+**Decision (proposed): GO WITH CONDITIONS** for release on a single application server. **NO-GO** for a multi-worker or multi-server deployment until the login rate limiter uses shared storage.
 
-Three of the six exit criteria are met. The core business rules are well protected: bookings, the status state machine and validation reach 90-100% mutation scores, and concurrent double booking (DEF-007) is fixed. The blocker for a public release is the open high-severity defect DEF-011: the login has no brute-force protection.
+Four of the six exit criteria are met. All 12 logged defects are closed, including the only high-severity security defect (DEF-011, brute-force login, fixed in #94). The core business rules are strongly protected: bookings, the status state machine and validation reach 90-100% mutation scores, and concurrent double booking (DEF-007) is fixed. The two criteria still not met are the overall services mutation score and two high-scoring risks, which are accepted below with conditions.
 
 ## Exit criteria (test-plan section 4)
 
 | Exit criterion | Target | Actual | Evidence | Met? |
 |---|---|---|---|---|
-| High risks mitigated | all | R01 lowered 20 → 10 (DEF-007 fixed, 0/30 in EXP-02); R08 = 20 and R13 = 20 still open; R03 and R05 v3 pending | `risk-register.md` v3 | No |
-| Open critical/high defects | 0 | 1 high open: DEF-011 (tracked by a strict xfail) | `defects/README.md`, `DEF-011.md` | No |
-| Branch coverage | 85% or more | 90% (statement + branch), CI gate set to 85% | PR #69 CI run | Yes |
+| High risks mitigated | all | DEF-011 fixed, but R08 still scored 20 pending team reassessment; R13 (AI code defects) = 20 | `risk-register.md` v3 | No |
+| Open critical/high defects | 0 | 0: all 12 defects closed (DEF-011 in #94) | `defects/README.md`, `DEF-011.md` | Yes |
+| Branch coverage | 85% or more | 90% (statement + branch); 85% gate enforced on every PR | PR #69 CI, CI stage 2 | Yes |
 | Mutation score on `app/services` | 70% or more | 64% (66% excluding equivalent mutants); bookings 90%, status 100%, validation.py 98% | `evidence/mutation-services-analysis.md` | No |
 | Serious axe violations | 0 | 0 WCAG violations of any impact across 14 page/role scenarios | `tests/e2e/test_accessibility.py`, accessibility audit | Yes |
 | Perf p95 at 20 users | under 300 ms | 90 ms or less at 50 users with 1,005 items, 0 failures; nightly gate passes | `experiments/EXP-01-performance.md` | Yes |
 
-Also relevant: no double bookings under concurrency (NFR-03) after the DEF-007 fix, 0 of 30 rounds (EXP-02).
+Also relevant: no double bookings under concurrency (NFR-03), 0 of 30 rounds after the DEF-007 fix (EXP-02); API regression (Postman/Newman, 72 assertions) and security regression run in CI on every PR.
 
 ## Residual risks accepted (with justification)
 
-| Risk | Score | Accepted for the pilot because | Not accepted for |
+| Risk | Score | Accepted because | Condition / not accepted for |
 |---|---|---|---|
-| R08 / DEF-011 brute-force login | 20 | Pilot runs only inside the university network, with a small known user group; passwords are hashed with scrypt | Any internet-facing release |
-| R13 AI-generated code defects | 20 | Every change is reviewed and tested; DEF-006, DEF-007 and DEF-008 were all caught before release | Skipping review on future changes |
-| R14 tests give false confidence | 12 | The highest-risk modules (bookings, status, validation) were mutation-analysed and strengthened; the rest is lower risk | Claiming the 70% target was met |
-| R09 partial writes on failure | 8 | Bookings are atomic (DEF-007 fix with rollback); other modules have no fault-injection test | |
-| R11 accessibility | 8 | Automated axe checks and a keyboard-only journey passed; no screen-reader testing yet | |
-| R12 usability (DEF-009, low) | 8 | Technical wording in one error message; no data impact | |
-| DEF-012 wildcard search (low) | | `%` and `_` return all equipment: wrong results, but no data exposure or injection | |
-| R10 capacity | 6 | Reads are fast; the server was never saturated, so maximum capacity is unknown and logins take 1-9 s in bursts | |
+| R08 brute-force login | 20 (to re-score) | DEF-011 fixed: 429 after 5 failures, temporary 60 s restriction, 11 regression cases | The limiter is in memory: it does not protect across several workers or servers and resets on restart. Single-server deployment only |
+| R13 AI-generated code defects | 20 | Every change is reviewed and tested; DEF-006, DEF-007, DEF-008 were caught before release | Skipping review on future changes |
+| R14 tests give false confidence | 12 | The highest-risk modules (bookings, status, validation) were mutation-analysed and strengthened | Claiming the 70% target was met |
+| R09 partial writes on failure | 8 | Bookings are atomic (DEF-007 fix with rollback) | Other modules have no fault-injection test |
+| R11 accessibility | 8 | Automated axe checks and a keyboard-only journey passed | No screen-reader testing yet |
+| R10 capacity and login latency | 6 | Read endpoints fast; server never saturated | The DEF-011 lock is held during password hashing, so logins are processed one at a time; follow-up below |
 
 ## Conditions / recommendations
 
-1. **Before any internet-facing release:** fix DEF-011 (rate limiting, e.g. HTTP 429 after 5 failed logins) and remove the T01 strict xfail.
-2. Done: DEF-008 closed in #75 (shared integer validation in bookings, faults and maintenance).
-3. Fix DEF-012 (escape LIKE wildcards in search and the location filter) and DEF-009.
-4. Next test work, by risk: mutation analysis of maintenance.py and equipment.py; fault-injection tests for R09; screen-reader testing for R11; a load test to saturation on a production server for R10.
+1. **Deployment:** one application server only, until rate-limit state moves to shared storage (database or cache).
+2. **Login performance follow-up (Sofia):** hold the rate-limit lock only while reading and updating the counter, not during `check_password_hash`; re-measure login latency with EXP-01.
+3. **R13:** keep the rule that every change is reviewed and tested before merge.
+4. **Next test work, by risk:** mutation analysis of maintenance.py, equipment.py, reports.py and faults.py (R14); fault-injection tests (R09); screen-reader testing (R11); a load test to saturation on a production server (R10).
+
+## Open points for the meeting
+
+- **R08 v3 score** after the DEF-011 fix (Gadah's risk): the fix lowers likelihood, but the single-server limitation remains.
+- **R12** after the DEF-009 fix (Gadah's risk).
+- Agree the decision and sign off.
 
 ## Sign-off
 
 To be confirmed by all three members at the M4 meeting (8 Dec): Sofia, Melisa, Gadah.
-
-If DEF-011 is fixed and merged before submission, this decision changes to **GO WITH CONDITIONS** for release generally, with conditions 3 and 4 remaining.

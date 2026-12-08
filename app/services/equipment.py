@@ -89,20 +89,27 @@ def delete_equipment(equipment_id):
     return equipment
 
 
+def _literal_like_pattern(value):
+    """Escape SQLite LIKE metacharacters for literal substring searches."""
+    escaped = value.strip().replace("!", "!!")
+    escaped = escaped.replace("%", "!%").replace("_", "!_")
+    return f"%{escaped}%"
+
+
 def search_equipment(query=None, status=None, location=None, limit=50, offset=0):
     sql = "SELECT * FROM equipment WHERE 1=1"
     params = []
     if query:
-        sql += " AND (name LIKE ? OR asset_tag LIKE ? OR description LIKE ?)"
-        like = f"%{query.strip()}%"
+        sql += " AND (name LIKE ? ESCAPE '!' OR asset_tag LIKE ? ESCAPE '!' OR description LIKE ? ESCAPE '!')"
+        like = _literal_like_pattern(query)
         params += [like, like, like]
     if status:
         validate_choice(status, "status", STATUSES)
         sql += " AND status = ?"
         params.append(status)
     if location:
-        sql += " AND location LIKE ?"
-        params.append(f"%{location.strip()}%")
+        sql += " AND location LIKE ? ESCAPE '!'"
+        params.append(_literal_like_pattern(location))
     sql += " ORDER BY asset_tag LIMIT ? OFFSET ?"
     params += [max(1, min(int(limit), 200)), max(0, int(offset))]
     return [dict(r) for r in get_db().execute(sql, params)]
