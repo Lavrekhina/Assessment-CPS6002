@@ -26,6 +26,7 @@ Update this whenever you add a test file or close a defect. Test IDs are pytest 
 | REQ-03 | R05 | Integration | `tests/integration/test_fault_lifecycle.py` | State transition (BR-F3, 9 pairs) + BVA (BR-F4, 4/5 chars) | Sofia | Pass (PR #69) | |
 | REQ-01 to REQ-04 | R03, R12 | Integration | `tests/integration/test_web_flows.py` | HTML form flows with CSRF tokens (14 tests) | Sofia | Pass (PR #69) | |
 | REQ-04 | R06 | Unit | `tests/unit/test_overdue.py` | BVA with injected clock (yesterday / today / tomorrow / completed) | Sofia | Pass | |
+| REQ-04 | R04, R09, R14 | Integration | `tests/integration/test_maintenance_contract.py` | Mutation-driven: error contract (BR-M1/M2/M5), notes BVA 500/501, permissions, filters, fault injection | Sofia | Pass (30 cases); maintenance.py mutation 92% | |
 | REQ-05 | R04 | Unit | `tests/unit/test_status_transitions.py` | State transition (16 pairs) | Sofia | Pass | |
 | REQ-05 | R04 | Unit | `tests/unit/test_status_messages.py` | Mutation-driven exact errors, unknown state | Sofia | Pass; status.py mutation 100% (PR #72) | |
 | REQ-06 | R03 | Integration | `tests/integration/test_permissions_decision_table.py` | Decision table (7 actions x 3 roles) | Melisa | Pass | |
