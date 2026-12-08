@@ -424,6 +424,52 @@ The 72 assertions represent 15 API requests, not 72 independent test cases. Newm
 
 **Related PRs:** #33, #46, #52, #55, #57, #58, #75, #84, #85 and #87.
 
+### 6 December 2026 — DEF-012 remediation
+
+**AI tool used:** ChatGPT (OpenAI)
+
+**Purpose:** Assisted with root cause analysis, regression
+test design, SQLite wildcard escaping, documentation
+updates and interpretation of test results for DEF-012.
+
+**How I used and reviewed the output:**
+
+- Reproduced the original wildcard failures before
+  implementing the correction.
+- Committed the failing tests separately in `0fb416b`.
+- Reviewed the implementation diff to confirm that SQL
+  parameter binding was retained.
+- Expanded regression coverage to include the escape
+  character itself and combined character sequences.
+- Removed only the DEF-012 strict XFAIL marker after
+  confirming both original regression tests passed.
+- Verified 19 extended regression cases, 56 passing
+  security tests and 355 passing default application tests.
+- Verified Ruff and Git whitespace checks.
+- Reviewed documentation diffs to preserve historical
+  evidence and unrelated team contributions.
+
+**Problems found in the AI output and workflow:**
+
+The additional-test update script was executed twice.
+Its assertion prevented a duplicate modification because
+the first execution had already updated the file.
+A terminal command also contained a truncated traceback
+option. The corrected test execution confirmed all 19
+extended regression cases passed.
+
+**Limitations:**
+
+The new tests do not independently verify asset-tag-specific
+matching or combined search filters. The remaining expected
+failure concerns DEF-011, which is handled separately.
+
+Local regression results do not replace CI or peer review.
+The R07 score remains unchanged pending team reassessment.
+
+**Related defect:** DEF-012 (#76).
+
+**Related commit:** `0fb416b`.
 ### 6 December 2026 – DEF-011 remediation (Gadah)
 
 **AI tool used:** ChatGPT (OpenAI)
