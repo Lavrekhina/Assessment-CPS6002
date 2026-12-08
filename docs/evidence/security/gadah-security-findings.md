@@ -205,3 +205,80 @@ pass because literal wildcard handling is not yet correct.
 DEF-012 remediation will be undertaken in a separate PR,
 including the location filter and normal-search regression
 checks, as agreed with Sofia.
+
+## 6 December 2026 — DEF-011 remediation and regression verification
+
+DEF-011 (#64) was locally remediated through a shared authentication rate limiter in app/auth.py. Five failed login attempts trigger a temporary 60-second restriction, with subsequent attempts returning HTTP 429. Successful authentication resets the failure counter.
+
+### Verification results
+
+| Test scope | Local result |
+|---|---|
+| Extended DEF-011 regression | 11 passed in 0.24 seconds |
+| Original T01 without XFAIL | 1 passed in 0.12 seconds |
+| Security suite | 47 passed, 2 xfailed in 0.81 seconds |
+| Default regression suite | 346 passed, 24 deselected, 2 xfailed in 3.22 seconds |
+| Ruff | All checks passed |
+| Unexpected failures | 0 |
+
+The extended regression tests cover the restriction threshold, expiry, successful-login counter reset, username isolation, malformed credentials, application-instance isolation and shared protection between API and browser login routes.
+
+The original T01 strict XFAIL marker was removed after remediation. Its original assertions were retained and the test passed normally.
+
+### Critical evaluation and residual risk
+
+The results demonstrate improved brute-force protection under the tested local conditions. However, the in-memory implementation does not provide shared protection across multiple production workers or persist across server restarts. Temporary username restrictions may also introduce account availability risks.
+
+R08 remains at 20 pending team reassessment. DEF-011 is locally remediated but remains pending CI verification and peer review.
+
+The two remaining strict XFAIL cases relate to DEF-012 (#76), which remains unresolved and requires separate remediation. The 24 deselected tests were not verified by the default regression run.
+
+Historical findings and pre-remediation results are retained above.
+
+## 6 December 2026 — DEF-012 remediation
+
+DEF-012 (#76) was remediated on the separate branch
+`fix/76-wildcard-search`.
+
+The original extended regression suite reproduced six
+failures across name, description and location searches.
+The failing tests were committed in `0fb416b` before
+implementing the correction.
+
+A shared SQLite LIKE escaping helper was introduced,
+using `!` as the explicit escape character while retaining
+parameterised queries and ordinary substring matching.
+
+### Verification results
+
+- Before remediation: 6 failed, 4 passed.
+- After remediation: 10 passed in 0.23 seconds.
+- Expanded regression: 19 passed in 0.29 seconds.
+- Original T03 regression: 2 passed in 0.16 seconds.
+- Full security suite: 56 passed, 1 xfailed in 0.91 seconds.
+- Full default regression: 355 passed, 24 deselected,
+  1 xfailed in 3.46 seconds.
+- Ruff and Git whitespace checks passed.
+
+The DEF-012 strict XFAIL marker was removed without
+weakening the original assertions. T03 now passes locally.
+
+The remaining expected failure relates to DEF-011 (#64),
+whose remediation is being handled separately in PR #94.
+
+### Critical evaluation
+
+The correction addresses incorrect wildcard matching,
+not a confirmed SQL injection vulnerability.
+
+The expanded tests cover literal percentage, underscore,
+backslash and escape-character sequences across three
+equipment fields, alongside ordinary partial searching.
+
+Asset-tag-specific matching and combined search filters
+were not independently exercised by the new tests.
+The default regression suite excludes 24 tests.
+
+R07 remains provisionally at 5 pending team reassessment.
+DEF-012 is locally remediated, with CI and peer review
+still required before official closure.

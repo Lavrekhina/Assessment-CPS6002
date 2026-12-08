@@ -15,10 +15,6 @@ from app.observability import JsonFormatter
 pytestmark = pytest.mark.security
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="DEF #64 (Q4-SEC-001): no rate limiting or lockout yet",
-)
 def test_t01_brute_force_protection(client):
     """T01 / Q4-SEC-001 / GitHub #64: Verify brute-force protection."""
     statuses = []
@@ -149,10 +145,6 @@ def test_t03_search_wildcards(as_admin, payload):
     assert after.get_json() == baseline.get_json()
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="DEF-012 (#76): LIKE wildcards not escaped",
-)
 @pytest.mark.parametrize("payload", ["%", "_"])
 def test_t03_wildcards_are_literal(as_admin, payload):
     """DEF-012: search must treat LIKE wildcards literally."""

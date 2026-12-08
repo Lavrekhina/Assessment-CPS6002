@@ -12,7 +12,7 @@
 | DEF-008 | Fractional equipment ID incorrectly accepted during booking creation | medium | Melisa | Integration testing, equivalence partitioning and Postman | #56 | Partially fixed (PR #57); same check still missing in faults and maintenance | test_booking_rejects_invalid_equipment_id |
 | DEF-009 | Technical wording in booking validation error (Q3-USE-001) | low | Gadah | Exploratory / usability testing | #59 | Locally remediated; CI and peer review pending | `test_def009_booking_validation_message`, `test_def009_valid_booking_remains_functional` |
 | DEF-010 | Booking form remains enabled for out-of-service equipment (Q3-USE-002) | low | Gadah | Exploratory / usability testing | #60 | Closed (PR #68) | Added in PR #68 |
-| DEF-011 | Missing brute-force protection on API login (Q4-SEC-001, T01) | high | Gadah | STRIDE threat modelling, security test T01 | #64 | Open (risk R08) | T01 marked xfail(strict) in PR #65 |
-| DEF-012 | Equipment search returns unrelated records for SQL LIKE wildcard characters | low | Gadah | Security regression testing (T03) | #76 | Open | `test_t03_wildcards_are_literal` (strict xfail, PR #65) |
+| DEF-011 | Missing brute-force protection on API login (Q4-SEC-001, T01) | high | Gadah | STRIDE threat modelling, security test T01 | #64 | Locally remediated; CI and review pending (risk R08) | Previously strict XFAIL in PR #65; T01 now passes normally; 11 DEF-011 regression cases passed |
+| DEF-012 | Equipment search returns unrelated records for SQL LIKE wildcard characters | low | Gadah | Security regression testing (T03) | #76 | Locally remediated; review pending | `test_t03_wildcards_are_literal`; `test_equipment_wildcards.py` (19 extended cases passed) |
 
 Use the GitHub **Defect** issue template for every defect. For non-trivial ones, copy `DEF-000-template.md` to record the full investigation.
