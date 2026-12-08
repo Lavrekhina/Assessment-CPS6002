@@ -24,32 +24,50 @@ flask --app app run --debug          # http://127.0.0.1:5000
 Demo users (synthetic): `admin`, `tech1`, `tech2`, `acad1`, `acad2`. They all use the password you set in `LAB_SEED_PASSWORD`. No passwords are stored in the repository.
 
 ## Running tests
+Use `python -m pytest` rather than plain `pytest`: it always runs the active virtual environment's pytest, even if your shell has cached another one (zsh does this when you activate and install on the same line).
 ```bash
-pytest                                   # unit + integration + security + smoke (e2e excluded)
-pytest -m unit                           # one level only (unit | integration | security | regression)
-pytest --cov=app --cov-branch --cov-report=html    # coverage -> htmlcov/index.html
-playwright install chromium && pytest tests/e2e -m e2e   # browser + accessibility
-mutmut run && mutmut results             # mutation testing
+python -m pytest                         # unit + integration + security + smoke (e2e excluded)
+python -m pytest -m unit                 # one level only (unit | integration | security | regression)
+python -m pytest --cov=app --cov-branch --cov-report=html    # coverage -> htmlcov/index.html
+playwright install chromium && python -m pytest tests/e2e -m e2e   # browser + accessibility
+mutmut run && mutmut results             # mutation testing (about 2 min)
 ruff check . && bandit -c pyproject.toml -r app && pip-audit -r requirements.txt
 ```
-Performance: see `tests/performance/locustfile.py`.
+
+API regression with Postman/Newman (needs Node.js and a running seeded server, see Quick start):
+```bash
+npx newman run postman/lemms.postman_collection.json -e postman/lemms.postman_environment.json \
+    --env-var "password=$LAB_SEED_PASSWORD"
+```
+The environment file stores no password; it is passed in at run time.
+
+Experiments (run against a live server, see each script's docstring):
+`scripts/exp01_performance.py` (Locust, EXP-01), `scripts/exp02_concurrent_bookings.py` (EXP-02),
+`scripts/exp03_login_burst.py` (EXP-03). Results and write-ups are in `docs/experiments/`.
 
 ## Repository layout
 ```
 app/                 application (services/ hold the business rules)
-tests/unit           Q1 unit/component             (Member A)
-tests/integration    Q2 functional/integration     (Member B)
-tests/security       Q4 security                   (Member B)
-tests/e2e            Q3 Playwright + axe           (Member C)
-tests/performance    Q4 Locust                     (Member C)
+tests/unit           Q1 unit, property-based and mutation-driven tests        (Sofia)
+tests/integration    Q2 functional/integration tests                          (Melisa; contract tests by Sofia)
+tests/reliability    Q4 concurrency regression (DEF-007)                      (Sofia)
+tests/security       Q4 STRIDE security tests and DEF-011/012 regressions     (Gadah)
+tests/e2e            Q3 Playwright journeys + axe accessibility               (Gadah)
+tests/performance    Q4 Locust load test                                      (Sofia)
+postman/             Q2 Postman API collection, run by Newman in CI           (Melisa)
 docs/                requirements, test plan, risk register, traceability, threat model,
-                     defects, exploratory sessions, experiments, release decision, AI log
-.github/workflows    5-stage CI pipeline
-scripts/             GitHub setup, perf gate
+                     defects (DEF-001..012), exploratory sessions, experiments (EXP-01..03),
+                     evidence, release decision, reflection log, AI usage log
+.github/workflows    6-stage CI pipeline (static analysis, tests on Python 3.11-3.13, E2E + axe,
+                     Postman/Newman API, nightly mutation, nightly performance)
+scripts/             experiments, bulk data seeding, perf gate, GitHub setup
 ```
 
 ## Team workflow
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/team-plan.md](docs/team-plan.md).
 
+## Release
+See [docs/release-decision.md](docs/release-decision.md) for the release decision, exit criteria and accepted residual risks.
+
 ## AI use
-Initial scaffold generated with AI assistance and documented in [docs/ai-usage-log.md](docs/ai-usage-log.md). The team is responsible for reviewing and validating all of it.
+The initial scaffold and parts of the tests and documentation were generated with AI assistance. Every use is recorded, with how it was reviewed, in [docs/ai-usage-log.md](docs/ai-usage-log.md). The team is responsible for reviewing and validating all of it.

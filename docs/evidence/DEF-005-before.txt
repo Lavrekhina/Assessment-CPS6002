@@ -1,0 +1,8 @@
+........................................................................ [ 41%]
+........................................................................ [ 83%]
+............................                                             [100%]
+============================= slowest 3 durations ==============================
+0.65s setup    tests/integration/test_permissions_decision_table.py::test_role_permissions[DELETE /api/equipment/5-academic]
+0.56s setup    tests/integration/test_permissions_decision_table.py::test_role_permissions[POST /api/bookings-academic]
+0.54s setup    tests/test_smoke.py::test_booking_happy_path
+172 passed, 6 deselected in 29.64s

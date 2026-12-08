@@ -1,0 +1,52 @@
+...............................FF                                        [100%]
+=================================== FAILURES ===================================
+________ test_validate_asset_tag_invalid[LAB-\u0661\u0662\u0663\u0664] _________
+
+value = 'LAB-١٢٣٤'
+
+    @pytest.mark.parametrize(
+        "value",
+        [
+            "LAB-001",      # T4 3 digits
+            "LAB-00001",    # T5 5 digits
+            "LAB0001",      # T6 no dash
+            "LAB-000A",     # T7 letter
+            "ABC-0001",     # T8 wrong prefix
+            "",             # empty
+            None,           # not text
+            "LAB-١٢٣٤",     # T9 Arabic-Indic digits
+            "LAB-０００１",   # T9 full-width digits (look like 0001)
+        ],
+    )
+    def test_validate_asset_tag_invalid(value):
+>       with pytest.raises(ValidationError):
+E       Failed: DID NOT RAISE ValidationError
+
+tests/unit/test_validation.py:101: Failed
+________ test_validate_asset_tag_invalid[LAB-\uff10\uff10\uff10\uff11] _________
+
+value = 'LAB-０００１'
+
+    @pytest.mark.parametrize(
+        "value",
+        [
+            "LAB-001",      # T4 3 digits
+            "LAB-00001",    # T5 5 digits
+            "LAB0001",      # T6 no dash
+            "LAB-000A",     # T7 letter
+            "ABC-0001",     # T8 wrong prefix
+            "",             # empty
+            None,           # not text
+            "LAB-١٢٣٤",     # T9 Arabic-Indic digits
+            "LAB-０００１",   # T9 full-width digits (look like 0001)
+        ],
+    )
+    def test_validate_asset_tag_invalid(value):
+>       with pytest.raises(ValidationError):
+E       Failed: DID NOT RAISE ValidationError
+
+tests/unit/test_validation.py:101: Failed
+=========================== short test summary info ============================
+FAILED tests/unit/test_validation.py::test_validate_asset_tag_invalid[LAB-\u0661\u0662\u0663\u0664]
+FAILED tests/unit/test_validation.py::test_validate_asset_tag_invalid[LAB-\uff10\uff10\uff10\uff11]
+2 failed, 31 passed in 0.13s

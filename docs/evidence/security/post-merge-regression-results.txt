@@ -1,0 +1,24 @@
+........................................................................ [ 27%]
+.x.....FF............................................................... [ 55%]
+........................................................................ [ 83%]
+...........................................                              [100%]
+=================================== FAILURES ===================================
+_________________________ test_t03_search_wildcards[%] _________________________
+tests/security/test_stride_threats.py:151: in test_t03_search_wildcards
+    assert response.get_json() == [], (
+E   AssertionError: DEF-012 (#76): wildcard search returns unrelated records
+E   assert [{'asset_tag'...'id': 5, ...}] == []
+E
+E     Left contains 5 more items, first extra item: {'asset_tag': 'LAB-0001', 'created_at': '2026-12-01T09:00', 'description': '4-channel 200MHz digital oscilloscope', 'id': 1, ...}
+E     Use -v to get more diff
+_________________________ test_t03_search_wildcards[_] _________________________
+tests/security/test_stride_threats.py:151: in test_t03_search_wildcards
+    assert response.get_json() == [], (
+E   AssertionError: DEF-012 (#76): wildcard search returns unrelated records
+E   assert [{'asset_tag'...'id': 5, ...}] == []
+E
+E     Left contains 5 more items, first extra item: {'asset_tag': 'LAB-0001', 'created_at': '2026-12-01T09:00', 'description': '4-channel 200MHz digital oscilloscope', 'id': 1, ...}
+E     Use -v to get more diff
+=========================== short test summary info ============================
+XFAIL tests/security/test_stride_threats.py::test_t01_brute_force_protection - DEF #64 (Q4-SEC-001): no rate limiting or lockout yet
+2 failed, 256 passed, 24 deselected, 1 xfailed in 2.12s

@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 {% block title %}{{ item.name }}{% endblock %}
 {% block content %}
@@ -20,7 +21,7 @@
 </section>
 {% endif %}
 
-{% if can('booking:create') %}
+{% if can('booking:create') and item.status in ['available', 'booked'] %}
 <section aria-labelledby="bk-h" class="card">
   <h2 id="bk-h">Book this equipment</h2>
   <form method="post" action="{{ url_for('web.equipment_book', equipment_id=item.id) }}">
