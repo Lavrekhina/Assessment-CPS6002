@@ -24,11 +24,12 @@ flask --app app run --debug          # http://127.0.0.1:5000
 Demo users (synthetic): `admin`, `tech1`, `tech2`, `acad1`, `acad2`. They all use the password you set in `LAB_SEED_PASSWORD`. No passwords are stored in the repository.
 
 ## Running tests
+Use `python -m pytest` rather than plain `pytest`: it always runs the active virtual environment's pytest, even if your shell has cached another one (zsh does this when you activate and install on the same line).
 ```bash
-pytest                                   # unit + integration + security + smoke (e2e excluded)
-pytest -m unit                           # one level only (unit | integration | security | regression)
-pytest --cov=app --cov-branch --cov-report=html    # coverage -> htmlcov/index.html
-playwright install chromium && pytest tests/e2e -m e2e   # browser + accessibility
+python -m pytest                         # unit + integration + security + smoke (e2e excluded)
+python -m pytest -m unit                 # one level only (unit | integration | security | regression)
+python -m pytest --cov=app --cov-branch --cov-report=html    # coverage -> htmlcov/index.html
+playwright install chromium && python -m pytest tests/e2e -m e2e   # browser + accessibility
 mutmut run && mutmut results             # mutation testing (about 2 min)
 ruff check . && bandit -c pyproject.toml -r app && pip-audit -r requirements.txt
 ```
