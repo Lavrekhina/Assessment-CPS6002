@@ -28,12 +28,12 @@ Also relevant: no double bookings under concurrency (NFR-03), 0 of 30 rounds aft
 | R14 tests give false confidence | 8 | Services mutation 75.4%; all killable survivors in status, bookings and maintenance killed | equipment.py (50%) and reports.py (33%) still weak |
 | R09 partial writes on failure | 4 | Bookings atomic (DEF-007); fault-injection tests show a failed maintenance update leaves equipment unchanged | Fault reporting not fault-injected |
 | R11 accessibility | 8 | Automated axe checks and a keyboard-only journey passed | No screen-reader testing yet |
-| R10 capacity and login latency | 6 | Read endpoints fast; server never saturated | The DEF-011 lock is held during password hashing, so logins are processed one at a time; follow-up below |
+| R10 capacity and login latency | 6 | Read endpoints fast; login burst p95 1,256 → 413 ms after the lock fix (EXP-03) | Server never saturated, so maximum capacity unknown |
 
 ## Conditions / recommendations
 
 1. **Deployment:** one application server only, until rate-limit state moves to shared storage (database or cache).
-2. **Login performance follow-up (Sofia):** hold the rate-limit lock only while reading and updating the counter, not during `check_password_hash`; re-measure login latency with EXP-01.
+2. Done: login rate-limit lock no longer held during password hashing (EXP-03: p95 1,256 → 413 ms for 20 simultaneous logins).
 3. **R13:** keep the rule that every change is reviewed and tested before merge.
 4. **Next test work, by risk:** mutation analysis of equipment.py and reports.py (R14); fault injection for fault reporting (R09); screen-reader testing (R11); a load test to saturation on a production server (R10).
 
