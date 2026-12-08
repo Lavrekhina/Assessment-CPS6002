@@ -424,6 +424,7 @@ The 72 assertions represent 15 API requests, not 72 independent test cases. Newm
 
 **Related PRs:** #33, #46, #52, #55, #57, #58, #75, #84, #85 and #87.
 
+<<<<<<< HEAD
 ### 6 December 2026 – DEF-011 remediation (Gadah)
 
 **AI tool used:** ChatGPT (OpenAI)
@@ -443,3 +444,16 @@ An initial AI-generated traceability update script failed because of a dash-char
 **Related defects:** DEF-011 (#64), DEF-012 (#76).
 
 **Related PRs:** #65; DEF-011 remediation PR pending submission.
+=======
+---
+
+## 2026-12-04 · Individual reflection integration
+
+- Who: Gadah Bengalha
+- Tool: ChatGPT (OpenAI)
+- Generated: Draft reflection wording, evidence references and document validation scripts.
+- Verification: Compared the shared reflection document against the original branch and confirmed that other team members' contributions and meeting notes remained unchanged.
+- Problems found: Missing final newline, corrected during validation.
+- Limitations: Personal reflections require individual review to ensure they accurately represent personal experience. DEF-011 and DEF-012 remain unresolved, and PR #65 is awaiting approval.
+- Related file: docs/reflection.md
+>>>>>>> origin/develop
