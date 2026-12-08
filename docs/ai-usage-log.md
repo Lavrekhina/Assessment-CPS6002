@@ -470,3 +470,33 @@ The R07 score remains unchanged pending team reassessment.
 **Related defect:** DEF-012 (#76).
 
 **Related commit:** `0fb416b`.
+### 6 December 2026 – DEF-011 remediation (Gadah)
+
+**AI tool used:** ChatGPT (OpenAI)
+
+**Purpose:** Assisted with implementing temporary login rate limiting, developing regression tests, removing the original T01 expected-failure marker and updating the associated security documentation.
+
+**How I used and reviewed the output:** I executed the regression tests locally and checked the implementation against the expected authentication behaviour. The extended regression suite achieved 11 passed tests. The original T01 test passed after removing its strict XFAIL marker without weakening its assertions.
+
+A duplicate application-isolation test definition was identified. Both definitions were compared using Python's abstract syntax tree before removing the identical duplicate. Ruff checks subsequently passed.
+
+An initial AI-generated traceability update script failed because of a dash-character mismatch. The script stopped before modifying the file. The matching logic was corrected and the resulting Git diff was inspected.
+
+**Verification results:** The security suite achieved 47 passed and 2 xfailed. The default application regression suite achieved 346 passed, 24 deselected and 2 xfailed. Ruff and Git whitespace checks passed. Both remaining expected failures relate to DEF-012.
+
+**Limitations:** The rate limiter stores counters in memory per application instance and does not persist across server restarts or multiple workers. Temporary username restrictions may introduce account availability risks. The 24 deselected tests were not verified in the default regression run. R08 remains at 20 pending team reassessment. CI verification and peer review remain outstanding.
+
+**Related defects:** DEF-011 (#64), DEF-012 (#76).
+
+**Related PRs:** #65; DEF-011 remediation PR pending submission.
+---
+
+## 2026-12-04 · Individual reflection integration
+
+- Who: Gadah Bengalha
+- Tool: ChatGPT (OpenAI)
+- Generated: Draft reflection wording, evidence references and document validation scripts.
+- Verification: Compared the shared reflection document against the original branch and confirmed that other team members' contributions and meeting notes remained unchanged.
+- Problems found: Missing final newline, corrected during validation.
+- Limitations: Personal reflections require individual review to ensure they accurately represent personal experience. DEF-011 and DEF-012 remain unresolved, and PR #65 is awaiting approval.
+- Related file: docs/reflection.md

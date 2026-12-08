@@ -206,6 +206,35 @@ DEF-012 remediation will be undertaken in a separate PR,
 including the location filter and normal-search regression
 checks, as agreed with Sofia.
 
+## 6 December 2026 — DEF-011 remediation and regression verification
+
+DEF-011 (#64) was locally remediated through a shared authentication rate limiter in app/auth.py. Five failed login attempts trigger a temporary 60-second restriction, with subsequent attempts returning HTTP 429. Successful authentication resets the failure counter.
+
+### Verification results
+
+| Test scope | Local result |
+|---|---|
+| Extended DEF-011 regression | 11 passed in 0.24 seconds |
+| Original T01 without XFAIL | 1 passed in 0.12 seconds |
+| Security suite | 47 passed, 2 xfailed in 0.81 seconds |
+| Default regression suite | 346 passed, 24 deselected, 2 xfailed in 3.22 seconds |
+| Ruff | All checks passed |
+| Unexpected failures | 0 |
+
+The extended regression tests cover the restriction threshold, expiry, successful-login counter reset, username isolation, malformed credentials, application-instance isolation and shared protection between API and browser login routes.
+
+The original T01 strict XFAIL marker was removed after remediation. Its original assertions were retained and the test passed normally.
+
+### Critical evaluation and residual risk
+
+The results demonstrate improved brute-force protection under the tested local conditions. However, the in-memory implementation does not provide shared protection across multiple production workers or persist across server restarts. Temporary username restrictions may also introduce account availability risks.
+
+R08 remains at 20 pending team reassessment. DEF-011 is locally remediated but remains pending CI verification and peer review.
+
+The two remaining strict XFAIL cases relate to DEF-012 (#76), which remains unresolved and requires separate remediation. The 24 deselected tests were not verified by the default regression run.
+
+Historical findings and pre-remediation results are retained above.
+
 ## 6 December 2026 — DEF-012 remediation
 
 DEF-012 (#76) was remediated on the separate branch

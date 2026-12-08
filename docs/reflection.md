@@ -369,28 +369,72 @@ In future projects, I would establish stronger test design documentation earlier
 
 # Gadah (Q3 exploratory, usability, accessibility; Q4 security)
 
-### 1. Exploratory sessions 1–2 (#40)
+### 1. Exploratory sessions 1–3 (#40)
 
-**Facts:** session 1 equipment search (12 checks), session 2 academic bookings (15 checks). Usability finding
-Q3-USE-001: technical error wording ("start_time must be before end_time").
+**Facts:** I completed 42 checks across three exploratory testing sessions covering equipment search, academic bookings and technician workflows. Two usability defects were identified: Q3-USE-001 (DEF-009, #59) and Q3-USE-002 (DEF-010, #60).
 
 **My reflection:**
 
-- What did exploratory testing find that scripted tests didn't?
-- How did I choose what to try next during a session?
+What stood out to me during exploratory testing was that the system could work correctly from a technical perspective but still cause confusion for users. For example, the booking form remained available for equipment that was out of service, even though the system correctly rejected the booking afterwards. This showed me why passing automated tests does not necessarily mean the system provides a good user experience.
+
+Testing from different user roles helped me understand how actions performed by a technician could affect an academic user. I used observations from each session to guide further checks, particularly around equipment status and booking restrictions.
+
+If I were to repeat this process, I would introduce exploratory testing earlier and spend more time investigating interactions between different user roles and unexpected system behaviour.
+
+**Evidence:** Issue #40, PR #61, defects #59 and #60, regression PR #68, and the three session reports in `docs/exploratory/`.
 
 ### 2. Accessibility (keyboard walkthrough, axe)
 
+**Facts:** All 14 automated axe accessibility scenarios passed. I also completed a manual keyboard-only booking walkthrough and 12 successful Playwright executions across Chromium, Firefox and WebKit.
+
 **My reflection:**
 
-- What did axe find, and what could it NOT check?
+Accessibility testing made me consider how users with different needs might interact with the system. Although all 14 axe scenarios passed, I understood that this did not automatically mean the application was fully accessible.
+
+The keyboard-only walkthrough allowed me to check whether I could navigate through the booking process without using a mouse, including checking the navigation order and visibility of keyboard focus.
+
+Cross-browser testing was also useful because it allowed me to check whether important user journeys behaved consistently across three different browser engines.
+
+One limitation of my testing was that I did not use a screen reader. If I were to carry out further accessibility testing, I would include screen reader testing and more keyboard-only journeys across different user roles. This would provide stronger evidence of accessibility beyond automated checks alone.
+
+**Evidence:** Issues #21 and #22, PRs #62 and #63, `docs/evidence/accessibility/` and `docs/evidence/playwright/`.
 
 ### 3. Security testing (threat model T01–T12)
 
+**Facts:** I investigated all 12 threats identified in the STRIDE threat model. Following peer review and regression improvements, the security suite returned 35 passed tests and three strict expected failures. The post-merge local regression suite returned 321 passed tests with no unexpected failures. Bandit and pip-audit reported no findings within their scanned scope.
+
 **My reflection:**
 
-- Which threats were confirmed, and which remain as residual risk?
+Using STRIDE helped me approach security testing in a more structured way rather than testing vulnerabilities without a clear purpose. It allowed me to link individual tests to identified threats and consider the potential impact of security weaknesses.
+
+One of the most significant findings was the absence of brute-force protection on the API login endpoint. The system continued to accept login attempts after 20 unsuccessful attempts without applying rate limiting or account lockout. This resulted in DEF-011 and an increase in the R08 risk score from 16 to 20.
+
+Following Sofia's review, I strengthened the wildcard search assertions and discovered that searches containing percentage and underscore characters returned unrelated equipment records. This became DEF-012. Reviewing the application source code helped me understand that this was caused by SQL LIKE wildcard handling rather than confirmed SQL injection.
+
+This experience showed me that a test can pass because its assertions are not strong enough. Separating the wildcard regression checks and recording them as strict expected failures allowed the known defect to remain visible without preventing unrelated tests from running successfully. However, expected failures do not mean that the underlying defects have been fixed.
+
+The static security checks also demonstrated the importance of combining different testing techniques. Although Bandit and pip-audit reported no findings, dynamic testing still identified weaknesses that required further investigation.
+
+In future, I would introduce security testing earlier, develop stronger assertions from the beginning and extend the assessment using tools such as OWASP ZAP. I would also verify that remediation had been implemented successfully before reducing the associated risk scores.
+
+PR #65 has passed its executed CI checks and has been merged into develop. The traceability update (PR #81) has also been merged. DEF-011 and DEF-012 remain open pending remediation and regression verification.
+
+**Evidence:** Issues #18, #19, #64 and #76, PRs #65, #66, #67, #77, #78 and #79, `docs/threat-model.md`, `docs/risk-register.md`, `docs/defects/DEF-011.md`, `docs/defects/DEF-012.md` and `docs/evidence/security/`.
 
 ### 4. Working with the team and AI
 
 **My reflection:**
+
+Working as part of a team helped me understand the importance of communication, organisation and reviewing each other's contributions. Using GitHub issues, separate branches and pull requests allowed us to divide responsibilities while maintaining a record of individual contributions.
+
+Sofia's feedback on my security tests was particularly useful because it encouraged me to reconsider whether my assertions were actually checking the intended behaviour. This helped me identify an additional defect and improve the reliability of my testing evidence.
+
+I also contributed to reviewing shared documentation and updating the traceability matrix so that my testing activities, results and identified defects could be linked to the relevant requirements and risks.
+
+Throughout the project, I used AI to support test development, troubleshooting, documentation and the organisation of evidence. However, I learned that AI-generated suggestions should not be accepted without checking them. I reviewed suggested changes against the application source code, inspected Git differences and executed tests to verify the results.
+
+There were occasions when AI-generated suggestions required correction, including insufficient wildcard assertions and an automated code replacement that did not match the existing source. Recording these limitations in the AI usage log helped maintain transparency about how AI contributed to my work.
+
+If I were to complete a similar project again, I would improve my time management by breaking larger tasks into smaller milestones and requesting feedback earlier. Overall, this project helped me understand that software quality assurance is a continuous and collaborative process rather than simply checking whether tests pass.
+
+**Evidence:** PRs #48, #51, #65, #80 and #81, Git commit history, peer-review comments, `docs/traceability-matrix.md` and `docs/ai-usage-log.md`.

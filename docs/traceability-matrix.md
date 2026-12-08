@@ -58,7 +58,7 @@ Update this whenever you add a test file or close a defect. Test IDs are pytest 
 | Req | Risks | Test level | Test(s) | Technique | Owner | Last result | Defects |
 |-----|-------|-----------|---------|-----------|-------|-------------|---------|
 | NFR-01 | R07, R08 | Security | `tests/security/test_security_baseline.py` | Threat-based (starter) | Gadah | Pass | |
-| NFR-01 | R03, R07, R08 | Security | `tests/security/test_stride_threats.py` | STRIDE T01-T12 | Gadah | 56 passed, 1 strict XFAIL in full security suite locally (6 December); DEF-012 remediated; DEF-011 remains expected failure on this branch | DEF-011 (#64), DEF-012 (#76) |
+| NFR-01 | R03, R07, R08 | Security | `tests/security/test_stride_threats.py`; `tests/security/test_login_rate_limiting.py`; `tests/security/test_equipment_wildcards.py` | STRIDE T01-T12 | Gadah | DEF-011 (PR #94) and DEF-012 (PR #95) remediated: T01 and T03 pass without XFAIL; 11 DEF-011 and 19 DEF-012 regression cases passed locally | DEF-011 (#64), DEF-012 (#76) |
 | REQ-01, NFR-01 | R07 | Security regression | `tests/security/test_stride_threats.py::test_t03_wildcards_are_literal`; `tests/security/test_equipment_wildcards.py` | T03: literal wildcard validation | Gadah | PASS locally: 2 original and 19 extended regression cases passed; strict XFAIL removed | DEF-012 (#76), CI and review pending |
 | NFR-01 | R07, R13 | Static | Bandit, pip-audit (CI stage 1) | SAST + dependency review | Gadah | Bandit: no findings; pip-audit: no known vulnerabilities at scan time; B608 manually reviewed (PR #66) | |
 | NFR-04 | R11 | E2E / a11y | `tests/e2e/test_accessibility.py` | axe-core WCAG scan + keyboard-only booking | Gadah | 14 axe scenarios passed; keyboard-only booking passed; screen reader not tested (PR #62) | |

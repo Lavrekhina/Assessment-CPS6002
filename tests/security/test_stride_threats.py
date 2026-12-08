@@ -15,10 +15,6 @@ from app.observability import JsonFormatter
 pytestmark = pytest.mark.security
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="DEF #64 (Q4-SEC-001): no rate limiting or lockout yet",
-)
 def test_t01_brute_force_protection(client):
     """T01 / Q4-SEC-001 / GitHub #64: Verify brute-force protection."""
     statuses = []

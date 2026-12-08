@@ -1,7 +1,10 @@
 """Authentication (session based) and role-based access control."""
 from functools import wraps
+from threading import Lock
+from time import monotonic
 
-from flask import g, session
+from flask import current_app, g, session
+from werkzeug.exceptions import TooManyRequests
 from werkzeug.security import check_password_hash
 
 from .db import get_db
@@ -33,14 +36,54 @@ def can(user, action):
     return user is not None and user["role"] in PERMISSIONS.get(action, set())
 
 
+_login_lock = Lock()
+MAX_LOGIN_FAILURES = 5
+LOGIN_RESTRICTION_SECONDS = 60
+
+
 def authenticate(username, password):
-    if not username or not password:
+    if (
+        not isinstance(username, str)
+        or not isinstance(password, str)
+        or not username
+        or not password
+    ):
         raise ValidationError("Username and password are required.")
-    row = get_db().execute("SELECT * FROM users WHERE username = ?", (username,)).fetchone()
-    if row is None or not check_password_hash(row["password_hash"], password):
-        # Same message for unknown user / wrong password (no user enumeration).
-        raise AuthenticationRequired("Invalid username or password.")
-    return dict(row)
+
+    with _login_lock:
+        attempts = current_app.extensions.setdefault(
+            "login_attempts", {}
+        )
+        now = monotonic()
+
+        for key, (_, expiry) in list(attempts.items()):
+            if now >= expiry:
+                del attempts[key]
+
+        failures, expiry = attempts.get(username, (0, 0))
+
+        if failures >= MAX_LOGIN_FAILURES:
+            raise TooManyRequests(
+                "Too many login attempts. Please try again later."
+            )
+
+        row = get_db().execute(
+            "SELECT * FROM users WHERE username = ?", (username,)
+        ).fetchone()
+
+        if row is None or not check_password_hash(
+            row["password_hash"], password
+        ):
+            attempts[username] = (
+                failures + 1,
+                monotonic() + LOGIN_RESTRICTION_SECONDS,
+            )
+            raise AuthenticationRequired(
+                "Invalid username or password."
+            )
+
+        attempts.pop(username, None)
+        return dict(row)
 
 
 def load_current_user():
