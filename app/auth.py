@@ -1,4 +1,5 @@
 """Authentication (session based) and role-based access control."""
+
 from functools import wraps
 from threading import Lock
 from time import monotonic
@@ -42,48 +43,35 @@ LOGIN_RESTRICTION_SECONDS = 60
 
 
 def authenticate(username, password):
-    if (
-        not isinstance(username, str)
-        or not isinstance(password, str)
-        or not username
-        or not password
-    ):
+    if not isinstance(username, str) or not isinstance(password, str) or not username or not password:
         raise ValidationError("Username and password are required.")
 
-    with _login_lock:
-        attempts = current_app.extensions.setdefault(
-            "login_attempts", {}
-        )
-        now = monotonic()
+    attempts = current_app.extensions.setdefault("login_attempts", {})
 
+    # Hold the lock only while reading/updating the counter. The password check
+    # (scrypt, deliberately slow) runs outside it, so simultaneous logins are not
+    # processed one at a time (EXP-03, risk R10). Several wrong guesses that are
+    # already in flight can each be counted, so the limit can be exceeded by at
+    # most the number of concurrent requests, and they are still rejected.
+    with _login_lock:
+        now = monotonic()
         for key, (_, expiry) in list(attempts.items()):
             if now >= expiry:
                 del attempts[key]
-
-        failures, expiry = attempts.get(username, (0, 0))
-
+        failures, _ = attempts.get(username, (0, 0))
         if failures >= MAX_LOGIN_FAILURES:
-            raise TooManyRequests(
-                "Too many login attempts. Please try again later."
-            )
+            raise TooManyRequests("Too many login attempts. Please try again later.")
 
-        row = get_db().execute(
-            "SELECT * FROM users WHERE username = ?", (username,)
-        ).fetchone()
+    row = get_db().execute("SELECT * FROM users WHERE username = ?", (username,)).fetchone()
+    valid = row is not None and check_password_hash(row["password_hash"], password)
 
-        if row is None or not check_password_hash(
-            row["password_hash"], password
-        ):
-            attempts[username] = (
-                failures + 1,
-                monotonic() + LOGIN_RESTRICTION_SECONDS,
-            )
-            raise AuthenticationRequired(
-                "Invalid username or password."
-            )
-
+    with _login_lock:
+        if not valid:
+            failures, _ = attempts.get(username, (0, 0))
+            attempts[username] = (failures + 1, monotonic() + LOGIN_RESTRICTION_SECONDS)
+            raise AuthenticationRequired("Invalid username or password.")
         attempts.pop(username, None)
-        return dict(row)
+    return dict(row)
 
 
 def load_current_user():
@@ -91,9 +79,7 @@ def load_current_user():
     if user_id is None:
         g.user = None
         return None
-    row = get_db().execute(
-        "SELECT id, username, full_name, role FROM users WHERE id = ?", (user_id,)
-    ).fetchone()
+    row = get_db().execute("SELECT id, username, full_name, role FROM users WHERE id = ?", (user_id,)).fetchone()
     g.user = dict(row) if row else None
     return g.user
 

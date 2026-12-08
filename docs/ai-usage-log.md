@@ -2,6 +2,16 @@
 
 The brief requires us to acknowledge AI use and critically review its output. Add an entry every time an AI tool produces code, tests, data or text that we keep.
 
+## 2026-12-08 · EXP-03 login burst and the rate-limiter lock fix (R10)
+
+- Who: Sofia
+- Tool: Claude
+- Generated: Review finding on PR #94 (lock held during password hashing), scripts/exp03_login_burst.py, the change to authenticate() in app/auth.py and the EXP-03 write-up
+- How I reviewed it: Measured before and after myself on a live server with real scrypt (p95 1,256 to 413 ms); ran the full suite (400 passed, including the 11 DEF-011 regression cases) before committing.
+- Problems found in the AI output: The fix weakens the limit slightly under concurrent attack (in-flight guesses are still checked); this trade-off is documented rather than hidden.
+- PRs: (this PR)
+---
+
 ## 2026-12-08 · Mutation analysis: maintenance.py and fault injection (R09, R14)
 
 - Who: Sofia

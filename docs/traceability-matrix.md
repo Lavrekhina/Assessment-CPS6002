@@ -48,6 +48,7 @@ Update this whenever you add a test file or close a defect. Test IDs are pytest 
 | Req | Risks | Test level | Test(s) | Technique | Owner | Last result | Defects |
 |-----|-------|-----------|---------|-----------|-------|-------------|---------|
 | NFR-02 | R10 | Performance | EXP-01: `tests/performance/locustfile.py`, `scripts/exp01_performance.py` | Load experiment, per-endpoint p95 | Sofia | Pass: read p95 <= 90 ms at 50 users, 1,005 items | |
+| NFR-02, NFR-01 | R08, R10 | Performance | EXP-03: `scripts/exp03_login_burst.py` | Concurrency experiment, before/after a fix | Sofia | Login burst p95 1,256 → 413 ms after the lock fix | DEF-011 (#64) follow-up |
 | NFR-03 | R01, R09 | Reliability | EXP-02: `scripts/exp02_concurrent_bookings.py` | Concurrency experiment, 20 clients x 30 rounds | Sofia | Pass after fix (0/30 double bookings) | DEF-007 (#49) |
 | NFR-05 | | CI | CI test matrix, Python 3.11 / 3.12 / 3.13 | Compatibility | Sofia | Pass | |
 | NFR-06 | R13, R14 | CI | Ruff (stage 1), coverage gate 85% (stage 2) | Static analysis, coverage ratchet 60 / 75 / 85 | Sofia | Pass: coverage 90% (PR #69) | DEF-001 (#30) |
