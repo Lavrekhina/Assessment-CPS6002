@@ -6,7 +6,7 @@
 
 | ID | STRIDE | Threat | Entry point | Existing control | Test(s) to write | Result |
 |----|--------|--------|-------------|------------------|------------------|--------|
-| T01 | Spoofing | Password brute force / credential stuffing | `/api/login` | Hashed passwords, generic error | Repeated failed logins: is there lockout or rate limit? | XFAIL (strict) - 20 failed login attempts returned HTTP 401 without detected rate limiting or lockout. DEF-011 (#64) remains open; residual risk remains. |
+| T01 | Spoofing | Password brute force / credential stuffing | `/api/login` | Hashed passwords, generic error | Repeated failed logins: is there lockout or rate limit? | PASS (local, 6 Dec 2026) - Previously XFAIL: 20 failed attempts returned HTTP 401 without throttling. DEF-011 (#64) now has a five-failure threshold and a 60-second restriction with HTTP 429. All 11 targeted regression cases passed. Original T01 passes without XFAIL. CI and peer review pending; in-memory protection leaves residual deployment risk. |
 | T02 | Spoofing | Session fixation | `/login` | `session.clear()` on login | Session cookie value changes after login | PASS – Session fixation checks passed under the tested conditions. |
 | T03 | Tampering | SQL injection in search / filters | `GET /api/equipment?q=` | Parameterised queries | Payloads like `' OR 1=1--`, `%`, `_` | PARTIAL PASS - SQL injection and wildcard data-integrity checks passed. Literal wildcard regression: 2 strict XFAIL cases (DEF-012, #76). Remediation pending. |
 | T04 | Tampering | Stored XSS in fault description / equipment name | `POST /api/faults` | Jinja autoescape | Submit `<script>` and check rendered HTML is escaped | PASS – Stored XSS checks passed for the tested inputs. |
