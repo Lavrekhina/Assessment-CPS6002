@@ -2,6 +2,16 @@
 
 The brief requires us to acknowledge AI use and critically review its output. Add an entry every time an AI tool produces code, tests, data or text that we keep.
 
+## 2026-12-08 · Mutation analysis: maintenance.py and fault injection (R09, R14)
+
+- Who: Sofia
+- Tool: Claude
+- Generated: Classification of the 152 maintenance.py survivors, the test file test_maintenance_contract.py including the fault-injection tests, and updates to the mutation analysis, risk register (R09, R14), release decision and traceability matrix
+- How I reviewed it: Ran the tests (30 passed) and re-ran mutmut myself: maintenance.py 152 to 31 survivors, then a full run for the services total (75.4%). Checked that the 31 left matched the equivalent list.
+- Problems found in the AI output: The first classification listed 29 equivalent mutants; two more (commit=None, which behaves like False) turned out to be equivalent when checked against the run.
+- PRs: (this PR)
+---
+
 ## 2026-12-05 · CI stage 3b: Newman runs the Postman collection
 
 - Who: Sofia
