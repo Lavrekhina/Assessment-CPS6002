@@ -32,6 +32,17 @@ The brief requires us to acknowledge AI use and critically review its output. Ad
 
 ---
 
+## 2026-12-08 · Final release decision and R08/R12 re-scores
+
+- Who: Sofia
+- Tool: Claude
+- Generated: Edits to finalise docs/release-decision.md (status FINAL, decision record, sign-off) and suggested R08 (20 → 12) and R12 (8 → 4) re-scores with revision-log reasons in docs/risk-register.md
+- How I reviewed it: The decision and the scores are mine as release owner. Checked the evidence for each score: DEF-011 merged in #94/#99 with T01 and 11 regression cases passing in CI; DEF-009 merged in #96 and DEF-010 in #68. Test count (400 passed) reproduced locally and from a fresh clone at 8c1851b.
+- Problems found in the AI output: None in the numbers. The high-risk criterion is recorded as "Partly" met, not "Yes", because R13 stays at 20.
+- PRs: (this PR)
+
+---
+
 ## 2026-12-05 · Release decision draft
 
 - Who: Sofia
